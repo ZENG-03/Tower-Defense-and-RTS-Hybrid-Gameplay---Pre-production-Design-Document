@@ -1,0 +1,11 @@
+{
+  "_schemaVersion": "1.1.0",
+  "_notes": "Values are 0–1. Field names end with Pct where applicable. Stacking: default multiplicative.",
+  "_defaults": {
+    "stacking": "multiplicative"
+  },
+  "CaptainBlaze": [{ "unitType": "Tank", "effects": { "armorPct": 0.05 } }],
+  "GuardianMonk": [{ "unitType": "Infantry", "effects": { "hpPct": 0.05 } }],
+  "ChronoMechanic": [{ "unitType": "Fighter", "effects": { "fireRatePct": 0.05 } }],
+  "TradeQueen": [{ "unitType": "Engineer", "effects": { "moveSpeedPct": 0.05 } }]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MapDescriptor",
+  "type": "object",
+  "properties": {
+    "mapSize": { "type": "integer", "minimum": 5 },
+    "buildableMargin": { "type": "integer" },
+    "tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": { "type": "integer" },
+          "y": { "type": "integer" },
+          "tileType": { "type": "string" },
+          "isOccupied": { "type": "boolean" },
+          "airPassable": { "type": "boolean" },
+          "flightCostMultiplier": { "type": "number" },
+          "noLanding": { "type": "boolean" },
+          "building": {
+            "type": ["object", "null"],
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string" },
+              "owner": { "type": "string" },
+              "hp": { "type": "integer" },
+              "allowAirCapture": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "neutralBuildings": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "seed": { "type": ["integer", "null"] },
+    "parameters": { "type": "object" }
+  },
+  "required": ["mapSize","tiles"]
+}
+
+
+// 示例地图（20x20，节选）
+{
+  "mapSize": 20,
+  "buildableMargin": 1,
+  "seed": 12345,
+  "parameters": { "neutralStructureCount":8, "unbuildableCount":6 },
+  "tiles": [
+    { "x":2, "y":2, "tileType":"Base", "isOccupied":true, "airPassable":false, "flightCostMultiplier":1.0, "noLanding":false, "building": { "id":"player_base","type":"Base","owner":"Player","hp":1000, "allowAirCapture": false } },
+    { "x":17, "y":17, "tileType":"Base", "isOccupied":true, "airPassable":false, "flightCostMultiplier":1.0, "noLanding":false, "building": { "id":"ai_base","type":"Base","owner":"AI","hp":1000, "allowAirCapture": false } },
+    { "x":10, "y":10, "tileType":"Unbuildable", "isOccupied":false, "airPassable":true, "flightCostMultiplier":1.0, "noLanding":true, "building": null },
+    { "x":11, "y":10, "tileType":"Unbuildable", "isOccupied":false, "airPassable":true, "flightCostMultiplier":1.2, "noLanding":true, "building": null },
+    { "x":9, "y":9, "tileType":"GoldMine", "isOccupied":true, "airPassable":false, "flightCostMultiplier":1.0, "noLanding":false, "building": { "id":"mine_1","type":"GoldMine","owner":"Neutral","hp":300, "allowAirCapture":false } }
+  ]
+}
+

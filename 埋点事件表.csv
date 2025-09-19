@@ -1,0 +1,29 @@
+event_name,params,description
+session_start,device_model|os|app_version|channel,会话开始，用于 DAU/留存计算
+tutorial_start,step_index|time_spent,新手教程开始
+tutorial_complete,step_index|time_spent,新手教程完成
+level_start,level_id|attempt_id|time_spent|money_at_start,关卡开始
+level_complete,level_id|attempt_id|time_spent|money_at_end|wave_reached,关卡完成
+level_fail,level_id|attempt_id|time_spent|wave_reached,关卡失败
+tower_built,tower_id|level|cost,建造塔
+tower_upgraded,tower_id|from_level|to_level|cost,升级塔
+tower_sold,tower_id|level|refund_amount,出售塔
+hero_used,hero_id|skill_id|cooldown_left,英雄技能使用
+virtual_currency_earned,source|amount|balance_after,虚拟货币获得
+virtual_currency_spent,source|amount|balance_after,虚拟货币消耗
+purchase_initiated,product_id|price_local|currency,发起支付
+purchase_completed,product_id|price_local|currency|payment_method,支付完成
+purchase_failed,product_id|price_local|currency|error_code,支付失败
+ad_shown,ad_type|placement_id,广告展示
+ad_completed,ad_type|placement_id|reward_granted,激励广告完成
+error,error_code|message|stack_trace,错误/异常上报
+ugc_upload,content_id|size_bytes|author_id,UGC 上传事件
+ugc_download,content_id|size_bytes|author_id,UGC 下载事件
+
+AssaultTriggered,difficulty|threatScore|cooldownApplied|matchId|levelId|timestamp,AI触发Assault
+RallyRelocated,reason|matchId|levelId|timestamp,集结点迁移
+RadarDestroyed,timeSinceStart|remainingRadarCount|matchId|levelId|timestamp,敌方雷达塔被摧毁
+PostRadarAssaultDelay,deltaSeconds|matchId|levelId|timestamp,雷达摧毁后下一次Assault延迟
+bond_activated,hero_id|unit_type|matchId|levelId|timestamp,英雄羁绊激活
+bond_deactivated,hero_id|unit_type|matchId|levelId|timestamp,英雄羁绊关闭
+hero_star_upgraded,hero_id|from_star|to_star|matchId|timestamp,英雄升星

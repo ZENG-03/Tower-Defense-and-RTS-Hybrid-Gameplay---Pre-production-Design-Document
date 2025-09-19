@@ -1,0 +1,83 @@
+name: Full Build (Addressables + Android + Windows) and Upload
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+
+jobs:
+  build-and-upload:
+    name: Build All Targets and Upload
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      UNITY_VERSION: '2022.3.0f1' # 根据项目实际 Unity LTS 版本调整
+      BUILD_METHOD: 'BuildTool.BuildAll'
+      BUILD_OUTPUT_DIR: 'Builds'
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_PREFIX: builds
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache Unity packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/unity
+            Library/PackageCache
+            Library/ScriptAssemblies
+          key: ${{ runner.os }}-unity-${{ env.UNITY_VERSION }}-packages
+
+      - name: Setup Unity
+        uses: game-ci/unity-actions/setup@v2
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+
+      - name: Build (Addressables + Android AAB + Windows)
+        run: |
+          /usr/bin/unity -batchmode -nographics -silent-crashes -projectPath . -executeMethod $BUILD_METHOD -logFile build_all.log || (cat build_all.log && exit 1)
+
+      - name: List build output
+        run: |
+          ls -la ${BUILD_OUTPUT_DIR} || true
+
+      - name: Configure AWS CLI
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Generate checksums and upload builds
+        env:
+          VERSION: ${{ github.run_number }}
+        run: |
+          set -e
+          BUILD_DIR=${BUILD_OUTPUT_DIR}
+          VERSION_DIR=${VERSION}
+          if [ ! -d "$BUILD_DIR" ]; then echo "Build output directory not found: $BUILD_DIR"; exit 1; fi
+          pushd $BUILD_DIR
+          find . -type f -print0 | xargs -0 sha256sum > ../$BUILD_OUTPUT_DIR/checksums_builds.sha256
+          popd
+          aws s3 sync $BUILD_DIR s3://$S3_BUCKET/$S3_PREFIX/$VERSION_DIR/ --acl public-read --delete --cache-control "max-age=31536000,immutable"
+          aws s3 cp $BUILD_OUTPUT_DIR/checksums_builds.sha256 s3://$S3_BUCKET/$S3_PREFIX/$VERSION_DIR/checksums_builds.sha256 --acl public-read --content-type text/plain
+          echo "{\"version\": \"$VERSION_DIR\", \"uploaded_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > $BUILD_OUTPUT_DIR/latest_builds.json
+          aws s3 cp $BUILD_OUTPUT_DIR/latest_builds.json s3://$S3_BUCKET/$S3_PREFIX/latest_builds.json --acl public-read --content-type application/json
+
+      - name: Optional CloudFront invalidation for builds
+        if: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/${{ env.S3_PREFIX }}/latest_builds.json"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-build-artifacts
+          path: ${{ env.BUILD_OUTPUT_DIR }}
+

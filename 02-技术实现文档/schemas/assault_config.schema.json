@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "assault_config.schema.json",
+  "title": "AssaultConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "_schemaVersion": { "type": "string" },
+    "_notes": { "type": "string" },
+    "rallySafeRadius": { "type": "number", "minimum": 0, "maximum": 20 },
+    "bombEvadeSpreadRadius": { "type": "number", "minimum": 0, "maximum": 20 },
+    "scoutRecheckInterval": { "type": "number", "minimum": 0, "maximum": 120 }
+  },
+  "required": ["rallySafeRadius", "bombEvadeSpreadRadius", "scoutRecheckInterval"]
+}
+

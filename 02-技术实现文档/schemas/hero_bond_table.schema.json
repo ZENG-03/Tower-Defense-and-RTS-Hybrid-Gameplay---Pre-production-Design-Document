@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "hero_bond_table.schema.json",
+  "title": "HeroBondTable",
+  "type": "object",
+  "additionalProperties": {
+    "type": ["array", "string"],
+    "items": {
+      "type": "object",
+      "required": ["unitType", "effects"],
+      "properties": {
+        "unitType": {
+          "type": "string",
+          "enum": ["Infantry", "Tank", "Engineer", "Fighter", "Bomber", "Transport"]
+        },
+        "conditions": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "mapTags": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "difficultyIn": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["Easy", "Normal", "Hard", "Hell"] }
+            }
+          }
+        },
+        "effects": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "armorPct": { "type": "number", "minimum": 0, "maximum": 0.5 },
+            "hpPct": { "type": "number", "minimum": 0, "maximum": 0.5 },
+            "fireRatePct": { "type": "number", "minimum": 0, "maximum": 0.5 },
+            "moveSpeedPct": { "type": "number", "minimum": 0, "maximum": 0.5 }
+          }
+        },
+        "stacking": { "type": "string", "enum": ["additive", "multiplicative"] }
+      }
+    }
+  },
+  "properties": {
+    "_schemaVersion": { "type": "string" },
+    "_notes": { "type": "string" },
+    "_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stacking": { "type": "string", "enum": ["additive", "multiplicative"] }
+      }
+    }
+  }
+}
+

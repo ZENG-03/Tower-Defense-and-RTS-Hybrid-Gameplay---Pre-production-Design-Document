@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "difficulty_config.schema.json",
+  "title": "DifficultyConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "_schemaVersion": { "type": "string" },
+    "_notes": { "type": "string" },
+    "Easy": { "$ref": "#/definitions/diff" },
+    "Normal": { "$ref": "#/definitions/diff" },
+    "Hard": { "$ref": "#/definitions/diff" },
+    "Hell": { "$ref": "#/definitions/diff" }
+  },
+  "required": ["Easy", "Normal", "Hard", "Hell"],
+  "definitions": {
+    "diff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "barracksLevel": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "factoryLevel": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "airfieldLevel": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "initialGold": { "type": "integer", "minimum": 0 },
+        "initialTechPoints": { "type": "integer", "minimum": 0 },
+        "assaultThreatThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+        "assaultCooldownRange": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "radarTowerCount": { "type": "integer", "minimum": 0, "maximum": 5 }
+      },
+      "required": [
+        "barracksLevel",
+        "factoryLevel",
+        "airfieldLevel",
+        "initialGold",
+        "initialTechPoints",
+        "assaultThreatThreshold",
+        "assaultCooldownRange",
+        "radarTowerCount"
+      ]
+    }
+  }
+}
+

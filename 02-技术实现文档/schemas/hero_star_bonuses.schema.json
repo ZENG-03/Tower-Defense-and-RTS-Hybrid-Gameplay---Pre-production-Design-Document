@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "hero_star_bonuses.schema.json",
+  "title": "HeroStarBonuses",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "star1": { "$ref": "#/definitions/bonus" },
+      "star2": { "$ref": "#/definitions/bonus" },
+      "star3": { "$ref": "#/definitions/bonus" }
+    },
+    "required": ["star1", "star2", "star3"]
+  },
+  "properties": {
+    "_schemaVersion": { "type": "string" },
+    "_notes": { "type": "string" }
+  },
+  "definitions": {
+    "bonus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "towerAtkPct": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "towerHpPct": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "skillCdrPct": { "type": "number", "minimum": -0.5, "maximum": 0.0 },
+        "goldGainPct": { "type": "number", "minimum": 0, "maximum": 1.0 }
+      }
+    }
+  }
+}
+

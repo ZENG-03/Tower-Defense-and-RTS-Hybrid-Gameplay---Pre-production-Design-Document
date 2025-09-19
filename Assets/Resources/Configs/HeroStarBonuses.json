@@ -1,0 +1,8 @@
+{
+  "_schemaVersion": "1.0.0",
+  "_notes": "Star bonuses per hero; values are 0–1; keys star1..star3 fixed.",
+  "CaptainBlaze": { "star1": { "towerAtkPct": 0.05 }, "star2": { "towerAtkPct": 0.10 }, "star3": { "towerAtkPct": 0.15 } },
+  "GuardianMonk": { "star1": { "towerHpPct": 0.05 }, "star2": { "towerHpPct": 0.10 }, "star3": { "towerHpPct": 0.15 } },
+  "ChronoMechanic": { "star1": { "skillCdrPct": 0.05 }, "star2": { "skillCdrPct": 0.10 }, "star3": { "skillCdrPct": 0.15 } },
+  "TradeQueen": { "star1": { "goldGainPct": 0.05 }, "star2": { "goldGainPct": 0.10 }, "star3": { "goldGainPct": 0.15 } }
+}

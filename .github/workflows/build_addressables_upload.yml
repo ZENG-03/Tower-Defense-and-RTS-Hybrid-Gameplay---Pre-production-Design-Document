@@ -1,0 +1,90 @@
+name: Build Addressables and Upload
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-addressables:
+    name: Build Addressables and Upload to S3
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      UNITY_VERSION: '2022.3.62f1' # 已更新为本机安装的 Unity 版本
+      BUILD_METHOD: 'BuildTool.BuildAddressables'
+      BUILD_OUTPUT_DIR: 'build_addressables'
+      S3_BUCKET: ${{ secrets.S3_BUCKET }}
+      S3_PREFIX: addressables
+      AWS_REGION: ${{ secrets.AWS_REGION }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache Unity packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/unity
+            Library/PackageCache
+            Library/ScriptAssemblies
+          key: ${{ runner.os }}-unity-${{ env.UNITY_VERSION }}-packages
+
+      - name: Setup Unity
+        uses: game-ci/unity-actions/setup@v2
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
+
+      - name: Activate Unity license (optional)
+        if: ${{ secrets.UNITY_LICENSE }}
+        run: echo "Assume Unity license already activated on runner via secret or action"
+
+      - name: Build Addressables (headless)
+        run: |
+          mkdir -p $BUILD_OUTPUT_DIR
+          /usr/bin/unity -batchmode -nographics -silent-crashes -projectPath . -executeMethod $BUILD_METHOD -logFile $BUILD_OUTPUT_DIR/addressables_build.log || (cat $BUILD_OUTPUT_DIR/addressables_build.log && exit 1)
+
+      - name: Collect Addressables artifacts
+        run: |
+          # Addressables 输出目录可能在 Library/compressed/ 或 Library/compressed/Addressables/
+          # 这里假设构建脚本将输出打到 /AddressablesBuild 或者在日志中可查
+          tar -czf $BUILD_OUTPUT_DIR/addressables_artifacts.tar.gz AddressablesData || true
+          ls -la $BUILD_OUTPUT_DIR || true
+
+      - name: Configure AWS CLI
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Generate checksums and upload
+        env:
+          VERSION: ${{ github.run_number }}
+        run: |
+          set -e
+          BUILD_DIR=AddressablesData
+          VERSION_DIR=${VERSION}
+          if [ ! -d "$BUILD_DIR" ]; then echo "Build output directory not found: $BUILD_DIR"; exit 1; fi
+          pushd $BUILD_DIR
+          find . -type f -print0 | xargs -0 sha256sum > ../$BUILD_OUTPUT_DIR/checksums.sha256
+          popd
+          aws s3 sync $BUILD_DIR s3://$S3_BUCKET/$S3_PREFIX/$VERSION_DIR/ --acl public-read --delete --cache-control "max-age=31536000,immutable"
+          aws s3 cp $BUILD_OUTPUT_DIR/checksums.sha256 s3://$S3_BUCKET/$S3_PREFIX/$VERSION_DIR/checksums.sha256 --acl public-read --content-type text/plain
+          # 上传 latest 指针文件
+          echo "{\"version\": \"$VERSION_DIR\", \"uploaded_at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > $BUILD_OUTPUT_DIR/latest.json
+          aws s3 cp $BUILD_OUTPUT_DIR/latest.json s3://$S3_BUCKET/$S3_PREFIX/latest.json --acl public-read --content-type application/json
+
+      - name: Optional CloudFront invalidation
+        if: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/${{ env.S3_PREFIX }}/latest.json" 
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: addressables-artifacts
+          path: $BUILD_OUTPUT_DIR
