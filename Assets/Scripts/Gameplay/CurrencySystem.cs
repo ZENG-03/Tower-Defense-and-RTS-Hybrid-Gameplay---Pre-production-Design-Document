@@ -6,7 +6,7 @@ using System.Collections;
 /// 货币系统
 /// 管理游戏中的各种货币类型，包括软货币、硬货币、代币等
 /// </summary>
-public class CurrencySystem : MonoBehaviour
+public class CurrencySystem : PersistentSingleton<CurrencySystem>
 {
     [Header("货币系统配置")]
     public bool enableCurrencySystem = true;
@@ -23,25 +23,6 @@ public class CurrencySystem : MonoBehaviour
     public int maxHardCurrency = 9999;
     public int maxTokens = 999;
 
-    // 单例模式
-    private static CurrencySystem _instance;
-    public static CurrencySystem Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = FindObjectOfType<CurrencySystem>();
-                if (_instance == null)
-                {
-                    GameObject go = new GameObject("CurrencySystem");
-                    _instance = go.AddComponent<CurrencySystem>();
-                }
-            }
-            return _instance;
-        }
-    }
-
     // 货币数据
     private Dictionary<CurrencyType, CurrencyData> currencies = new Dictionary<CurrencyType, CurrencyData>();
     private List<CurrencyTransaction> transactionHistory = new List<CurrencyTransaction>();
@@ -53,31 +34,66 @@ public class CurrencySystem : MonoBehaviour
     // 货币指标
     private CurrencyMetrics currencyMetrics = new CurrencyMetrics();
 
-    // 事件系统
-    public static System.Action<CurrencyType, int> OnCurrencyChanged;
-    public static System.Action<CurrencyTransaction> OnTransactionCompleted;
-    public static System.Action OnCurrencyUpdated;
-
-    void Awake()
+    protected override void OnInitialize()
     {
-        if (_instance == null)
-        {
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else if (_instance != this)
-        {
-            Destroy(gameObject);
-        }
+        base.OnInitialize();
+
+        // 注册事件监听
+        EventManager.Subscribe(GameEvents.CurrencyChanged, OnCurrencyChanged);
+        EventManager.Subscribe(GameEvents.CurrencyTransactionCompleted, OnTransactionCompleted);
+        EventManager.Subscribe(GameEvents.CurrencyUpdated, OnCurrencyUpdated);
 
         InitializeCurrencies();
         InitializeCurrencyBonuses();
+        SetupEventListeners();
+        StartCoroutine(CurrencyUpdateLoop());
+
+        Debug.Log("货币系统初始化完成");
     }
 
-    void Start()
+    protected override void OnCleanup()
     {
-        StartCoroutine(CurrencyUpdateLoop());
-        SetupEventListeners();
+        base.OnCleanup();
+
+        // 取消事件监听
+        EventManager.Unsubscribe(GameEvents.CurrencyChanged, OnCurrencyChanged);
+        EventManager.Unsubscribe(GameEvents.CurrencyTransactionCompleted, OnTransactionCompleted);
+        EventManager.Unsubscribe(GameEvents.CurrencyUpdated, OnCurrencyUpdated);
+
+        StopAllCoroutines();
+    }
+
+    protected override void SaveData()
+    {
+        // 使用DataManager保存数据
+        CurrencySaveData saveData = new CurrencySaveData
+        {
+            currencies = new Dictionary<CurrencyType, CurrencyData>(this.currencies),
+            transactionHistory = new List<CurrencyTransaction>(this.transactionHistory),
+            activeBonuses = new Dictionary<CurrencyType, List<CurrencyBonus>>(this.activeBonuses),
+            currencyMetrics = this.currencyMetrics
+        };
+
+        DataManager.Instance.Save(DataKeys.Currency, saveData);
+    }
+
+    protected override void LoadData()
+    {
+        // 使用DataManager加载数据
+        CurrencySaveData saveData = DataManager.Instance.Load<CurrencySaveData>(DataKeys.Currency);
+        if (saveData != null)
+        {
+            currencies = new Dictionary<CurrencyType, CurrencyData>(saveData.currencies);
+            transactionHistory = new List<CurrencyTransaction>(saveData.transactionHistory);
+            activeBonuses = new Dictionary<CurrencyType, List<CurrencyBonus>>(saveData.activeBonuses);
+            currencyMetrics = saveData.currencyMetrics;
+        }
+        else
+        {
+            // 初始化默认数据
+            InitializeCurrencies();
+            InitializeCurrencyBonuses();
+        }
     }
 
     /// <summary>
@@ -113,7 +129,7 @@ public class CurrencySystem : MonoBehaviour
     /// </summary>
     void InitializeCurrencyBonuses()
     {
-        foreach (CurrencyType type in System.Enum.GetValues(typeof(CurrencyType)))
+        foreach (CurrencyType type in System.Enum.GetValues<CurrencyType>())
         {
             activeBonuses[type] = new List<CurrencyBonus>();
         }
@@ -144,7 +160,7 @@ public class CurrencySystem : MonoBehaviour
                 UpdateCurrencyGeneration();
                 UpdateCurrencyBonuses();
                 UpdateCurrencyMetrics();
-                OnCurrencyUpdated?.Invoke();
+                EventManager.Trigger(GameEvents.CurrencyUpdated);
             }
 
             yield return new WaitForSeconds(currencyUpdateInterval);
@@ -262,7 +278,7 @@ public class CurrencySystem : MonoBehaviour
 
         if (actualAdded > 0)
         {
-            OnCurrencyChanged?.Invoke(currencyType, currency.amount);
+            EventManager.Trigger(GameEvents.CurrencyChanged, currencyType, currency.amount);
 
             // 记录交易
             CurrencyTransaction transaction = new CurrencyTransaction
@@ -274,7 +290,7 @@ public class CurrencySystem : MonoBehaviour
                 transactionType = TransactionType.Earned
             };
             transactionHistory.Add(transaction);
-            OnTransactionCompleted?.Invoke(transaction);
+            EventManager.Trigger(GameEvents.CurrencyTransactionCompleted, transaction);
 
             if (enableDebugMode)
             {
@@ -305,7 +321,7 @@ public class CurrencySystem : MonoBehaviour
 
         currency.amount -= amount;
 
-        OnCurrencyChanged?.Invoke(currencyType, currency.amount);
+        EventManager.Trigger(GameEvents.CurrencyChanged, currencyType, currency.amount);
 
         // 记录交易
         CurrencyTransaction transaction = new CurrencyTransaction
@@ -317,7 +333,7 @@ public class CurrencySystem : MonoBehaviour
             transactionType = TransactionType.Spent
         };
         transactionHistory.Add(transaction);
-        OnTransactionCompleted?.Invoke(transaction);
+        EventManager.Trigger(GameEvents.CurrencyTransactionCompleted, transaction);
 
         if (enableDebugMode)
         {

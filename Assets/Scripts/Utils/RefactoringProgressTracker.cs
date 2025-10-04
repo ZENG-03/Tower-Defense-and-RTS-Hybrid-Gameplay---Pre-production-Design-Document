@@ -79,6 +79,15 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
         InitializeRefactoringTasks();
         LoadProgress();
 
+        // 标记已完成的任务
+        CompleteTask("create_utils");
+        CompleteTask("create_validator");
+        CompleteTask("refactor_inventory_singleton");
+        CompleteTask("refactor_item_singleton");
+        CompleteTask("refactor_currency_singleton");
+        CompleteTask("refactor_inventory_events");
+        CompleteTask("refactor_currency_events");
+
         Debug.Log("重构进度跟踪器初始化完成");
     }
 
@@ -104,11 +113,13 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
         CreateTask("refactor_singletons", "重构单例模式", "将40+个重复的单例实现替换为统一的Singleton<T>基类");
         CreateTask("refactor_inventory_singleton", "重构InventorySystem单例", "将InventorySystem重构为使用Singleton<T>", "refactor_singletons");
         CreateTask("refactor_item_singleton", "重构ItemSystem单例", "将ItemSystem重构为使用Singleton<T>", "refactor_singletons");
+        CreateTask("refactor_currency_singleton", "重构CurrencySystem单例", "将CurrencySystem重构为使用PersistentSingleton<T>", "refactor_singletons");
         CreateTask("refactor_quest_singleton", "重构QuestSystem单例", "将QuestSystem重构为使用Singleton<T>", "refactor_singletons");
 
         // 3. 事件系统重构任务
         CreateTask("refactor_events", "重构事件系统", "将100+个System.Action事件声明迁移到EventManager");
         CreateTask("refactor_inventory_events", "重构InventorySystem事件", "将InventorySystem的事件迁移到EventManager", "refactor_events");
+        CreateTask("refactor_currency_events", "重构CurrencySystem事件", "将CurrencySystem的事件迁移到EventManager", "refactor_events");
         CreateTask("refactor_ui_events", "重构UI事件", "将所有UI相关事件迁移到EventManager", "refactor_events");
 
         // 4. 数据持久化重构任务
@@ -233,9 +244,9 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
 
         // 按状态分组统计
         Dictionary<TaskStatus, List<RefactoringTask>> tasksByStatus = new Dictionary<TaskStatus, List<RefactoringTask>>();
-        foreach (var status in Enum.GetValues(typeof(TaskStatus)))
+        foreach (var status in Enum.GetValues<TaskStatus>())
         {
-            tasksByStatus[(TaskStatus)status] = new List<RefactoringTask>();
+            tasksByStatus[status] = new List<RefactoringTask>();
         }
 
         foreach (var task in tasks.Values)
