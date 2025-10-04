@@ -1,0 +1,176 @@
+openapi: 3.0.3
+info:
+  title: 守护阵地 API
+  version: '1.0.0'
+  description: 初始 OpenAPI 规范，覆盖认证、存档、成就、排行榜与匹配接口（示例）。
+servers:
+  - url: https://api.example.com/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        userId:
+          type: string
+        profile:
+          type: object
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+    SaveStateRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        levelId:
+          type: string
+        snapshot:
+          type: object
+        checksum:
+          type: string
+    AchievementClaimRequest:
+      type: object
+      properties:
+        achievementId:
+          type: string
+    AchievementClaimResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        rewards:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              amount:
+                type: integer
+paths:
+  /auth/login:
+    post:
+      summary: 登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          description: 请求错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /auth/refresh:
+    post:
+      summary: 刷新 Token
+      responses:
+        '200':
+          description: 刷新成功
+  /user/profile:
+    get:
+      summary: 获取用户信息
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 用户信息
+  /save/state:
+    post:
+      summary: 上报游戏存档
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveStateRequest'
+      responses:
+        '200':
+          description: 存档已保存
+  /achievement/list:
+    get:
+      summary: 获取成就列表与进度
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成就列表
+  /achievement/claim:
+    post:
+      summary: 领取成就奖励
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AchievementClaimRequest'
+      responses:
+        '200':
+          description: 领取结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AchievementClaimResponse'
+  /leaderboard:
+    get:
+      summary: 查询排行榜
+      parameters:
+        - in: query
+          name: mode
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 排行榜数据
+  /matchmaking/start:
+    post:
+      summary: 发起 PVP 匹配
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 匹配启动
+  /matchmaking/status:
+    get:
+      summary: 查询匹配状态
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: matchId
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 匹配状态
+

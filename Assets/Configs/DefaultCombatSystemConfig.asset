@@ -1,0 +1,9 @@
+{
+  "gridCellSize": 1.0,
+  "antiAirEvalRadius": 6,
+  "antiAirMaxRawRisk": 100.0,
+  "maxDetectionPerFrame": 15,
+  "detectionUpdateInterval": 0.08,
+  "cacheValidDuration": 0.5
+}
+

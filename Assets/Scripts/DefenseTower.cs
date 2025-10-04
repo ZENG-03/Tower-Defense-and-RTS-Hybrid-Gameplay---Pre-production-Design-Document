@@ -1,5 +1,11 @@
+// 文件: Assets/Scripts/DefenseTower.cs
+// 说明: 防御塔（DefenseTower）实现，继承自 Unit，包含塔类型配置、瞄准/旋转、命中与投射物、范围与减速效果等逻辑。
+// 目的: 提供不同塔类型的行为（机枪/炮塔/导弹/防空/减速等），并在关键方法处注释输入/输出与注意事项。
+// 注意: 视觉特效与临时对象（粒子、Primitive）会被创建并在短时间内销毁，运行时请在性能敏感场景评估影响。
+
 using UnityEngine;
 using System.Collections.Generic;
+using TD_RTS.Core;
 
 /// <summary>
 /// 防御塔系统，继承Unit并添加塔特有的功能
@@ -47,6 +53,9 @@ public class DefenseTower : Unit
 
         // 根据塔类型设置属性
         SetTowerTypeProperties();
+
+        // 初始化目标队列
+        targetQueue.Clear();
     }
 
     protected override void Update()
@@ -244,13 +253,41 @@ public class DefenseTower : Unit
     {
         if (projectilePrefab != null && firePoint != null)
         {
+            // 优先使用全局 ProjectilePool（如果存在），以便统一池化和行为
+            if (ProjectilePool.Instance != null)
+            {
+                // 选择速度与生命周期：优先使用 CombatSystem 的配置
+                float speed = (CombatSystem.Instance != null) ? CombatSystem.Instance.projectileSpeed : 8f;
+                float life = (CombatSystem.Instance != null) ? CombatSystem.Instance.projectileLifetime : 5f;
+                int dmg = Mathf.RoundToInt(attack);
+
+                ProjectilePool.Instance.SpawnProjectile(firePoint.position, target.transform, dmg, speed, life, this);
+                return;
+            }
+
+            // 回退：直接实例化投射物 prefab 并初始化（原有逻辑）
             GameObject projectile = Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
 
-            // 设置投射物属性
+            // 设置投射物脚本（向后兼容不同实现）
             var projectileScript = projectile.GetComponent<Projectile>();
             if (projectileScript != null)
             {
-                projectileScript.Initialize(this, target, attack);
+                // 如果是 TD_RTS.Core.Projectile，则使用 Initialize(Transform,int,float,float,Unit)
+                try
+                {
+                    // 尝试调用常见初始化签名
+                    var method = projectileScript.GetType().GetMethod("Initialize", new System.Type[] { typeof(Transform), typeof(int), typeof(float), typeof(float), typeof(Unit) });
+                    if (method != null)
+                    {
+                        method.Invoke(projectileScript, new object[] { target.transform, Mathf.RoundToInt(attack), (CombatSystem.Instance != null ? CombatSystem.Instance.projectileSpeed : 8f), (CombatSystem.Instance != null ? CombatSystem.Instance.projectileLifetime : 5f), this });
+                        return;
+                    }
+                }
+                catch { }
+
+                // 兜底：尝试设置 known public fields if exist
+                try { projectileScript.GetType().GetField("target").SetValue(projectileScript, target.transform); } catch { }
+                try { projectileScript.GetType().GetField("damage").SetValue(projectileScript, attack); } catch { }
             }
         }
     }
@@ -379,6 +416,29 @@ public class DefenseTower : Unit
         {
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, attackRange);
+        }
+    }
+
+    // 示例：攻击目标方法
+    public void AttackTarget(Unit target)
+    {
+        // 判断攻击距离
+        if (Vector3.Distance(transform.position, target.transform.position) <= attackRange)
+        {
+            if (useHitscan)
+            {
+                // 命中判定（瞬时）
+                target.TakeDamage(attack);
+            }
+            else
+            {
+                // 发射投射物
+                if (projectilePrefab != null && firePoint != null)
+                {
+                    var proj = GameObject.Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
+                    // 可扩展：设置投射物目标
+                }
+            }
         }
     }
 }

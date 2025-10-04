@@ -1,0 +1,194 @@
+openapi: 3.0.0
+info:
+  title: 蓝域纪元 World API (mock)
+  version: 0.1.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /worlds/{worldID}/regions:
+    get:
+      summary: Get world descriptor (regions and nodes)
+      parameters:
+        - name: worldID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: world descriptor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorldDescriptor'
+              examples:
+                example1:
+                  value:
+                    worldSize: 3
+                    regions: []
+                    nodes: []
+  /regions/{regionID}/nodes/{nodeID}:
+    get:
+      summary: Get specific node details
+      parameters:
+        - name: regionID
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: nodeID
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: node detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Node'
+              examples:
+                example1:
+                  value:
+                    nodeId: n1
+                    nodeType: Resource
+                    position: { x: 2, y: 3 }
+                    resourceYield: { wood: 10 }
+  /expeditions:
+    post:
+      summary: Create expedition (mock)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpeditionCreate'
+      responses:
+        '201':
+          description: expedition created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expedition'
+              examples:
+                example1:
+                  value:
+                    id: exp_12345
+                    nodeId: n1
+                    startedAt: 1600000000000
+                    endAt: 1600000030000
+                    status: ongoing
+  /expeditions/{id}:
+    get:
+      summary: Get expedition status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: expedition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expedition'
+  /poi/{poiID}/interact:
+    post:
+      summary: Interact with a POI
+      parameters:
+        - name: poiID
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: interaction result
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    WorldDescriptor:
+      type: object
+      properties:
+        worldSize:
+          type: integer
+        regions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Region'
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Node'
+        parameters:
+          type: object
+    Region:
+      type: object
+      properties:
+        regionId: { type: string }
+        name: { type: string }
+        levelRange:
+          type: array
+          items: { type: integer }
+        nodes:
+          type: array
+          items: { type: string }
+    Node:
+      type: object
+      properties:
+        nodeId: { type: string }
+        nodeType: { type: string }
+        position:
+          type: object
+          properties:
+            x: { type: integer }
+            y: { type: integer }
+        regionId: { type: string }
+        difficulty: { type: integer }
+        owner: { type: string }
+        garrison:
+          type: object
+          properties:
+            unitTemplateId: { type: string }
+            count: { type: integer }
+        resourceYield:
+          type: object
+          additionalProperties: { type: integer }
+        respawnSeconds: { type: integer }
+        connectedNodes:
+          type: array
+          items: { type: string }
+        eventTriggers:
+          type: array
+          items: { type: string }
+    ExpeditionCreate:
+      type: object
+      properties:
+        nodeId: { type: string }
+        durationSeconds: { type: integer }
+      required: [ nodeId, durationSeconds ]
+    Expedition:
+      type: object
+      properties:
+        id: { type: string }
+        nodeId: { type: string }
+        startedAt: { type: integer }
+        endAt: { type: integer }
+        status:
+          type: string
+          enum: [ ongoing, completed, cancelled ]
+        result:
+          type: object
+          nullable: true
+  securitySchemes: {}

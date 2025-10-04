@@ -1,3 +1,18 @@
+# 埋点事件表 — 中文说明
+# 文件位置：埋点事件表.csv
+# 用途：
+# - 描述客户端/服务端上报的埋点事件（事件名、参数、触发条件、所属模块）
+#
+# 常见列（示例）：
+# - event_name: 事件标识
+# - category: 功能分类（例如: UI, Gameplay, Economy）
+# - params: 期望上报的参数（使用 | 分隔，或 JSON 字符串，详见具体事件）
+# - description: 事件用途说明
+#
+# 使用建议：
+# - 修改埋点前与数据团队对齐，确定参数与数据类型，避免上报字段频繁变更。
+# - 尽量保持参数结构稳定，避免频繁添加/删除上报字段；若要变更，先提交变更记录并推动前后端联调。
+
 event_name,params,description
 session_start,device_model|os|app_version|channel,会话开始，用于 DAU/留存计算
 tutorial_start,step_index|time_spent,新手教程开始

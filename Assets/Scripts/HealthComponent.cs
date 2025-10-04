@@ -109,10 +109,25 @@ public class HealthComponent : MonoBehaviour
     private void CreateDeathEffect()
     {
         // 简单的死亡特效
-        GameObject explosion = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        explosion.transform.position = transform.position;
-        explosion.transform.localScale = Vector3.one * 2f;
-        explosion.GetComponent<Renderer>().material.color = Color.red;
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/Effects/Explosion");
+        GameObject explosion = null;
+        if (prefab != null)
+        {
+            explosion = Instantiate(prefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            explosion = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            explosion.transform.position = transform.position;
+            explosion.transform.localScale = Vector3.one * 2f;
+            var rend = explosion.GetComponent<Renderer>();
+            if (rend != null) rend.material.color = Color.red;
+        }
+
+        // 将特效放到 IgnoreRaycast 层，避免干扰点击交互
+        try { explosion.layer = 2; } catch { }
+        var col = explosion.GetComponent<Collider>();
+        if (col != null) Destroy(col);
 
         Destroy(explosion, 1f);
     }

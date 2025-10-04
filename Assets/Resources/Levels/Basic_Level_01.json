@@ -1,0 +1,138 @@
+{
+  "levelName": "基础关卡01 - 资源争夺",
+  "difficulty": 1,
+  "mapWidth": 20,
+  "mapHeight": 20,
+  "targetScore": 1000,
+  "timeLimit": 300.0,
+  "victoryCondition": "DestroyBase",
+  "mapTiles": [
+    [{"position": {"x": 0, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 1, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 2, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 3, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 4, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 5, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 6, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 7, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 8, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 9, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 10, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 11, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 12, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 13, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 14, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 15, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 16, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 17, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 18, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}],
+    [{"position": {"x": 19, "y": 0}, "objectType": "Terrain", "terrainType": 0, "isWalkable": true, "isBuildable": true}]
+  ],
+  "enemyWaves": [
+    {
+      "waveNumber": 1,
+      "spawnDelay": 10.0,
+      "enemies": [
+        {
+          "enemyType": "BasicEnemy",
+          "count": 4,
+          "spawnInterval": 1.0,
+          "level": 1
+        }
+      ],
+      "spawnPosition": {"x": 0, "y": 10},
+      "targetPosition": {"x": 19, "y": 10}
+    },
+    {
+      "waveNumber": 2,
+      "spawnDelay": 45.0,
+      "enemies": [
+        {
+          "enemyType": "FastEnemy",
+          "count": 3,
+          "spawnInterval": 0.8,
+          "level": 1
+        }
+      ],
+      "spawnPosition": {"x": 0, "y": 10},
+      "targetPosition": {"x": 19, "y": 10}
+    },
+    {
+      "waveNumber": 3,
+      "spawnDelay": 90.0,
+      "enemies": [
+        {
+          "enemyType": "BasicEnemy",
+          "count": 6,
+          "spawnInterval": 0.6,
+          "level": 2
+        }
+      ],
+      "spawnPosition": {"x": 0, "y": 10},
+      "targetPosition": {"x": 19, "y": 10}
+    }
+  ],
+  "resourcePoints": [
+    {
+      "position": {"x": 8, "y": 8},
+      "resourceType": "Gold",
+      "resourceAmount": 300,
+      "respawnTime": 90.0,
+      "isActive": true
+    },
+    {
+      "position": {"x": 12, "y": 12},
+      "resourceType": "TechPoints",
+      "resourceAmount": 80,
+      "respawnTime": 120.0,
+      "isActive": true
+    },
+    {
+      "position": {"x": 10, "y": 15},
+      "resourceType": "Gold",
+      "resourceAmount": 250,
+      "respawnTime": 100.0,
+      "isActive": true
+    }
+  ],
+  "buildings": [
+    {
+      "position": {"x": 1, "y": 1},
+      "buildingType": "CommandCenter",
+      "level": 1,
+      "isNeutral": false,
+      "isCapturable": false
+    },
+    {
+      "position": {"x": 18, "y": 18},
+      "buildingType": "CommandCenter",
+      "level": 1,
+      "isNeutral": true,
+      "isCapturable": true
+    },
+    {
+      "position": {"x": 5, "y": 5},
+      "buildingType": "BasicTower",
+      "level": 1,
+      "isNeutral": true,
+      "isCapturable": true
+    },
+    {
+      "position": {"x": 15, "y": 5},
+      "buildingType": "BasicTower",
+      "level": 1,
+      "isNeutral": true,
+      "isCapturable": true
+    }
+  ],
+  "playerStartPosition": {"x": 1, "y": 1},
+  "initialGold": 800,
+  "initialTechPoints": 150,
+  "aiBehavior": {
+    "strategy": "Balanced",
+    "aggressionLevel": 0.5,
+    "defenseLevel": 0.5,
+    "resourceFocus": 0.7,
+    "techFocus": 0.5
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UI Configuration Schema",
+  "type": "object",
+  "properties": {
+    "version": { "type": "string" },
+    "hud": {
+      "type": "object",
+      "properties": {
+        "position": { "type": "string", "enum": ["top","bottom","left","right"] },
+        "resources": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["gold","tech","population"] }
+        },
+        "updateRateHz": { "type": "number", "minimum": 1 }
+      },
+      "required": ["position","resources","updateRateHz"]
+    },
+    "buttons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "labelKey": { "type": "string" },
+          "area": { "type": "string", "enum": ["left","right","top","bottom","center"] },
+          "size": { "type": "string", "enum": ["sm","md","lg"] },
+          "tone": { "type": "string", "enum": ["primary","secondary","ghost"] },
+          "icon": { "type": "string" }
+        },
+        "required": ["id","labelKey","area","size"]
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" }
+    },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "family": { "type": "string" },
+        "sizes": {
+          "type": "object",
+          "properties": {
+            "h1": { "type": "integer" },
+            "h2": { "type": "integer" },
+            "h3": { "type": "integer" },
+            "body": { "type": "integer" }
+          },
+          "required": ["h1","h2","h3","body"]
+        }
+      },
+      "required": ["family","sizes"]
+    }
+  },
+  "required": ["version","hud","buttons","colors","fonts"]
+}
+

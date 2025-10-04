@@ -1,3 +1,7 @@
+// 文件: Assets/Scripts/EffectComponents.cs
+// 说明: 包含运行时的效果组件（例如减速效果 SlowEffect）和投射物处理（Projectile）。
+// 目的: 在单位上附加状态效果或用于发射/追踪弹道，注释中说明关键方法的输入/输出、生命周期和注意事项。
+// 注意: 这些脚本在运行时使用，部分方法会启动协程或创建临时视觉对象，注意及时清理以避免内存泄漏。
 using UnityEngine;
 using System.Collections;
 
@@ -26,6 +30,9 @@ public class SlowEffect : MonoBehaviour
 
     /// <summary>
     /// 应用减速效果
+    /// 输入: slowPercent (0..1), duration (秒)
+    /// 行为: 如果已有减速则取更强的效果/更长的持续时间；首次应用启动协程负责倒计时
+    /// 注意: slowPercent 是比例（例如 0.2 表示减速 20%）
     /// </summary>
     public void ApplySlow(float slowPercent, float duration)
     {
@@ -43,6 +50,7 @@ public class SlowEffect : MonoBehaviour
         }
     }
 
+    // 开始减速：设置单位速度、启动协程并创建视觉效果
     private void StartSlowEffect()
     {
         if (unit == null) return;
@@ -61,6 +69,7 @@ public class SlowEffect : MonoBehaviour
         CreateSlowEffect();
     }
 
+    // 更新当前减速数值（用于叠加/刷新效果时调用）
     private void UpdateSlowEffect()
     {
         if (unit == null) return;
@@ -79,6 +88,7 @@ public class SlowEffect : MonoBehaviour
         EndSlowEffect();
     }
 
+    // 结束减速：恢复速度、清理视觉效果并在无其他效果时移除组件
     private void EndSlowEffect()
     {
         if (unit != null)
@@ -108,21 +118,32 @@ public class SlowEffect : MonoBehaviour
 
     private void CreateSlowEffect()
     {
-        // 创建减速视觉效果（蓝色光环）
-        GameObject slowVFX = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        slowVFX.name = "SlowEffect";
-        slowVFX.transform.SetParent(transform);
-        slowVFX.transform.localPosition = Vector3.zero;
-        slowVFX.transform.localScale = new Vector3(2f, 0.1f, 2f);
+        // 创建减速视觉效果（优先使用预制体）
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/Effects/SlowRing");
+        GameObject slowVFX = null;
+        if (prefab != null)
+        {
+            slowVFX = Instantiate(prefab, transform);
+            slowVFX.name = "SlowEffect";
+            slowVFX.transform.localPosition = Vector3.zero;
+        }
+        else
+        {
+            slowVFX = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            slowVFX.name = "SlowEffect";
+            slowVFX.transform.SetParent(transform);
+            slowVFX.transform.localPosition = Vector3.zero;
+            slowVFX.transform.localScale = new Vector3(2f, 0.1f, 2f);
 
-        Renderer renderer = slowVFX.GetComponent<Renderer>();
-        Material material = new Material(Shader.Find("Standard"));
-        material.color = new Color(0, 0, 1, 0.3f); // 半透明蓝色
-        material.SetFloat("_Mode", 3); // 设置为透明模式
-        renderer.material = material;
+            var renderer = slowVFX.GetComponent<Renderer>();
+            var material = new Material(Shader.Find("Standard"));
+            material.color = new Color(0, 0, 1, 0.3f); // 半透明蓝色
+            renderer.material = material;
+        }
 
-        // 移除碰撞体
-        Destroy(slowVFX.GetComponent<Collider>());
+        // place on IgnoreRaycast so it doesn't affect clicks
+        try { slowVFX.layer = 2; } catch { }
+        var col = slowVFX.GetComponent<Collider>(); if (col != null) Destroy(col);
     }
 
     private void RemoveSlowEffect()
@@ -145,8 +166,10 @@ public class SlowEffect : MonoBehaviour
 
 /// <summary>
 /// 投射物类，处理非瞬命中攻击
+/// 这是旧实现，已重命名为 LegacyProjectile 以避免与 Core/Combat 模块冲突
 /// </summary>
-public class Projectile : MonoBehaviour
+[System.Obsolete("LegacyProjectile 已弃用：请改用 TD_RTS.Core.Projectile / ProjectilePool。该类仅为兼容旧资源暂留，后续可安全移除。")]
+public class LegacyProjectile : MonoBehaviour
 {
     [Header("投射物配置")]
     public float speed = 10f;
@@ -275,13 +298,23 @@ public class Projectile : MonoBehaviour
 
     private void CreateExplosionEffect(Vector3 position)
     {
-        GameObject explosion = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-        explosion.transform.position = position;
-        explosion.transform.localScale = Vector3.one * (hasAreaDamage ? areaRadius : 1f);
-        explosion.GetComponent<Renderer>().material.color = Color.orange;
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/Effects/Explosion");
+        GameObject explosion = null;
+        if (prefab != null)
+        {
+            explosion = Instantiate(prefab);
+            explosion.transform.position = position;
+        }
+        else
+        {
+            explosion = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            explosion.transform.position = position;
+            explosion.transform.localScale = Vector3.one * (hasAreaDamage ? areaRadius : 1f);
+            var rend = explosion.GetComponent<Renderer>(); if (rend != null) rend.material.color = Color.magenta;
+        }
 
-        // 移除碰撞体
-        Destroy(explosion.GetComponent<Collider>());
+        try { explosion.layer = 2; } catch { }
+        var col = explosion.GetComponent<Collider>(); if (col != null) Destroy(col);
 
         Destroy(explosion, 0.5f);
     }

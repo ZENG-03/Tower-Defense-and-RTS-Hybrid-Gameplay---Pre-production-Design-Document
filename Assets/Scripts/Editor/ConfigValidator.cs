@@ -149,7 +149,7 @@ public static class ConfigValidator
         using (var writer = new StreamWriter(reportPath))
         {
             writer.WriteLine($"Config Validation Report - {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            writer.WriteLine("=" * 50);
+            writer.WriteLine(new string('=', 50));
             writer.WriteLine();
 
             string root = Application.dataPath + "/Resources";

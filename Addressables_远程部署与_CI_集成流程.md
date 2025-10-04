@@ -9,12 +9,13 @@ Addressables 远程部署与 CI 集成流程（详细步骤）
 - 有一个远程存储位置（示例：AWS S3 + CloudFront、Azure Blob Storage + CDN、Google Cloud Storage + CDN 或自托管 HTTP）。
 - CI 平台（推荐 GitHub Actions / Azure Pipelines / GitLab CI）有权限上传文件到远程存储（使用访问密钥或服务主体）。
 
-流程概述
-1. 本地/CI 中构建 Addressables 内容（Build Player Content）生成 catalog 与 bundles。
-2. 对输出 artifacts 做版本命名（含版本号与时间戳，或语义化版本），生成 manifest 与校验文件（checksums）。
-3. 将资源上传到远程存储，确保正确的缓存控制（Cache-Control）以支持快速分发与可控更新。
-4. 更新远程 catalog URL（若使用简单 URL 配置，确保客户端能读到最新 manifest）。
-5. 客户端启动时请求远程 manifest -> 比对差异 -> 下载所需 bundles -> 验证 checksum -> 加载。
+流程概述（基于GameFramework优化）
+1. **本地/CI构建**：构建Addressables内容生成catalog与bundles，采用GF的零冗余分析工具。
+2. **关卡分包策略**：按关卡独立分包，支持按需下载，减少首包体积。
+3. **版本管理**：版本命名（含版本号与时间戳），生成manifest与校验文件（checksums）。
+4. **远程部署**：上传到远程存储，设置正确的缓存控制（Cache-Control）支持快速分发。
+5. **依赖管理**：通过Manifest文件管理Bundle依赖关系，避免循环引用。
+6. **客户端更新**：启动时请求远程manifest → 比对差异 → 下载所需bundles → 验证checksum → 加载。
 
 Addressables 构建细节（Unity）
 - 在 Editor 中：使用 AddressableAssetSettings.BuildPlayerContent() 进行构建。
@@ -22,10 +23,12 @@ Addressables 构建细节（Unity）
   unity -batchmode -nographics -quit -projectPath <path> -executeMethod BuildTool.BuildAddressables -logFile build_addressables.log
 - 输出目录默认在 Library/compressed 或 AddressablesPlayerDataPath，建议在构建脚本中读取 AddressableAssetSettings.defaultProfile 和设置 Addressables.BuildPath/LoadPath 为 CI 的临时目录。
 
-输出与版本策略
-- 每次构建生成独立目录：/addressables/<version>/...，其中 version 可来自 CI 环境变量（BUILD_VERSION 或 GITHUB_RUN_NUMBER），确保并行构建不互相覆盖。
-- 另外保留一个 latest/ 指向最新版本，或在远程服务器维护 latest.json（包含最新 catalog URL 与版本信息）。
-- 为方便回滚，保留最近 N 个版本，超过阈值自动清理。
+输出与版本策略（GF风格）
+- **版本目录结构**：/addressables/<version>/...，version来自CI环境变量（BUILD_VERSION或GITHUB_RUN_NUMBER）。
+- **关卡分包目录**：/addressables/<version>/levels/level_<id>/...，支持按关卡独立更新。
+- **latest.json管理**：维护latest.json包含最新catalog URL与版本信息，支持版本回滚。
+- **版本保留策略**：保留最近5个版本，超过阈值自动清理，配合GF的资源分析工具。
+- **依赖关系图**：生成依赖关系图，确保更新时正确处理依赖关系。
 
 上传与缓存控制
 - 上传后为资源设置合理 Cache-Control：静态资源可长缓存（max-age=31536000, immutable），catalog 文件采用短缓存（如 max-age=60）或 no-cache 并配合版本化 URL。
@@ -61,10 +64,12 @@ GitHub Actions 上传示例（伪步骤，实际 YAML 放 CI 文件中）
 - 上传 catalog.json 到 s3://bucket/addressables/<version>/catalog.json 并设置短缓存或 no-cache
 - 若使用 CloudFront：aws cloudfront create-invalidation --distribution-id <id> --paths /addressables/latest/*
 
-客户端配置注意
-- Addressables RemoteLoadPath 在 Profile 中设置为 https://cdn.example.com/addressables/{BuildVersion}
-- 启动流程：在客户端初始化阶段先请求远程 latest.json（包含可用版本和 catalog URL），决定是否下载更新。
-- 回滚策略：若新版本下载失败或加载异常，客户端可继续使用本地内置 catalog（fallback）并上报错误日志。
+客户端配置注意（GF集成版）
+- **RemoteLoadPath配置**：在Profile中设置为https://cdn.example.com/addressables/{BuildVersion}
+- **启动流程优化**：采用GF流程系统，在CheckUpdate阶段请求远程latest.json，决定是否下载更新。
+- **关卡按需加载**：进入关卡前检查关卡资源是否已下载，未下载则触发关卡资源下载流程。
+- **回滚策略**：若新版本下载失败或加载异常，客户端可继续使用本地内置catalog（fallback）并上报错误日志。
+- **对象池集成**：配合GF对象池系统，优化资源加载和卸载性能。
 
 测试流程
 - 本地模拟远端：在开发机器启动一个简单的 HTTP server（如 python -m http.server）并把 Addressables 输出目录作为根，测试客户端远程加载逻辑。

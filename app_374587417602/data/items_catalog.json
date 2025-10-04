@@ -1,0 +1,17 @@
+{
+  "items": [
+    { "id": "energy-crystal", "name": "能量水晶", "category": "resources", "rarity": "rare", "icon": "gem", "iconColor": "#F59E0B", "description": "蕴含强大能量的神秘水晶。" },
+    { "id": "alloy-ingot", "name": "合金锭", "category": "resources", "rarity": "common", "icon": "cog", "iconColor": "#06B6D4", "description": "高强度合金材料。" },
+    { "id": "bio-fuel", "name": "生物燃料", "category": "resources", "rarity": "common", "icon": "leaf", "iconColor": "#10B981", "description": "环保型燃料。" },
+    { "id": "repair-kit", "name": "维修工具箱", "category": "items", "rarity": "common", "icon": "tools", "iconColor": "#CBD5E1", "description": "维修工具与零件。" },
+    { "id": "scanner", "name": "资源扫描仪", "category": "items", "rarity": "rare", "icon": "search", "iconColor": "#3B82F6", "description": "资源探测设备。" },
+    { "id": "medkit", "name": "医疗包", "category": "items", "rarity": "common", "icon": "heart", "iconColor": "#EF4444", "description": "紧急医疗用品。" },
+    { "id": "combat-armor", "name": "战斗装甲", "category": "equipment", "rarity": "epic", "icon": "shield-halved", "iconColor": "#8B5CF6", "description": "高科技战斗装甲。" },
+    { "id": "laser-rifle", "name": "激光步枪", "category": "equipment", "rarity": "rare", "icon": "crosshairs", "iconColor": "#06B6D4", "description": "能量武器。" },
+    { "id": "command-helmet", "name": "指挥头盔", "category": "equipment", "rarity": "legendary", "icon": "crown", "iconColor": "#F59E0B", "description": "集成通讯与战术分析系统的头盔。" },
+    { "id": "aircraft-blueprint", "name": "飞行器蓝图", "category": "blueprints", "rarity": "epic", "icon": "drafting-compass", "iconColor": "#3B82F6", "description": "先进飞行器制造图纸。" },
+    { "id": "shield-blueprint", "name": "护盾发生器蓝图", "category": "blueprints", "rarity": "legendary", "icon": "drafting-compass", "iconColor": "#8B5CF6", "description": "能量护盾技术核心图纸。" },
+    { "id": "nuclear-blueprint", "name": "核能发电站蓝图", "category": "blueprints", "rarity": "rare", "icon": "drafting-compass", "iconColor": "#06B6D4", "description": "高效能源生产设施建造图纸。" }
+  ]
+}
+

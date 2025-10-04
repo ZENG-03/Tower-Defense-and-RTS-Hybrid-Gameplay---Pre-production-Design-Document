@@ -1,0 +1,103 @@
+==== RUN APP DEBUG LOG ==== 
+Timestamp: 周六 2025/09/27 15:24:44.90 
+Script path: C:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发）\run_app_debug.bat 
+Called with arguments:  
+Current directory: C:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发） 
+PATH=C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\12632\AppData\Local\Programs\Python\Python313;C:\Program Files\Git\cmd;C:\Users\12632\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\12632\AppData\Local\Android\Sdk\platform-tools;C:\Users\12632\AppData\Local\Android\Sdk\tools;C:\Users\12632\AppData\Local\Android\Sdk\tools\bin;C:\Program Files\dotnet\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\12632\AppData\Local\Programs\Python\Python313;C:\Program Files\Git\cmd;C:\Users\12632\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\12632\AppData\Local\Programs\Python\Launcher\;C:\Users\12632\AppData\Local\Microsoft\WindowsApps;C:\Users\12632\AppData\Local\GitHubDesktop\bin;C:\Users\12632\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\12632\AppData\Local\Programs\cursor\resources\app\bin;c:\Users\12632\.cursor\extensions\ms-python.debugpy-2025.6.0-win32-x64\bundled\scripts\noConfigScripts;C:\flutter\bin;C:\Users\12632\.dotnet\tools 
+----- Environment: ----- 
+ALLUSERSPROFILE=C:\ProgramData
+ANDROID_HOME=C:\Users\12632\AppData\Local\Android\Sdk
+APPDATA=C:\Users\12632\AppData\Roaming
+CommonProgramFiles=C:\Program Files\Common Files
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+CommonProgramW6432=C:\Program Files\Common Files
+COMPUTERNAME=RENG
+ComSpec=C:\WINDOWS\system32\cmd.exe
+DriverData=C:\Windows\System32\Drivers\DriverData
+EFC_3732_1592913036=1
+HOMEDRIVE=C:
+HOMEPATH=\Users\12632
+LOCALAPPDATA=C:\Users\12632\AppData\Local
+LOG=C:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发）\run_app_capture_log.txt
+LOGFILE=C:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发）\run_app_debug_log.txt
+LOGONSERVER=\\RENG
+NUMBER_OF_PROCESSORS=20
+OneDrive=C:\Users\12632\OneDrive
+OneDriveConsumer=C:\Users\12632\OneDrive
+OS=Windows_NT
+Path=C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\12632\AppData\Local\Programs\Python\Python313;C:\Program Files\Git\cmd;C:\Users\12632\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\12632\AppData\Local\Android\Sdk\platform-tools;C:\Users\12632\AppData\Local\Android\Sdk\tools;C:\Users\12632\AppData\Local\Android\Sdk\tools\bin;C:\Program Files\dotnet\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\12632\AppData\Local\Programs\Python\Python313;C:\Program Files\Git\cmd;C:\Users\12632\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\12632\AppData\Local\Programs\Python\Launcher\;C:\Users\12632\AppData\Local\Microsoft\WindowsApps;C:\Users\12632\AppData\Local\GitHubDesktop\bin;C:\Users\12632\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\12632\AppData\Local\Programs\cursor\resources\app\bin;c:\Users\12632\.cursor\extensions\ms-python.debugpy-2025.6.0-win32-x64\bundled\scripts\noConfigScripts;C:\flutter\bin;C:\Users\12632\.dotnet\tools
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+PROCESSOR_ARCHITECTURE=AMD64
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 191 Stepping 2, GenuineIntel
+PROCESSOR_LEVEL=6
+PROCESSOR_REVISION=bf02
+ProgramData=C:\ProgramData
+ProgramFiles=C:\Program Files
+ProgramFiles(x86)=C:\Program Files (x86)
+ProgramW6432=C:\Program Files
+PROMPT=$P$G
+PSModulePath=C:\Program Files\WindowsPowerShell\Modules;C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules
+PUBLIC=C:\Users\Public
+SESSIONNAME=Console
+SystemDrive=C:
+SystemRoot=C:\WINDOWS
+TEMP=C:\Users\12632\AppData\Local\Temp
+TMP=C:\Users\12632\AppData\Local\Temp
+USERDOMAIN=RENG
+USERDOMAIN_ROAMINGPROFILE=RENG
+USERNAME=12632
+USERPROFILE=C:\Users\12632
+windir=C:\WINDOWS
+ZES_ENABLE_SYSMAN=1
+----- run_app.bat contents: ----- 
+@echo off
+REM run_app.bat — launcher for app_374587417602 (runs inline, suitable for double-click or cmd)
+echo ================================
+echo Running Blue Domain app launcher (inline)
+echo ================================
+echo.
+
+REM Simple launcher to run the Expo app inside app_374587417602 from Windows cmd.exe
+REM This script checks for Node.js and npm before attempting to install dependencies.
+
+REM --- Check for Node.js / npm ---
+where node >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+  echo Node.js not found in PATH.
+  echo.
+  echo Please install Node.js (LTS) before running this script.
+  echo Two quick options (run in an elevated/admin cmd if required):
+  echo 1) Use winget (Windows 10/11):
+  echo    winget install OpenJS.NodeJS.LTS -e
+  echo 2) Use Chocolatey:
+  echo    choco install nodejs-lts -y
+  echo Or download the installer from https://nodejs.org/ and run it.
+  echo.
+  echo After installing Node.js, close and re-open cmd.exe and rerun this script.
+  pause
+  exit /b 1
+)
+
+where npm >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+  echo npm command not found even though Node is installed.
+  echo This usually means npm is not on PATH. Try reinstalling Node.js or ensure npm is available.
+  pause
+  exit /b 1
+)
+
+REM --- Proceed with install & start ---
+cd /d "%~dp0app_374587417602"
+echo Installing dependencies (this runs npm install in the app folder)...
+npm install
+if %ERRORLEVEL% NEQ 0 (
+  echo npm install failed. Please check your Node/npm installation and try again.
+  pause
+  exit /b %ERRORLEVEL%
+)
+echo Starting Expo...
+npx expo start
+echo.
+echo Launcher finished. Press any key to close this window.
+pause
+----- End of dump ----- 

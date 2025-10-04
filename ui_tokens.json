@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "colors": {
+    "primary": "#2F80ED",
+    "secondary": "#F2C94C",
+    "warning": "#F2994A",
+    "danger": "#EB5757",
+    "success": "#27AE60",
+    "neutral900": "#0B1A2B",
+    "neutral700": "#3A4A5A",
+    "neutral300": "#E6EEF8"
+  },
+  "fonts": {
+    "family": "Source Han Sans",
+    "sizes": { "h1": 28, "h2": 22, "h3": 18, "body": 14 }
+  },
+  "spacing": { "gutter": 8, "cardPaddingMobile": 16, "cardPaddingPC": 24 }
+}
+

@@ -1,3 +1,7 @@
+// 文件: Assets/Scripts/AdvancedLineOfSight.cs
+// 说明: 增强的视线（LOS）检测组件，支持高度层、遮蔽类型、穿透与多射线检测，用于命中判断与掩体判定。
+// 注意: 使用物理射线检测，性能敏感处请限制采样频率或在需要时调用；详见类内方法注释。
+
 using UnityEngine;
 
 /// <summary>

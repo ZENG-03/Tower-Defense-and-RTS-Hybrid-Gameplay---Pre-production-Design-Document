@@ -1,0 +1,203 @@
+
+
+import { StyleSheet, Platform } from 'react-native';
+
+export default StyleSheet.create({
+  container: {
+    marginBottom: 24,
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  gradient: {
+    padding: 16,
+  },
+  placeholderContainer: {
+    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+    borderRadius: 8,
+    padding: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 24,
+  },
+  placeholderText: {
+    color: '#CBD5E1',
+    fontSize: 16,
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  iconContainer: {
+    width: 64,
+    height: 64,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  techName: {
+    color: '#F8FAFC',
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 4,
+  },
+  statusBadgeSuccess: {
+    backgroundColor: '#10B981',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  statusBadgeWarning: {
+    backgroundColor: '#F59E0B',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  statusBadgePrimary: {
+    backgroundColor: '#3B82F6',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  statusBadgeGray: {
+    backgroundColor: '#6B7280',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  statusBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '500',
+    lineHeight: 16,
+  },
+  content: {
+    gap: 12,
+  },
+  section: {
+    gap: 4,
+  },
+  sectionTitle: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '600',
+    lineHeight: 18,
+  },
+  sectionText: {
+    color: '#CBD5E1',
+    fontSize: 14,
+    lineHeight: 18,
+  },
+  prerequisitesContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  prerequisiteBadge: {
+    backgroundColor: '#10B981',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  prerequisiteText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '500',
+    lineHeight: 16,
+  },
+  noPrerequisitesText: {
+    color: '#CBD5E1',
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  costContainer: {
+    gap: 4,
+  },
+  costRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  costLabel: {
+    color: '#CBD5E1',
+    fontSize: 14,
+    lineHeight: 18,
+  },
+  costValue: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  actionButtonsContainer: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  researchButton: {
+    flex: 1,
+    backgroundColor: '#3B82F6',
+    paddingVertical: 8,
+    borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  researchButtonDisabled: {
+    flex: 1,
+    backgroundColor: '#6B7280',
+    paddingVertical: 8,
+    borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    opacity: 0.5,
+  },
+  researchButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  speedUpButton: {
+    backgroundColor: '#8B5CF6',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  speedUpButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  unlockedText: {
+    flex: 1,
+    color: '#10B981',
+    fontSize: 14,
+    fontWeight: '500',
+    textAlign: 'center',
+    lineHeight: 18,
+    paddingVertical: 8,
+  },
+  lockedText: {
+    flex: 1,
+    color: '#9CA3AF',
+    fontSize: 14,
+    fontWeight: '500',
+    textAlign: 'center',
+    lineHeight: 18,
+    paddingVertical: 8,
+  },
+});
+

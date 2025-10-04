@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package td_rts;
+
+option csharp_namespace = "TD.RTS.Protocol";
+
+// 通用二维坐标
+message Position {
+  float x = 1; // X 坐标
+  float y = 2; // Y 坐标
+}
+
+// 战斗阶段
+enum GamePhase {
+  GAME_PHASE_UNSPECIFIED = 0;
+  GAME_PHASE_DEVELOPMENT = 1; // 发展期
+  GAME_PHASE_CONFLICT = 2;    // 对抗期
+  GAME_PHASE_ENDING = 3;      // 结束前/结算前
+}
+
+// 单位状态
+enum UnitState {
+  UNIT_STATE_UNSPECIFIED = 0;
+  UNIT_STATE_MOVING = 1;      // 移动
+  UNIT_STATE_ATTACKING = 2;   // 攻击
+  UNIT_STATE_CAPTURING = 3;   // 占领
+  UNIT_STATE_PATROLLING = 4;  // 巡逻
+}
+
+// 战斗指令（客户端→服务器）
+message BattleCommand {
+  int32 player_id = 1;              // 玩家ID
+  int32 battle_id = 2;              // 战斗ID
+  CommandType cmd_type = 3;         // 指令类型
+  int32 tower_id = 4;               // 防御塔ID（建造/升级/出售使用）
+  Position position = 5;            // 位置（建造/施法）
+  int64 timestamp_ms = 6;           // 客户端时间戳（毫秒）
+
+  enum CommandType {
+    COMMAND_TYPE_UNSPECIFIED = 0;
+    DEPLOY_TOWER = 1;               // 部署防御塔
+    UPGRADE_TOWER = 2;              // 升级防御塔
+    SELL_TOWER = 3;                 // 出售防御塔
+    USE_SKILL = 4;                  // 使用技能
+  }
+}
+
+// 战斗同步（服务器→客户端）
+message BattleSync {
+  int32 battle_id = 1;                          // 战斗ID
+  repeated BuildingSync buildings = 2;          // 建筑状态
+  repeated UnitSync units = 3;                  // 单位状态
+  repeated NeutralBuildingSync neutrals = 4;    // 中立建筑状态
+  int64 server_time_ms = 5;                     // 服务器时间（毫秒）
+  GamePhase game_phase = 6;                     // 游戏阶段
+  PlayerResources player_resources = 7;         // 玩家资源
+  PlayerResources ai_resources = 8;             // AI资源
+}
+
+// 建筑状态
+message BuildingSync {
+  int32 building_id = 1;            // 建筑ID
+  int32 type = 2;                   // 建筑类型（配置索引）
+  int32 owner = 3;                  // 0=玩家, 1=AI, 2=中立
+  Position position = 4;            // 坐标
+  int32 health = 5;                 // 当前生命
+  int32 max_health = 6;             // 最大生命
+  int32 production_queue_size = 7;  // 生产队列长度
+  float production_progress = 8;    // 当前生产进度(0-1)
+}
+
+// 单位状态
+message UnitSync {
+  int32 unit_id = 1;                // 单位ID
+  int32 type = 2;                   // 单位类型（配置索引）
+  int32 owner = 3;                  // 0=玩家, 1=AI
+  Position position = 4;            // 当前位置
+  Position target_position = 5;     // 目标位置
+  int32 health = 6;                 // 当前生命
+  UnitState state = 7;              // 单位状态
+  int32 target_id = 8;              // 当前攻击目标ID（0=无）
+}
+
+// 中立建筑状态
+message NeutralBuildingSync {
+  int32 building_id = 1;
+  int32 type = 2;
+  Position position = 3;
+  int32 controller = 4;             // -1=中立, 0=玩家, 1=AI
+  float capture_progress = 5;       // 占领进度(0-1)
+  int32 capturing_unit_id = 6;      // 正在占领的单位ID
+}
+
+// 资源状态
+message PlayerResources {
+  int32 gold = 1;                   // 金币
+  int32 tech_points = 2;            // 科技点
+  int32 military_budget = 3;        // 军事建筑预算
+  int32 defense_budget = 4;         // 防御建筑预算
+  int32 infrastructure_budget = 5;  // 基建预算
+}
+
+// 同步信封（可用于WS推送，带序号便于重放/去重）
+message Envelope {
+  int32 seq = 1;                     // 序号
+  oneof payload {
+    BattleSync battle_sync = 10;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "worldId": "world_demo",
+  "worldName": "示例世界",
+  "regions": [
+    {
+      "id": "r1",
+      "name": "北方要塞",
+      "nodes": [
+        { "id": "n1", "name": "哨塔", "x": 0, "y": 0, "nodeType": "outpost", "resourceYield": 10 },
+        { "id": "n2", "name": "矿场", "x": 5, "y": 2, "nodeType": "mine", "resourceYield": 25 }
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "南部平原",
+      "nodes": [
+        { "id": "n3", "name": "村庄", "x": -3, "y": -4, "nodeType": "village", "resourceYield": 5 }
+      ]
+    }
+  ]
+}
+

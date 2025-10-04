@@ -1,75 +1,75 @@
-# Config Validation Scripts
+# 配置验证脚本
 
-This directory contains validation scripts for JSON configuration files using JSON Schema validation.
+本目录包含用于 JSON 配置文件的 JSON Schema 验证的验证脚本。
 
-## Prerequisites
+## 先决条件
 
-### Node.js Method
-- Node.js 14+ and npm
-- Install dependencies: `npm install`
+### Node.js 方法
+- Node.js 14+ 和 npm
+- 安装依赖： `npm install`
 
-### Python Method  
+### Python 方法  
 - Python 3.6+
-- Install dependencies: `pip install -r requirements.txt`
+- 安装依赖： `pip install -r requirements.txt`
 
-### Unity Method
-- Unity Editor with Newtonsoft.Json.Schema package
-- Use menu: Tools > Validate Configs (Strict Schema)
+### Unity 方法
+- 带有 Newtonsoft.Json.Schema 包的 Unity 编辑器
+- 使用菜单： 工具 > 验证配置（严格模式）
 
-## Usage
+## 使用方法
 
-### Quick Start
+### 快速开始
 ```bash
-# Run all validation methods
+# 运行所有验证方法
 ./validate-all.sh                    # Linux/Mac
 .\validate-all.ps1                   # Windows PowerShell
 
-# Strict mode (fail on any error)
+# 严格模式（在任何错误上失败）
 ./validate-all.sh --strict
 .\validate-all.ps1 -Strict
 
-# Generate detailed report
+# 生成详细报告
 ./validate-all.sh --report
 .\validate-all.ps1 -Report
 ```
 
-### Individual Methods
+### 单独方法
 
 #### Node.js (ajv-cli)
 ```bash
-# Basic validation
+# 基本验证
 npm run validate
 
-# Strict validation (fail on errors)
+# 严格验证（在错误上失败）
 npm run validate:strict
 
-# Direct command
+# 直接命令
 node validate-configs.js [--strict]
 ```
 
 #### Python (jsonschema)
 ```bash
-# Basic validation
+# 基本验证
 python validate-configs.py
 
-# Strict validation
+# 严格验证
 python validate-configs.py --strict
 
-# Generate report
+# 生成报告
 python validate-configs.py --report
 ```
 
-#### Unity Editor
-1. Open Unity Editor
-2. Go to Tools menu
-3. Select "Validate Configs (Strict Schema)"
-4. Or "Generate Schema Validation Report"
+#### Unity 编辑器
+1. 打开 Unity 编辑器
+2. 转到工具菜单
+3. 选择 "验证配置（严格模式）"
+4. 或 "生成模式验证报告"
 
-## Configuration
+## 配置
 
-The scripts validate these config files against their schemas:
+这些脚本根据其模式验证这些配置文件：
 
-| Config File | Schema File |
+| 配置文件 | 模式文件 |
 |-------------|-------------|
 | `Assets/Resources/Configs/HeroBondTable.json` | `hero_bond_table.schema.json` |
 | `Assets/Resources/Configs/HeroStarBonuses.json` | `hero_star_bonuses.schema.json` |
@@ -77,20 +77,20 @@ The scripts validate these config files against their schemas:
 | `Assets/Resources/Configs/DifficultyConfig.json` | `difficulty_config.schema.json` |
 | `Assets/Resources/DefaultCombatSystemConfig.json` | `default_combat_system_config.schema.json` |
 
-## CI Integration
+## CI 集成
 
-### GitHub Actions Example
+### GitHub Actions 示例
 ```yaml
-- name: Validate Configs
+- name: 验证配置
   run: |
     cd scripts
     npm install
     npm run validate:strict
 ```
 
-### Jenkins Example
+### Jenkins 示例
 ```groovy
-stage('Validate Configs') {
+stage('验证配置') {
     steps {
         dir('scripts') {
             sh 'npm install'
@@ -100,42 +100,42 @@ stage('Validate Configs') {
 }
 ```
 
-## Output
+## 输出
 
-### Success
+### 成功
 ```
-✓ HeroBondTable.json - Valid
-✓ HeroStarBonuses.json - Valid
-✅ All configs are valid!
-```
-
-### Errors
-```
-✗ DifficultyConfig.json - Invalid
-  Error: 'assaultThreatThreshold' must be <= 1
-❌ Validation failed with 1 error(s)
+✓ HeroBondTable.json - 有效
+✓ HeroStarBonuses.json - 有效
+✅ 所有配置均有效！
 ```
 
-## Troubleshooting
+### 错误
+```
+✗ DifficultyConfig.json - 无效
+  错误： 'assaultThreatThreshold' 必须 <= 1
+❌ 验证失败，错误数：1
+```
 
-### Common Issues
+## 故障排除
 
-1. **Schema not found**: Ensure schema files exist in `02-技术实现文档/schemas/`
-2. **Config not found**: Ensure config files exist in `Assets/Resources/`
-3. **JSON parse error**: Check for syntax errors in JSON files
-4. **Schema validation error**: Check field types, ranges, and required fields
+### 常见问题
 
-### Debug Mode
-Add `--strict` flag to see detailed error messages and validation paths.
+1. **未找到模式**：确保模式文件存在于 `02-技术实现文档/schemas/`
+2. **未找到配置**：确保配置文件存在于 `Assets/Resources/`
+3. **JSON 解析错误**：检查 JSON 文件中的语法错误
+4. **模式验证错误**：检查字段类型、范围和必填字段
 
-## File Structure
+### 调试模式
+添加 `--strict` 标志以查看详细错误消息和验证路径。
+
+## 文件结构
 ```
 scripts/
-├── validate-configs.js      # Node.js validation script
-├── validate-configs.py      # Python validation script
-├── validate-all.sh          # Linux/Mac runner script
-├── validate-all.ps1         # Windows PowerShell runner
-├── package.json             # Node.js dependencies
-├── requirements.txt         # Python dependencies
-└── README.md               # This file
+├── validate-configs.js      # Node.js 验证脚本
+├── validate-configs.py      # Python 验证脚本
+├── validate-all.sh          # Linux/Mac 运行脚本
+├── validate-all.ps1         # Windows PowerShell 运行脚本
+├── package.json             # Node.js 依赖
+├── requirements.txt         # Python 依赖
+└── README.md               # 本文件
 ```

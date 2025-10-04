@@ -1,0 +1,10 @@
+==== CAPTURE START ==== 
+Timestamp: 周六 2025/09/27 15:24:33.31 
+Current dir: C:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发） 
+ 
+--- BEGIN run_app.bat OUTPUT --- 
+================================
+Running Blue Domain app launcher (inline)
+================================
+
+before was unexpected at this time.

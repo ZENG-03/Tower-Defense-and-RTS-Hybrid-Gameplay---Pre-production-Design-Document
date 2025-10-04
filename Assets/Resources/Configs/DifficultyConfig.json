@@ -1,8 +1,50 @@
 {
-  "_schemaVersion": "1.0.0",
-  "_notes": "Difficulty presets. assaultCooldownRange in seconds. Threshold 0–1.",
-  "Easy": { "barracksLevel": 1, "factoryLevel": 1, "airfieldLevel": 1, "initialGold": 0, "initialTechPoints": 0, "assaultThreatThreshold": 0.8, "assaultCooldownRange": [90, 120], "radarTowerCount": 0 },
-  "Normal": { "barracksLevel": 2, "factoryLevel": 2, "airfieldLevel": 2, "initialGold": 300, "initialTechPoints": 0, "assaultThreatThreshold": 0.6, "assaultCooldownRange": [80, 110], "radarTowerCount": 1 },
-  "Hard": { "barracksLevel": 3, "factoryLevel": 3, "airfieldLevel": 3, "initialGold": 600, "initialTechPoints": 20, "assaultThreatThreshold": 0.4, "assaultCooldownRange": [70, 100], "radarTowerCount": 2 },
-  "Hell": { "barracksLevel": 3, "factoryLevel": 3, "airfieldLevel": 3, "initialGold": 1000, "initialTechPoints": 40, "assaultThreatThreshold": 0.2, "assaultCooldownRange": [60, 90], "radarTowerCount": 3 }
+  "Easy": {
+    "initialGold": 0,
+    "initialTechPoints": 0,
+    "assaultThreatThreshold": 0.8,
+    "assaultCooldownRange": [90, 120],
+    "radarTowerCount": 0,
+    "enemyBuildingLevels": {
+      "barracksLevel": 1,
+      "factoryLevel": 1,
+      "airfieldLevel": 1
+    }
+  },
+  "Normal": {
+    "initialGold": 300,
+    "initialTechPoints": 0,
+    "assaultThreatThreshold": 0.6,
+    "assaultCooldownRange": [80, 110],
+    "radarTowerCount": 1,
+    "enemyBuildingLevels": {
+      "barracksLevel": 2,
+      "factoryLevel": 2,
+      "airfieldLevel": 2
+    }
+  },
+  "Hard": {
+    "initialGold": 600,
+    "initialTechPoints": 20,
+    "assaultThreatThreshold": 0.4,
+    "assaultCooldownRange": [70, 100],
+    "radarTowerCount": 2,
+    "enemyBuildingLevels": {
+      "barracksLevel": 3,
+      "factoryLevel": 3,
+      "airfieldLevel": 3
+    }
+  },
+  "Hell": {
+    "initialGold": 1000,
+    "initialTechPoints": 40,
+    "assaultThreatThreshold": 0.2,
+    "assaultCooldownRange": [60, 90],
+    "radarTowerCount": 3,
+    "enemyBuildingLevels": {
+      "barracksLevel": 3,
+      "factoryLevel": 3,
+      "airfieldLevel": 3
+    }
+  }
 }

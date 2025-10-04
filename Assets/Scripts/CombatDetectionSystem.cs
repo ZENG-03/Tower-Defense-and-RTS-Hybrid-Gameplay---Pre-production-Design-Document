@@ -18,6 +18,8 @@ public class CombatDetectionSystem : MonoBehaviour
     public float detectionUpdateInterval = 0.08f; // 检测更新间隔（秒，更频繁）
     public bool useSmartCaching = true;        // 启用智能缓存
     public float cacheValidDuration = 0.5f;    // 缓存有效期（秒）
+    [Tooltip("每帧在空间哈希上更新的单位数量（用于维护单位位置索引）。设置为0将禁用增量更新，改为完全由 Register/RefreshAll 控制索引更新）")]
+    public int spatialHashUpdatesPerFrame = 50;
 
     [Header("调试信息")]
     public bool showDebugInfo = false;
@@ -51,6 +53,21 @@ public class CombatDetectionSystem : MonoBehaviour
         }
     }
 
+    [Header("外部配置")]
+    public CombatSystemConfig combatConfig; // 可在 Inspector 中引用全局战斗配置
+
+    void OnValidate()
+    {
+        // 若外部配置存在，则从中同步部分参数（编辑器友好）
+        if (combatConfig != null)
+        {
+            gridCellSize = combatConfig.gridCellSize;
+            maxDetectionPerFrame = combatConfig.maxDetectionPerFrame;
+            detectionUpdateInterval = combatConfig.detectionUpdateInterval;
+            cacheValidDuration = combatConfig.cacheValidDuration;
+        }
+    }
+
     private struct CachedDetectionData
     {
         public List<Unit> targets;
@@ -75,12 +92,57 @@ public class CombatDetectionSystem : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        // 自动尝试加载默认配置：优先查找已创建的 ScriptableObject，若不存在则尝试读取 Assets/Configs/DefaultCombatSystemConfig.json
+        if (combatConfig == null)
+        {
+            // 尝试 Resources（若有人把 asset 放到 Resources）
+            var cfgRes = Resources.Load<CombatSystemConfig>("DefaultCombatSystemConfig");
+            if (cfgRes != null)
+            {
+                combatConfig = cfgRes;
+            }
+            else
+            {
+                // 尝试读取 JSON 文件（编辑器或运行时均可读取 dataPath 下的文件）
+                try
+                {
+                    string jsonPath = System.IO.Path.Combine(Application.dataPath, "Configs/DefaultCombatSystemConfig.json");
+                    if (System.IO.File.Exists(jsonPath))
+                    {
+                        string json = System.IO.File.ReadAllText(jsonPath);
+                        var data = JsonUtility.FromJson<DefaultCombatConfigData>(json);
+                        if (data != null)
+                        {
+                            // 创建临时 ScriptableObject 实例以承载值（不会保存到磁盘）
+                            combatConfig = ScriptableObject.CreateInstance<CombatSystemConfig>();
+                            combatConfig.gridCellSize = data.gridCellSize;
+                            combatConfig.antiAirEvalRadius = data.antiAirEvalRadius;
+                            combatConfig.antiAirMaxRawRisk = data.antiAirMaxRawRisk;
+                            combatConfig.maxDetectionPerFrame = data.maxDetectionPerFrame;
+                            combatConfig.detectionUpdateInterval = data.detectionUpdateInterval;
+                            combatConfig.cacheValidDuration = data.cacheValidDuration;
+                        }
+                    }
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogWarning("加载默认战斗配置 JSON 失败: " + e.Message);
+                }
+            }
+        }
     }
 
-    void Start()
+    // 小数据结构：用于解析 JSON 回退数据（备用配置解析结构）
+    [System.Serializable]
+    private class DefaultCombatConfigData
     {
-        // 初始化时收集所有现有单位
-        RefreshAllUnits();
+        public float gridCellSize = 1f;
+        public int antiAirEvalRadius = 6;
+        public float antiAirMaxRawRisk = 100f;
+        public int maxDetectionPerFrame = 15;
+        public float detectionUpdateInterval = 0.08f;
+        public float cacheValidDuration = 0.5f;
     }
 
     private void SetupEventListeners()
@@ -102,6 +164,20 @@ public class CombatDetectionSystem : MonoBehaviour
             lastDetectionUpdate = Time.time;
         }
 
+        // 增量更新空间哈希索引中单位位置（限制每帧更新数量以降低开销）
+        if (spatialHashUpdatesPerFrame > 0 && activeUnits.Count > 0)
+        {
+            var list = new List<Unit>(activeUnits);
+            int toUpdate = Mathf.Min(spatialHashUpdatesPerFrame, list.Count);
+            // 随机或循环更新 - 使用轮询索引
+            for (int i = 0; i < toUpdate; i++)
+            {
+                int idx = (spatialHashUpdateCursor + i) % list.Count;
+                UpdateUnitSpatialHashIfMoved(list[idx]);
+            }
+            spatialHashUpdateCursor = (spatialHashUpdateCursor + toUpdate) % Mathf.Max(1, list.Count);
+        }
+
         // 更新调试信息
         if (showDebugInfo)
         {
@@ -110,6 +186,9 @@ public class CombatDetectionSystem : MonoBehaviour
             UpdatePerformanceStats(frameTime);
         }
     }
+
+    // 用于轮询的游标
+    private int spatialHashUpdateCursor = 0;
 
     /// <summary>
     /// 智能缓存更新：优先处理移动的单位和即将过期的缓存
@@ -432,6 +511,7 @@ public class CombatDetectionSystem : MonoBehaviour
         if (unit != null && !activeUnits.Contains(unit))
         {
             activeUnits.Add(unit);
+            AddUnitToSpatialHash(unit); // 同时添加到空间哈希
         }
     }
 
@@ -447,6 +527,7 @@ public class CombatDetectionSystem : MonoBehaviour
             {
                 enhancedCache.Remove(unit);
             }
+            RemoveUnitFromSpatialHash(unit); // 同时从空间哈希移除
         }
     }
 
@@ -466,11 +547,72 @@ public class CombatDetectionSystem : MonoBehaviour
         var allUnits = FindObjectsOfType<Unit>();
         activeUnits.Clear();
         enhancedCache.Clear();
+        spatialBuckets.Clear();
+        unitToBucketKey.Clear();
 
         foreach (var unit in allUnits)
         {
             RegisterUnit(unit);
         }
+    }
+
+    /// <summary>
+    /// 获取指定世界位置半径内的单位列表（优先使用物理查询，若无 collider 将回退为按距离扫描所有 Unit）
+    /// </summary>
+    public List<Unit> GetUnitsInRadius(Vector3 center, float radius, string excludeTeamId = null)
+    {
+        var res = new List<Unit>();
+
+        // 尝试使用物理查询以获得更高性能（需要单位具有 Collider 且在 unitLayerMask 上）
+        Collider[] colliders = Physics.OverlapSphere(center, radius, unitLayerMask);
+        if (colliders != null && colliders.Length > 0)
+        {
+            foreach (var col in colliders)
+            {
+                var u = col.GetComponent<Unit>();
+                if (u == null) continue;
+                if (!string.IsNullOrEmpty(excludeTeamId) && u.teamId == excludeTeamId) continue;
+                res.Add(u);
+            }
+            return res;
+        }
+
+        // 物理查询未命中（可能场景未添加 Collider），先尝试使用空间哈希索引，再回退到遍历所有 Unit
+        if (spatialBuckets != null && spatialBuckets.Count > 0)
+        {
+            return QuerySpatialHash(center, radius, excludeTeamId);
+        }
+
+        Unit[] all = GameObject.FindObjectsOfType<Unit>();
+        float sqr = radius * radius;
+        foreach (var u in all)
+        {
+            if (u == null) continue;
+            if (!string.IsNullOrEmpty(excludeTeamId) && u.teamId == excludeTeamId) continue;
+            if ((u.worldPosition - center).sqrMagnitude <= sqr)
+                res.Add(u);
+        }
+
+        return res;
+    }
+
+    /// <summary>
+    /// 便利重载：以 tile 坐标和网格尺寸为输入
+    /// </summary>
+    public List<Unit> GetUnitsInRadius(Vector2Int centerTile, int radiusInTiles)
+    {
+        return GetUnitsInRadius(centerTile, radiusInTiles, null);
+    }
+
+    /// <summary>
+    /// 重载：以 tile 坐标和网格尺寸为输入，支持排除指定阵营
+    /// </summary>
+    public List<Unit> GetUnitsInRadius(Vector2Int centerTile, int radiusInTiles, string excludeTeamId)
+    {
+        float cellSize = gridCellSize;
+        Vector3 centerWorld = new Vector3(centerTile.x * cellSize, 0f, centerTile.y * cellSize);
+        float radiusWorld = radiusInTiles * cellSize;
+        return GetUnitsInRadius(centerWorld, radiusWorld, excludeTeamId);
     }
 
     // 性能统计方法
@@ -484,6 +626,103 @@ public class CombatDetectionSystem : MonoBehaviour
     private void UpdatePerformanceStats(float frameTime)
     {
         // 更新性能统计信息（可在Inspector中查看）
+    }
+
+    // 空间哈希索引（性能优化）
+    private Dictionary<long, List<Unit>> spatialBuckets = new Dictionary<long, List<Unit>>();
+    private Dictionary<Unit, long> unitToBucketKey = new Dictionary<Unit, long>();
+
+    private long GetBucketKeyForPosition(Vector3 pos)
+    {
+        float cellSize = Mathf.Max(0.0001f, gridCellSize);
+        int bx = Mathf.FloorToInt(pos.x / cellSize);
+        int by = Mathf.FloorToInt(pos.z / cellSize);
+        return ((long)bx << 32) | (uint)by;
+    }
+
+    private void AddUnitToSpatialHash(Unit u)
+    {
+        if (u == null) return;
+        long key = GetBucketKeyForPosition(u.worldPosition);
+        if (!spatialBuckets.TryGetValue(key, out var list))
+        {
+            list = new List<Unit>();
+            spatialBuckets[key] = list;
+        }
+        if (!list.Contains(u)) list.Add(u);
+        unitToBucketKey[u] = key;
+    }
+
+    private void RemoveUnitFromSpatialHash(Unit u)
+    {
+        if (u == null) return;
+        if (unitToBucketKey.TryGetValue(u, out var key))
+        {
+            if (spatialBuckets.TryGetValue(key, out var list))
+            {
+                list.Remove(u);
+                if (list.Count == 0) spatialBuckets.Remove(key);
+            }
+            unitToBucketKey.Remove(u);
+        }
+    }
+
+    private void UpdateUnitSpatialHashIfMoved(Unit u)
+    {
+        if (u == null) return;
+        long newKey = GetBucketKeyForPosition(u.worldPosition);
+        if (unitToBucketKey.TryGetValue(u, out var oldKey))
+        {
+            if (oldKey != newKey)
+            {
+                // 移动桶
+                if (spatialBuckets.TryGetValue(oldKey, out var oldList))
+                {
+                    oldList.Remove(u);
+                    if (oldList.Count == 0) spatialBuckets.Remove(oldKey);
+                }
+                if (!spatialBuckets.TryGetValue(newKey, out var newList))
+                {
+                    newList = new List<Unit>();
+                    spatialBuckets[newKey] = newList;
+                }
+                newList.Add(u);
+                unitToBucketKey[u] = newKey;
+            }
+        }
+        else
+        {
+            AddUnitToSpatialHash(u);
+        }
+    }
+
+    private List<Unit> QuerySpatialHash(Vector3 center, float radius, string excludeTeamId)
+    {
+        var res = new List<Unit>();
+        float cellSize = Mathf.Max(0.0001f, gridCellSize);
+        int minX = Mathf.FloorToInt((center.x - radius) / cellSize);
+        int maxX = Mathf.FloorToInt((center.x + radius) / cellSize);
+        int minY = Mathf.FloorToInt((center.z - radius) / cellSize);
+        int maxY = Mathf.FloorToInt((center.z + radius) / cellSize);
+        float rSqr = radius * radius;
+        for (int x = minX; x <= maxX; x++)
+        {
+            for (int y = minY; y <= maxY; y++)
+            {
+                long key = ((long)x << 32) | (uint)y;
+                if (spatialBuckets.TryGetValue(key, out var list))
+                {
+                    foreach (var u in list)
+                    {
+                        if (u == null) continue;
+                        if (!string.IsNullOrEmpty(excludeTeamId) && u.teamId == excludeTeamId) continue;
+                        if ((u.worldPosition - center).sqrMagnitude <= rSqr)
+                            res.Add(u);
+                    }
+                }
+            }
+        }
+        return res;
     }
 
     /// <summary>

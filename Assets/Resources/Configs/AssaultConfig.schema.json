@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AssaultConfig",
+  "type": "object",
+  "properties": {
+    "rallySafeRadius": {"type":"number"},
+    "bombEvadeSpreadRadius": {"type":"number"},
+    "scoutRecheckInterval": {"type":"number"},
+    "assaultCooldownRange": {
+      "type": "array",
+      "items": {"type":"number"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "assaultThreatThreshold": {"type":"number","minimum":0,"maximum":1}
+  },
+  "required": ["rallySafeRadius","assaultCooldownRange","assaultThreatThreshold"]
+}
+

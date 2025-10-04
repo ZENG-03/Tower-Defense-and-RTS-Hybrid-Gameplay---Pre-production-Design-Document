@@ -1,7 +1,15 @@
 {
-  "_schemaVersion": "1.0.0",
-  "_notes": "Assault AI behavior tuning. Units: seconds/meters as applicable.",
-  "rallySafeRadius": 3.0,
-  "bombEvadeSpreadRadius": 2.5,
-  "scoutRecheckInterval": 6.0
+  "assaultMode": {
+    "enabled": true,
+    "waves": 5,
+    "spawnIntervalSeconds": 10,
+    "enemiesPerWave": 10,
+    "enemyTypes": [
+      { "id": "grunt", "weight": 70 },
+      { "id": "tank", "weight": 20 },
+      { "id": "air", "weight": 10 }
+    ]
+  },
+  "notes": "This is a placeholder AssaultConfig. Update values to match game balance data."
 }
+

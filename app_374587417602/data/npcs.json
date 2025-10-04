@@ -1,0 +1,138 @@
+{
+  "npcs": [
+    {
+      "npcId": "npc1",
+      "name": "老科学家 伊莱亚斯",
+      "title": "蓝域研究中心主任",
+      "avatar": "https://s.coze.cn/image/YhBefuMfa-8/",
+      "favorability": 75,
+      "dialogueTree": {
+        "start": {
+          "text": "欢迎来到我的研究室，指挥官！最近蓝域世界出现了一些异常现象，我需要你的帮助来调查。",
+          "options": [
+            { "id": "accept", "text": "我很乐意帮助您，伊莱亚斯博士。" },
+            { "id": "ask_more", "text": "异常现象？具体是什么情况？" },
+            { "id": "busy", "text": "我现在有点忙，能不能稍后再说？" }
+          ]
+        },
+        "accept": {
+          "text": "太好了！我需要你去东部区域调查异常的能量波动。那里可能有新的资源点，也可能有危险。",
+          "options": [
+            { "id": "go_now", "text": "我明白了，我这就出发。" },
+            { "id": "ask_note", "text": "有什么需要特别注意的吗？" },
+            { "id": "ask_reward", "text": "这次任务有什么奖励吗？" }
+          ],
+          "rewardId": "r_npc1_accept_v1",
+          "reward": { "resources": { "metal": 100, "energy": 50 } }
+        },
+        "ask_more": {
+          "text": "根据我的仪器显示，那里的能量读数异常高，可能是一种新的能源矿石，也可能是某种未知的技术产物。需要实地考察才能确定。",
+          "options": [
+            { "id": "investigate", "text": "听起来很有趣，我去看看。" },
+            { "id": "danger", "text": "有危险吗？" }
+          ]
+        },
+        "busy": {
+          "text": "我理解，指挥官总是很忙。不过这件事很重要，希望你能尽快处理。我会在这里等你。",
+          "options": [
+            { "id": "ok", "text": "抱歉，我会尽快回来的。" }
+          ]
+        }
+      }
+    },
+    {
+      "npcId": "npc2",
+      "name": "商人 莉娜",
+      "title": "星际贸易商人",
+      "avatar": "https://s.coze.cn/image/SU5NAUTs5FA/",
+      "favorability": 50,
+      "dialogueTree": {
+        "start": {
+          "text": "你好啊，指挥官！我这里有很多好东西，要不要来看看？",
+          "options": [
+            { "id": "trade", "text": "我想看看商品清单。" },
+            { "id": "haggle", "text": "价格可以再便宜点吗？" }
+          ]
+        },
+        "trade": {
+          "text": "好的，今天我带来了一些稀有物品，如果你帮我解决一点麻烦，我可以打折出售。",
+          "options": [
+            { "id": "help_cases", "text": "说说看，需要我做什么？" },
+            { "id": "no_time", "text": "我现在没空，改天再说。" }
+          ]
+        },
+        "help_cases": {
+          "text": "有人在近郊抢劫我的货车，消灭那些强盗后我会给你一份酬劳。",
+          "options": [
+            { "id": "accept_job", "text": "我去帮你讨回公道。" }
+          ],
+          "rewardId": "r_npc2_job1",
+          "reward": { "resources": { "metal": 50 }, "items": [ { "id": "repair-kit", "qty": 1 } ] }
+        }
+      }
+    },
+    {
+      "npcId": "npc3",
+      "name": "前哨指挥官 卡尔",
+      "title": "防御前哨指挥官",
+      "avatar": "https://example.com/avatar/karl.png",
+      "favorability": 40,
+      "dialogueTree": {
+        "start": {
+          "text": "我们的前线据点受到频繁骚扰，能派队过来支援吗？",
+          "options": [
+            { "id": "send_supplies", "text": "我会派遣补给。" },
+            { "id": "no_help", "text": "暂时不能。" }
+          ]
+        },
+        "send_supplies": {
+          "text": "感谢！若能送来补给，我们会给你一些旧装备作为回报。",
+          "options": [ { "id": "confirm_send", "text": "我会准备物资。" } ],
+          "rewardId": "r_npc3_supplies_v1",
+          "reward": { "items": [ { "id": "alloy-ingot", "qty": 10 }, { "id": "medkit", "qty": 2 } ] }
+        }
+      }
+    },
+    {
+      "npcId": "npc4",
+      "name": "探险家 莉娅",
+      "title": "自由探险者",
+      "avatar": "https://example.com/avatar/lia.png",
+      "favorability": 60,
+      "dialogueTree": {
+        "start": {
+          "text": "我在废墟中发现了古代科技碎片，和我分享线索会有额外收获。",
+          "options": [
+            { "id": "share_clue", "text": "把线索告诉我。" },
+            { "id": "no_share", "text": "不想分享。" }
+          ]
+        },
+        "share_clue": {
+          "text": "太好了，这里有一小片能量结晶，我愿意分给你。",
+          "options": [ { "id": "thanks", "text": "谢谢你！" } ],
+          "rewardId": "r_npc4_clue_v1",
+          "reward": { "resources": { "crystal": 3 } }
+        }
+      }
+    },
+    {
+      "npcId": "npc5",
+      "name": "技术商人 赛文",
+      "title": "黑市商人",
+      "avatar": "https://example.com/avatar/seven.png",
+      "favorability": 20,
+      "dialogueTree": {
+        "start": {
+          "text": "我这里有非法改装部件，可以增强部队。你要不要尝试？",
+          "options": [ { "id": "buy_mod", "text": "让我看看。" } ]
+        },
+        "buy_mod": {
+          "text": "给我一定数量的合金锭，我就卖你一个改装模块。",
+          "options": [ { "id": "pay_mod", "text": "成交。" } ],
+          "rewardId": "r_npc5_trade_v1",
+          "reward": { "items": [ { "id": "combat-armor", "qty": 1 } ], "resources": { "metal": -200 } }
+        }
+      }
+    }
+  ]
+}

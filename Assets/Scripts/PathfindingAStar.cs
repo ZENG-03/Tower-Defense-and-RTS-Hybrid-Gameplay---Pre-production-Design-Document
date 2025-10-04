@@ -1,14 +1,23 @@
+// 文件: Assets/Scripts/PathfindingAStar.cs
+// 说明: A* 寻路与二叉堆优先队列实现，包含飞行路径缓存逻辑。
+// 注意: 算法对性能敏感，关键数据结构（优先队列、缓存）应避免在多线程中直接访问（当前为主线程使用）。
+
 using System.Collections.Generic;
 using UnityEngine;
 using System;
 
 /// <summary>
 /// 高效的二叉堆优先队列实现，替换占位的SimplePriorityQueue
+/// 使用对象池减少GC分配
 /// </summary>
 public class BinaryHeapPriorityQueue<T> where T : class
 {
     private List<PriorityNode> heap;
     private Dictionary<T, int> itemIndexMap; // 用于快速查找item在堆中的位置
+    
+    // 对象池相关
+    private static readonly Queue<BinaryHeapPriorityQueue<T>> pool = new Queue<BinaryHeapPriorityQueue<T>>();
+    private static readonly object poolLock = new object();
 
     public int Count => heap.Count;
 
@@ -28,6 +37,38 @@ public class BinaryHeapPriorityQueue<T> where T : class
     {
         heap = new List<PriorityNode>();
         itemIndexMap = new Dictionary<T, int>();
+    }
+    
+    /// <summary>
+    /// 从对象池获取优先队列实例
+    /// </summary>
+    public static BinaryHeapPriorityQueue<T> GetFromPool()
+    {
+        lock (poolLock)
+        {
+            if (pool.Count > 0)
+            {
+                var instance = pool.Dequeue();
+                instance.Clear(); // 确保状态干净
+                return instance;
+            }
+        }
+        return new BinaryHeapPriorityQueue<T>();
+    }
+    
+    /// <summary>
+    /// 将实例返回到对象池
+    /// </summary>
+    public void ReturnToPool()
+    {
+        lock (poolLock)
+        {
+            if (pool.Count < 10) // 限制池大小
+            {
+                Clear();
+                pool.Enqueue(this);
+            }
+        }
     }
 
     public void Enqueue(T item, float priority)
@@ -138,9 +179,24 @@ public class BinaryHeapPriorityQueue<T> where T : class
 public class PathfindingAStar
 {
     // 飞行路径缓存系统（增强版）
+    // key: 起点_终点_类型(F/G)
     private Dictionary<string, CachedPath> flightPathCache = new Dictionary<string, CachedPath>();
-    private const float CACHE_VALID_DURATION = 30f; // 缓存有效期30秒
-    private const int MAX_CACHE_SIZE = 1000; // 最大缓存数量
+    private const float CACHE_VALID_DURATION = 30f; // 缓存有效期（秒）
+    private const int MAX_CACHE_SIZE = 1000;        // 最大缓存条目
+
+    // 新增配置：
+    // allowDiagonal: 是否允许八方向寻路
+    public bool allowDiagonal = true;
+    public float diagonalCostMultiplier = 1.41421356f; // sqrt(2)
+    public bool preventCornerCutting = true; // 若为 true，斜向移动要求两个正交相邻格均可通行
+    
+    // 八方向移动代价矩阵
+    public float[,] movementCostMatrix = new float[3, 3]
+    {
+        { 1.414f, 1.0f, 1.414f },  // 左上, 上, 右上
+        { 1.0f,   0.0f, 1.0f },    // 左,  中心, 右
+        { 1.414f, 1.0f, 1.414f }   // 左下, 下, 右下
+    };
 
     private struct CachedPath
     {
@@ -186,15 +242,29 @@ public class PathfindingAStar
         return path;
     }
 
+    // 示例：A* 寻路方法
+    public List<Vector2Int> FindPath(MapGrid grid, Vector2Int start, Vector2Int goal)
+    {
+        // 调用完整实现，传入 null 表示没有具体单位（默认地面寻路）
+        return ExecuteAStar(grid, start, goal, null);
+    }
+
     private List<Vector2Int> ExecuteAStar(MapGrid grid, Vector2Int start, Vector2Int end, Unit unit)
     {
-        var open = new BinaryHeapPriorityQueue<PathNode>();
+        var open = BinaryHeapPriorityQueue<PathNode>.GetFromPool();
         var nodes = new Dictionary<Vector2Int, PathNode>();
         var closed = new HashSet<Vector2Int>();
+        
+        try
+        {
 
         var startNode = new PathNode(start) { g = 0, h = Heuristic(start, end) };
         open.Enqueue(startNode, startNode.f);
         nodes[start] = startNode;
+
+        // 预计算邻居偏移（4方向或8方向）
+        var ortho = new Vector2Int[] { new Vector2Int(1,0), new Vector2Int(-1,0), new Vector2Int(0,1), new Vector2Int(0,-1) };
+        var diag = new Vector2Int[] { new Vector2Int(1,1), new Vector2Int(1,-1), new Vector2Int(-1,1), new Vector2Int(-1,-1) };
 
         while (open.Count > 0)
         {
@@ -203,65 +273,218 @@ public class PathfindingAStar
 
             if (current.pos == end)
             {
-                return ReconstructPath(current);
+                var result = ReconstructPath(current);
+                open.ReturnToPool();
+                return result;
             }
 
-            foreach (var neighbor in grid.GetAdjacentTiles(current.pos))
+            // iterate orthogonal neighbors
+            foreach (var d in ortho)
             {
-                if (closed.Contains(neighbor.position))
-                    continue;
+                var np = current.pos + d;
+                var neighborTile = grid.GetTile(np);
+                if (neighborTile == null) continue;
+                if (closed.Contains(np)) continue;
+                if (!IsTileTraversable(unit, neighborTile)) continue;
 
-                if (!IsTileTraversable(unit, neighbor))
-                    continue;
-
-                var moveCost = CalculateMoveCost(unit, neighbor);
+                var moveCost = CalculateMoveCostWithMatrix(unit, neighborTile, d);
                 var tentativeG = current.g + moveCost;
 
-                if (!nodes.ContainsKey(neighbor.position))
+                if (!nodes.ContainsKey(np))
                 {
-                    var neighborNode = new PathNode(neighbor.position)
+                    var neighborNode = new PathNode(np)
                     {
                         g = tentativeG,
-                        h = Heuristic(neighbor.position, end),
+                        h = Heuristic(np, end),
                         parent = current
                     };
-                    nodes[neighbor.position] = neighborNode;
+                    nodes[np] = neighborNode;
                     open.Enqueue(neighborNode, neighborNode.f);
                 }
-                else if (tentativeG < nodes[neighbor.position].g)
+                else if (tentativeG < nodes[np].g)
                 {
-                    var neighborNode = nodes[neighbor.position];
+                    var neighborNode = nodes[np];
                     neighborNode.g = tentativeG;
                     neighborNode.parent = current;
-                    nodes[neighbor.position] = neighborNode;
+                    nodes[np] = neighborNode;
 
-                    // 更新优先队列中的优先级
-                    if (open.Contains(neighborNode))
+                    if (open.Contains(neighborNode)) open.UpdatePriority(neighborNode, neighborNode.f);
+                    else open.Enqueue(neighborNode, neighborNode.f);
+                }
+            }
+
+            // iterate diagonal neighbors if allowed
+            if (allowDiagonal)
+            {
+                foreach (var d in diag)
+                {
+                    var np = current.pos + d;
+                    var neighborTile = grid.GetTile(np);
+                    if (neighborTile == null) continue;
+                    if (closed.Contains(np)) continue;
+
+                    // corner cutting prevention: if either adjacent orthogonal tiles are untraversable, skip diagonal
+                    if (preventCornerCutting)
                     {
-                        open.UpdatePriority(neighborNode, neighborNode.f);
+                        var orth1 = grid.GetTile(current.pos + new Vector2Int(d.x, 0));
+                        var orth2 = grid.GetTile(current.pos + new Vector2Int(0, d.y));
+                        if (orth1 == null || orth2 == null) continue;
+                        if (!IsTileTraversable(unit, orth1) || !IsTileTraversable(unit, orth2))
+                            continue;
                     }
-                    else
+
+                    if (!IsTileTraversable(unit, neighborTile)) continue;
+
+                    var moveCost = CalculateMoveCostWithMatrix(unit, neighborTile, d);
+                    var tentativeG = current.g + moveCost;
+
+                    if (!nodes.ContainsKey(np))
                     {
+                        var neighborNode = new PathNode(np)
+                        {
+                            g = tentativeG,
+                            h = Heuristic(np, end),
+                            parent = current
+                        };
+                        nodes[np] = neighborNode;
                         open.Enqueue(neighborNode, neighborNode.f);
+                    }
+                    else if (tentativeG < nodes[np].g)
+                    {
+                        var neighborNode = nodes[np];
+                        neighborNode.g = tentativeG;
+                        neighborNode.parent = current;
+                        nodes[np] = neighborNode;
+
+                        if (open.Contains(neighborNode)) open.UpdatePriority(neighborNode, neighborNode.f);
+                        else open.Enqueue(neighborNode, neighborNode.f);
                     }
                 }
             }
         }
 
         return null; // 无路径
+        }
+        finally
+        {
+            // 确保优先队列被返回到对象池
+            open.ReturnToPool();
+        }
+    }
+
+    /// <summary>
+    /// 获取邻居偏移（4方向或8方向）
+    /// </summary>
+    private List<Vector2Int> GetNeighborOffsets()
+    {
+        var offsets = new List<Vector2Int>();
+        
+        // 4方向移动
+        offsets.Add(new Vector2Int(1, 0));   // 右
+        offsets.Add(new Vector2Int(-1, 0));  // 左
+        offsets.Add(new Vector2Int(0, 1));   // 上
+        offsets.Add(new Vector2Int(0, -1));  // 下
+        
+        // 8方向移动（如果允许对角线）
+        if (allowDiagonal)
+        {
+            offsets.Add(new Vector2Int(1, 1));   // 右上
+            offsets.Add(new Vector2Int(1, -1));  // 右下
+            offsets.Add(new Vector2Int(-1, 1));  // 左上
+            offsets.Add(new Vector2Int(-1, -1)); // 左下
+        }
+        
+        return offsets;
+    }
+    
+    /// <summary>
+    /// 检查是否为对角线移动
+    /// </summary>
+    private bool IsDiagonalMove(Vector2Int offset)
+    {
+        return Mathf.Abs(offset.x) == 1 && Mathf.Abs(offset.y) == 1;
+    }
+    
+    /// <summary>
+    /// 检查是否可以对角线移动（防止角落切割）
+    /// </summary>
+    private bool CanMoveDiagonally(Vector2Int currentPos, Vector2Int offset, MapGrid grid, Unit unit)
+    {
+        if (!preventCornerCutting) return true;
+        
+        // 检查两个相邻的正交格子是否可通行
+        var corner1 = new Vector2Int(currentPos.x + offset.x, currentPos.y);
+        var corner2 = new Vector2Int(currentPos.x, currentPos.y + offset.y);
+        
+        var cornerTile1 = grid.GetTile(corner1);
+        var cornerTile2 = grid.GetTile(corner2);
+        
+        return cornerTile1 != null && cornerTile2 != null &&
+               IsTileTraversable(unit, cornerTile1) && IsTileTraversable(unit, cornerTile2);
+    }
+    
+    /// <summary>
+    /// 使用代价矩阵计算移动代价
+    /// </summary>
+    private float CalculateMoveCostWithMatrix(Unit unit, MapGrid.Tile tile, Vector2Int offset)
+    {
+        float baseCost = CalculateMoveCost(unit, tile);
+        
+        // 使用代价矩阵
+        int matrixX = offset.x + 1; // 转换为矩阵索引 (0,1,2)
+        int matrixY = offset.y + 1;
+        
+        if (matrixX >= 0 && matrixX < 3 && matrixY >= 0 && matrixY < 3)
+        {
+            float matrixCost = movementCostMatrix[matrixY, matrixX];
+            return baseCost * matrixCost;
+        }
+        
+        // 回退到传统计算
+        if (IsDiagonalMove(offset))
+        {
+            return baseCost * diagonalCostMultiplier;
+        }
+        
+        return baseCost;
     }
 
     private float CalculateMoveCost(Unit unit, MapGrid.Tile tile)
     {
         float baseCost = 1f;
 
-        if (unit.isFlying)
+        // 基于 tile type 增加代价：例如障碍物/不可建造比空地代价高
+        switch (tile.tileType)
         {
-            // 飞行单位的移动代价受 flightCostMultiplier 影响
-            baseCost *= tile.flightCostMultiplier;
+            case MapGrid.TileType.Empty:
+                baseCost = 1f;
+                break;
+            case MapGrid.TileType.Resource:
+                baseCost = 1.2f;
+                break;
+            case MapGrid.TileType.Barracks:
+            case MapGrid.TileType.Base:
+                baseCost = 1.1f;
+                break;
+            case MapGrid.TileType.Obstacle:
+                baseCost = 5f; // 高代价，但如果可通行则付出代价
+                break;
+            case MapGrid.TileType.Unbuildable:
+                // Unbuildable 通常不可通行，若 unit.isFlying 且 airPassable 则允许，但代价可能更高
+                baseCost = tile.airPassable ? 1.5f * tile.flightCostMultiplier : 9999f;
+                break;
+            default:
+                baseCost = 1f;
+                break;
+        }
 
-            // 考虑燃料消耗
-            baseCost += tile.flightCostMultiplier * unit.fuelConsumptionPerTile * 0.1f;
+        if (unit != null && unit.isFlying)
+        {
+            // 飞行单位在计算时以 flightCostMultiplier 影响为主
+            baseCost *= tile.flightCostMultiplier;
+            // 融合燃料消耗影响（示例）：燃料越紧张，代价可上升（这里为演示）
+            float fuelFactor = (unit.maxFuel > 0) ? (1f + Mathf.Clamp01((unit.maxFuel - unit.fuel) / unit.maxFuel)) : 1f;
+            baseCost *= fuelFactor;
         }
 
         return baseCost;
@@ -349,7 +572,19 @@ public class PathfindingAStar
 
     private float Heuristic(Vector2Int a, Vector2Int b)
     {
-        // 使用曼哈顿距离作为启发式函数
+        if (allowDiagonal)
+        {
+            // Octile 启发式（八方向）:
+            // 设 dx = |ax-bx|, dy = |ay-by|
+            // 先走 min(dx,dy) 次对角，再走 (max - min) 次直线 => 更贴近真实 8 方向代价
+            int dx = Mathf.Abs(a.x - b.x);
+            int dy = Mathf.Abs(a.y - b.y);
+            int min = Math.Min(dx, dy);
+            int max = Math.Max(dx, dy);
+            float orthoCost = 1f; // 正交移动代价
+            return min * diagonalCostMultiplier + (max - min) * orthoCost;
+        }
+        // 仅四方向时使用曼哈顿距离（与代价模型匹配）
         return Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y);
     }
 

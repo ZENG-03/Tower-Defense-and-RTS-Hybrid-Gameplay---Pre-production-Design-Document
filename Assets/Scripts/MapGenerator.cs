@@ -1,3 +1,8 @@
+// 文件: Assets/Scripts/MapGenerator.cs
+// 说明: 地图生成器，负责随机或按种子生成关卡格局（不可建造区、初始建筑、中立结构、资源点与障碍）。
+// 目的: 为关卡编辑器与运行时生成可玩的地图配置，支持可重复（通过 seed）和多种策略（随机漫步等）。
+// 注意: 本脚本修改 MapGrid 与 BuildingRecord；如改动需同步 MapGrid 的契约。
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -240,3 +245,7 @@ public partial class BuildingRecord
     public Vector2Int position;
 }
 
+// 文件注释：
+// - 本脚本负责生成地图并初始化初始建筑、资源点、障碍与中立建筑。
+// - 采用随机化（可通过 seed 固定）并包含若干策略层（边界保护、不可建造区块、空中通行代价差异等）。
+// - 注意：MapGrid、BuildingRecord 等类型在项目其他文件定义，修改本脚本请同时检查这些类型的兼容性。

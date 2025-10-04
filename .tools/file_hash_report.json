@@ -1,0 +1,2791 @@
+{
+  "root": "C:\\Users\\12632\\塔防与RTS融合玩法前期设计文档（未开发）",
+  "scanned_count": 440,
+  "duplicate_content_groups": {
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+      {
+        "path": ".github/workflows/PlayMode-tests.yml",
+        "size": 0
+      },
+      {
+        "path": "Assets/Editor/AddressablesBuilder.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Editor/AIStrategyDirectorEditor.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Editor/AITransportTestTool.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Editor/CreateDefaultPrefabs.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Editor/MigrateUIToTMP.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Resources/Configs/AssaultConfig.json",
+        "size": 0
+      },
+      {
+        "path": "Assets/Tests/Editor/AntiAirEdgeCasesTests.cs",
+        "size": 0
+      },
+      {
+        "path": "Assets/Tests/PlayMode/AssaultModeTests.cs",
+        "size": 0
+      }
+    ]
+  },
+  "same_name_groups": {
+    "package.json": [
+      "package.json",
+      "app_374587417602/package.json",
+      "app_374587417602/mock_server/package.json",
+      "scripts/package.json"
+    ],
+    "README.md": [
+      "README.md",
+      "01-核心设计文档/README.md",
+      "01-核心设计文档/Samples/README.md",
+      "03-AI与系统设计/README.md",
+      "app_374587417602/README.md",
+      "app_374587417602/mock_server/README.md",
+      "app_374587417602/scripts/README.md",
+      "Assets/ProceduralPrefabs/README.md",
+      "Assets/Scenes/README.md",
+      "Assets/Scripts/Core/README.md",
+      "Assets/Scripts/LevelEditor/README.md",
+      "Assets/Scripts/UI/README.md",
+      "backend/README.md",
+      "mock_server/README.md",
+      "scripts/README.md"
+    ],
+    "性能优化指南.md": [
+      "性能优化指南.md",
+      "08-测试与优化/性能优化指南.md"
+    ],
+    "本地化方案设计.md": [
+      "本地化方案设计.md",
+      "03-AI与系统设计/本地化方案设计.md"
+    ],
+    "版本管理策略.md": [
+      "版本管理策略.md",
+      "06-管理与流程/版本管理策略.md"
+    ],
+    "world_example_descriptor.json": [
+      "02-技术实现文档/world_example_descriptor.json",
+      "app_374587417602/data/world_example_descriptor.json",
+      "Assets/Resources/world_example_descriptor.json"
+    ],
+    "DefaultCombatSystemConfig.json": [
+      "Assets/Configs/DefaultCombatSystemConfig.json",
+      "Assets/Resources/DefaultCombatSystemConfig.json"
+    ],
+    "Unit.cs": [
+      "Assets/Scripts/Unit.cs",
+      "Assets/Scripts/Combat/Unit.cs",
+      "Assets/Scripts/Core/Unit.cs",
+      "Assets/Scripts/Gameplay/Unit.cs"
+    ],
+    "AnalyticsManager.cs": [
+      "Assets/Scripts/Analytics/AnalyticsManager.cs",
+      "Assets/Scripts/Core/AnalyticsManager.cs"
+    ],
+    "AudioManager.cs": [
+      "Assets/Scripts/Audio/AudioManager.cs",
+      "Assets/Scripts/Core/AudioManager.cs"
+    ],
+    "Building.cs": [
+      "Assets/Scripts/Combat/Building.cs",
+      "Assets/Scripts/Core/Building.cs",
+      "Assets/Scripts/Gameplay/Building.cs"
+    ],
+    "Projectile.cs": [
+      "Assets/Scripts/Combat/Projectile.cs",
+      "Assets/Scripts/Core/Projectile.cs"
+    ],
+    "UnifiedAttackSystem.cs": [
+      "Assets/Scripts/Combat/UnifiedAttackSystem.cs",
+      "Assets/Scripts/Samples/UnifiedAttackSystem.cs"
+    ],
+    "AIManager.cs": [
+      "Assets/Scripts/Core/AIManager.cs",
+      "Assets/Scripts/Gameplay/AIManager.cs"
+    ],
+    "BuildingManager.cs": [
+      "Assets/Scripts/Core/BuildingManager.cs",
+      "Assets/Scripts/Gameplay/BuildingManager.cs"
+    ],
+    "ResourceManager.cs": [
+      "Assets/Scripts/Core/ResourceManager.cs",
+      "Assets/Scripts/Gameplay/ResourceManager.cs"
+    ],
+    "UnitManager.cs": [
+      "Assets/Scripts/Core/UnitManager.cs",
+      "Assets/Scripts/Gameplay/UnitManager.cs"
+    ],
+    "UIButtonStyle.cs": [
+      "Assets/Scripts/UI/UIButtonStyle.cs",
+      "Assets/TD_RTS/UI/UIButtonStyle.cs"
+    ],
+    "requirements.txt": [
+      "backend/requirements.txt",
+      "scripts/requirements.txt"
+    ]
+  },
+  "misplaced_cs": [
+    {
+      "path": "BuildTool.cs",
+      "size": 4426,
+      "sha256": "b64664e0a22054001d0c4dc9844e25eb72069122ced5a8fdbd3cf7ec99b0a465",
+      "ext": ".cs"
+    }
+  ],
+  "all_files": [
+    {
+      "path": "Addressables_远程部署与_CI_集成流程.md",
+      "size": 7266,
+      "sha256": "c5daec3ae4bb96c38f50c8e6a4f039ed3edfe06d3e568f3ad2aef9c9e891977a",
+      "ext": ".md"
+    },
+    {
+      "path": "AI_DEBUG_README.md",
+      "size": 6296,
+      "sha256": "f79b6e51db3a727fcb144579eb0bb1e4b0411779796560621def76d4132193a8",
+      "ext": ".md"
+    },
+    {
+      "path": "API_openapi.yaml",
+      "size": 4181,
+      "sha256": "f3b1ca38405fe3212f759a692e281485f87d6b1d7c2b45fbb234998f852fb541",
+      "ext": ".yaml"
+    },
+    {
+      "path": "API接口文档.md",
+      "size": 1447,
+      "sha256": "296ba397f38a505daab4a196d9c9fe52801727e533f0839040688cdfd802a53d",
+      "ext": ".md"
+    },
+    {
+      "path": "A_B测试框架.md",
+      "size": 2743,
+      "sha256": "4e2e27e4c863785ca42a41e7509071cc6e7ba86ac4500bbfa39ba11c72b9d6a8",
+      "ext": ".md"
+    },
+    {
+      "path": "BuildTool.cs",
+      "size": 4426,
+      "sha256": "b64664e0a22054001d0c4dc9844e25eb72069122ced5a8fdbd3cf7ec99b0a465",
+      "ext": ".cs"
+    },
+    {
+      "path": "CI_RUN_TESTS.md",
+      "size": 1564,
+      "sha256": "f4434819535773c4e64f9043236e14eb00558b0521044dacef042822a35760ef",
+      "ext": ".md"
+    },
+    {
+      "path": "CI_使用说明与部署指南.md",
+      "size": 3349,
+      "sha256": "b79be2810bd2a4f7e2a330b57687e9d0e9e597f95355b66e9bdd4c383b4cbf61",
+      "ext": ".md"
+    },
+    {
+      "path": "Credits.md",
+      "size": 1333,
+      "sha256": "d696c2555916daa92040a5ca75f3131bed5f481b89e484f099b9023d19a10f30",
+      "ext": ".md"
+    },
+    {
+      "path": "Credits_Template.md",
+      "size": 1782,
+      "sha256": "dfff462d2926aba40e65a69b6bb5c79430cddbc263971b5cfdc891e2679b329f",
+      "ext": ".md"
+    },
+    {
+      "path": "DEV_SETUP.md",
+      "size": 3165,
+      "sha256": "26fce242a06638909cdbac5d3f4bff75fe3fc7f979c2880e1ac74fd4c20eb491",
+      "ext": ".md"
+    },
+    {
+      "path": "export_independent_app.bat",
+      "size": 1342,
+      "sha256": "cded0c7636a8f753672243499c04f3e1fe71fb3cc11b37d7e772fd1ed5bfa052",
+      "ext": ".bat"
+    },
+    {
+      "path": "HUD_AI_UI_README.md",
+      "size": 5870,
+      "sha256": "af0962f2692c601bcd146d02b8e7483ee70927031f4d109ac706a189ecb60ffe",
+      "ext": ".md"
+    },
+    {
+      "path": "MVP需求说明书.md",
+      "size": 4293,
+      "sha256": "ca8821db0d498cb7fa9d8333008132fa013566138294449312eff8b2857240e3",
+      "ext": ".md"
+    },
+    {
+      "path": "package.json",
+      "size": 321,
+      "sha256": "7c874429c6d1ac4016afa3da0cfd4f2dd2225537d84a60614b54c8b73259b225",
+      "ext": ".json"
+    },
+    {
+      "path": "README.md",
+      "size": 7266,
+      "sha256": "a9baf66b4ef27b0f34d50543b3f1fb0d8ceb822fe7e2c0e7f0741812fb4e53f6",
+      "ext": ".md"
+    },
+    {
+      "path": "README_DEV_FEATURES.md",
+      "size": 17025,
+      "sha256": "558879b55650963b4c9d68ecccb4351100a821420bc299bcaf8f8df6fd6241e9",
+      "ext": ".md"
+    },
+    {
+      "path": "README_TRANSPORT_AND_TESTS.md",
+      "size": 4722,
+      "sha256": "3b3b4466e6b4c52d2613c7cb64095f34b66ab205679c77b67f144a4fba43e39f",
+      "ext": ".md"
+    },
+    {
+      "path": "run_app.bat",
+      "size": 1097,
+      "sha256": "1cd876805bb5e1b3d1c15c5c7fb5237ed9b96327dc4e38e3357ff36dc9b54524",
+      "ext": ".bat"
+    },
+    {
+      "path": "run_app_capture.bat",
+      "size": 689,
+      "sha256": "72d460d4730cc526172dd6ba3ab725a16c6382294e2f565dfb49552633c7f33c",
+      "ext": ".bat"
+    },
+    {
+      "path": "run_app_capture_log.txt",
+      "size": 345,
+      "sha256": "d6ef53b565749c938705ddfdb666b639faaa9da85cafeb2be08170bc08859eb7",
+      "ext": ".txt"
+    },
+    {
+      "path": "run_app_debug.bat",
+      "size": 1046,
+      "sha256": "95d72ed8e1ede668237f259cf8271bce84d62f38ce1b6f450a90a32d644df113",
+      "ext": ".bat"
+    },
+    {
+      "path": "run_app_debug_log.txt",
+      "size": 6191,
+      "sha256": "e11ca787fa7150a8761fdd74b136a54fdd51b12e5acaecbf2bde6209970e5960",
+      "ext": ".txt"
+    },
+    {
+      "path": "run_PlayMode_tests.bat",
+      "size": 1186,
+      "sha256": "e42bcb3cec9f56fce070ad02522481abb48cab2c412a1a985e8313333c78a44d",
+      "ext": ".bat"
+    },
+    {
+      "path": "ui_config_schema.json",
+      "size": 1845,
+      "sha256": "a441293420f59684ad2a1c32b8ee77c2d589b922197e951b4802c54b6991e8d0",
+      "ext": ".json"
+    },
+    {
+      "path": "UI_IMPLEMENTATION_CHECKLIST.md",
+      "size": 2132,
+      "sha256": "d8eaeab020dbd1981cd748969f1bd31dccbb3f2417c4e695cb0101d44ddf5393",
+      "ext": ".md"
+    },
+    {
+      "path": "ui_tokens.json",
+      "size": 464,
+      "sha256": "f4197529e2a843174358491fe3cbc8f51a76ca1ff5c2e9d30c32f957c3a4bdb5",
+      "ext": ".json"
+    },
+    {
+      "path": "UI_TOKENS_README.md",
+      "size": 522,
+      "sha256": "f52a6bd141a0c3228d7a57885afc64ce06273c558b4d1798dc4b105f28efa238",
+      "ext": ".md"
+    },
+    {
+      "path": "UI_UX简化设计.md",
+      "size": 17250,
+      "sha256": "2499c407fc742d9aee73407eead1129a6aee9485817f924a749b67667428cfa0",
+      "ext": ".md"
+    },
+    {
+      "path": "Unity_EXPEDITION_README.md",
+      "size": 2676,
+      "sha256": "f7c14ed58cec76e24a4325ee63157338ad4baee32641dd0b709d25fa0904c293",
+      "ext": ".md"
+    },
+    {
+      "path": "Unity项目开发完成报告.md",
+      "size": 10429,
+      "sha256": "f678d3342c4faf4611310cf2b3d93134c1d77f4e130df07e1e35a82b885b2823",
+      "ext": ".md"
+    },
+    {
+      "path": "关卡参数模板.md",
+      "size": 69702,
+      "sha256": "cd902a276e0e9251f93e6ecb649b535575204d5d355cf4e20247d7368502c70c",
+      "ext": ".md"
+    },
+    {
+      "path": "关卡编辑器开发完成报告.md",
+      "size": 7891,
+      "sha256": "9cea6059665fa44d39aac83354e516191ebbe7bc0077d0eafa97566e6401f97e",
+      "ext": ".md"
+    },
+    {
+      "path": "关卡设计优化.md",
+      "size": 35407,
+      "sha256": "9ae2c77d19812dcb646d5563d34b8b7a77fc4ee7062c280c6fe24eeb2ea2e36a",
+      "ext": ".md"
+    },
+    {
+      "path": "内容规划圣经.md",
+      "size": 4321,
+      "sha256": "3fa14d73b05ff064ef88a031706bee847919f287633a3d4b5f11bcf5ecec7994",
+      "ext": ".md"
+    },
+    {
+      "path": "功能完善与扩展路线图.md",
+      "size": 10230,
+      "sha256": "f71831fe9739a1bd4f59fed1281c8b5991b5c4bdacc982ac647a9ae4662baa1a",
+      "ext": ".md"
+    },
+    {
+      "path": "单机游戏版本管理方案.md",
+      "size": 34724,
+      "sha256": "57358a0e6340ef3842e3cab0757a23faa535328a5c18ffbb0d91bf20113a0378",
+      "ext": ".md"
+    },
+    {
+      "path": "地图随机生成设计.md",
+      "size": 50638,
+      "sha256": "423fde2e81531db9ca00f5eda35f6a207a01b3898adff26bf555fad1280d728b",
+      "ext": ".md"
+    },
+    {
+      "path": "埋点事件表.csv",
+      "size": 2667,
+      "sha256": "fe6d4fb99f9cf3bdd14d32bef9b73e58eba660c8c6f092bace3ea5b253b6cd63",
+      "ext": ".csv"
+    },
+    {
+      "path": "大世界玩法设计扩展.md",
+      "size": 11221,
+      "sha256": "d5d8e3aa5f3e1857c3aeac6a508db0a4f5e380d9f31ddd15ee53573d7213de8e",
+      "ext": ".md"
+    },
+    {
+      "path": "大世界玩法设计草案.md",
+      "size": 6564,
+      "sha256": "af1d78470ca3d402a623fbad943729626daffc4d5838f8f400b3a537716beb8d",
+      "ext": ".md"
+    },
+    {
+      "path": "安全反作弊系统设计.md",
+      "size": 18539,
+      "sha256": "c087337e10696824322206f1377301f32aead813f1cd7d670d18f86942f1e390",
+      "ext": ".md"
+    },
+    {
+      "path": "完善实现总结报告.md",
+      "size": 6849,
+      "sha256": "07861508f78d351128e04355ff608d0794b0005893331a3c2d9688266e6ade58",
+      "ext": ".md"
+    },
+    {
+      "path": "完善实现总结报告_第三轮.md",
+      "size": 11071,
+      "sha256": "8327a68f3e6523ad7fd51251f6921954d912137f3b76ff16cd4db12eeab3431b",
+      "ext": ".md"
+    },
+    {
+      "path": "完善实现总结报告_第二轮.md",
+      "size": 8638,
+      "sha256": "8307e90e8977c40aa1c00993edf17ce6a6ca5f219fe8758e01a549f5af6dc294",
+      "ext": ".md"
+    },
+    {
+      "path": "完善实现总结报告_第四轮.md",
+      "size": 11938,
+      "sha256": "6f4a939d43ca7181b1db9657094374487b452e3792c3a6dba95bf2b3f5732cc1",
+      "ext": ".md"
+    },
+    {
+      "path": "客服支持系统设计.md",
+      "size": 23292,
+      "sha256": "7feabdf1fbf4a57aff40d042aa8457b0d373018b74ca0e5dc2f9d0cec9ceb184",
+      "ext": ".md"
+    },
+    {
+      "path": "已完成与下一步.md",
+      "size": 6539,
+      "sha256": "469af83cfd7cc05232056ab4480f4d43088b89a72f96f660a936dca408a8c409",
+      "ext": ".md"
+    },
+    {
+      "path": "开发文案阶段性总结.md",
+      "size": 3133,
+      "sha256": "2a2bbdb0faaebea429732fe35626bb85519c7e12b95c4ac2c28a3dae3e594232",
+      "ext": ".md"
+    },
+    {
+      "path": "开发文档总目录.md",
+      "size": 4065,
+      "sha256": "d71982fcde2f4edcecb669b52f42741634c2301bfa4abce9c6b27624a3bacb3b",
+      "ext": ".md"
+    },
+    {
+      "path": "开发文档总索引.md",
+      "size": 4128,
+      "sha256": "1872fa80582d0d5c13600d4354d044930cda9387c4a32bb1eba93428765e71dc",
+      "ext": ".md"
+    },
+    {
+      "path": "性能优化指南.md",
+      "size": 2532,
+      "sha256": "13880f8553733bea3c21be39f1f7395f2605b61a4392c3cdc1a942d5f405bf5e",
+      "ext": ".md"
+    },
+    {
+      "path": "成就系统简化设计.md",
+      "size": 11518,
+      "sha256": "661731e60547d1b7798d8601696c6b59d73b68f7146f8ce9265734390c6ab308",
+      "ext": ".md"
+    },
+    {
+      "path": "技术实现细节文档.md",
+      "size": 3749,
+      "sha256": "5d0a8320a4041db5f9adb10cca7ae93fb2653178f7f451e83bec4426aee5dcd9",
+      "ext": ".md"
+    },
+    {
+      "path": "数据分析体系.md",
+      "size": 12545,
+      "sha256": "a4a120156bd00a005e2a72ced7579d4e745e690451d8a8ae811b90937666955d",
+      "ext": ".md"
+    },
+    {
+      "path": "数据库设计文档.md",
+      "size": 3311,
+      "sha256": "95b80c8762a9eefa38b6b3d965da386af22ef986e9c685059f01d06a61c0626b",
+      "ext": ".md"
+    },
+    {
+      "path": "文档整理变更清单.md",
+      "size": 5408,
+      "sha256": "f29eb67f57dd5579823b3049c8eca8ef88af40ad5eb645277761b64adf9a8355",
+      "ext": ".md"
+    },
+    {
+      "path": "文档整理方案.md",
+      "size": 3909,
+      "sha256": "f74016451f6b3f45e1ec7103a22a77d015448bd188e742a8433e26e73891349a",
+      "ext": ".md"
+    },
+    {
+      "path": "文档统一完成报告.md",
+      "size": 9882,
+      "sha256": "217149d6f4b46506ffc6dec362a59527250a1a1ebfd0eee382e7f20da662d329",
+      "ext": ".md"
+    },
+    {
+      "path": "新手引导系统设计.md",
+      "size": 10474,
+      "sha256": "846a98bf67e80d1439dde93b0c654fac7702a068c6963db946c55e6d4739504a",
+      "ext": ".md"
+    },
+    {
+      "path": "新需求分析与设计文档.md",
+      "size": 7511,
+      "sha256": "01447d58530c1efb777b87695752ac325339425bde6e6137a8432d4adac6f2ac",
+      "ext": ".md"
+    },
+    {
+      "path": "无障碍设计.md",
+      "size": 5283,
+      "sha256": "c5912e1331b27c600c4a1fc6abf22b802d6bf8bf5d1f432b3ca35ab890216b30",
+      "ext": ".md"
+    },
+    {
+      "path": "本地化方案设计.md",
+      "size": 4093,
+      "sha256": "a9262f9a98bc9e1ddb39018dd7e1342d78be761d3c67a4f4f3ea53f71892ff4d",
+      "ext": ".md"
+    },
+    {
+      "path": "法律合规文档.md",
+      "size": 8280,
+      "sha256": "f094a344c0bf9d3195bede9c7e5540545d148c47e3bb63ef87e63f30b24ffebd",
+      "ext": ".md"
+    },
+    {
+      "path": "游戏世界观深化.md",
+      "size": 11678,
+      "sha256": "4ea15bf505b081afb3522fb181535299e5158bef509fbaa23ab3692be8b79650",
+      "ext": ".md"
+    },
+    {
+      "path": "游戏世界观设计.md",
+      "size": 6735,
+      "sha256": "2fad5894c5423ad5bee3132a01da9ab2510e43abdf6977cb6eecda4dada5660f",
+      "ext": ".md"
+    },
+    {
+      "path": "游戏剧情设计文档.md",
+      "size": 6632,
+      "sha256": "eabab10adef3f81e4c72d5973c14a8e49b3096071cd1c61a91b9d6c49dc7e28d",
+      "ext": ".md"
+    },
+    {
+      "path": "游戏开发可行性分析报告.md",
+      "size": 9062,
+      "sha256": "024be3608fa08cc79b13844f02df714f468d8be26b72816f530808942b5279c0",
+      "ext": ".md"
+    },
+    {
+      "path": "灾难恢复方案.md",
+      "size": 2822,
+      "sha256": "addbb67d316433f4a7c6697097977507d6c0643256bb08e459f3c1b52b58c5bb",
+      "ext": ".md"
+    },
+    {
+      "path": "热更新系统设计.md",
+      "size": 35979,
+      "sha256": "258f9b49fc68b9c26961e3269ddf5161b2c14d8fde576baee284c3087dd7a63a",
+      "ext": ".md"
+    },
+    {
+      "path": "版本管理策略.md",
+      "size": 5741,
+      "sha256": "b553ca436d26a8d2ac3bd901820a13708d27a9bda44c1b5e94d465be74eba812",
+      "ext": ".md"
+    },
+    {
+      "path": "玩法优化与冲突解决.md",
+      "size": 5929,
+      "sha256": "b69b85b0131049db8eaa9ec3be23acd04b3ffd706e0466de81ff2b3afc87e041",
+      "ext": ".md"
+    },
+    {
+      "path": "生成完整开发文案-扣子空间.sln",
+      "size": 917,
+      "sha256": "0ab1ffdb7af20c853f2b7a1708d9bcc3bed65a2d555e8068e193d4d79267cd70",
+      "ext": ".sln"
+    },
+    {
+      "path": "第一阶段完成报告.md",
+      "size": 5829,
+      "sha256": "5fec49a7ab5ebc573394be6fb6be06705c16cad6cc994f1800e4997b58f2cc04",
+      "ext": ".md"
+    },
+    {
+      "path": "第一阶段实施计划.md",
+      "size": 2607,
+      "sha256": "6bd975c54ddc11797495121ecc48ebe8976d5aea26edff494e484324488841b4",
+      "ext": ".md"
+    },
+    {
+      "path": "第三阶段完成报告.md",
+      "size": 6304,
+      "sha256": "5a94f93d5352ff23e3de03c7707bb218a4b5ae5f0d5bf35a3d037fb7f7ba1592",
+      "ext": ".md"
+    },
+    {
+      "path": "第二阶段完成报告.md",
+      "size": 6380,
+      "sha256": "5e25bfd81e8658228e84f802dca56b89fea56db6da0ed5073d53a6077749d661",
+      "ext": ".md"
+    },
+    {
+      "path": "第五阶段完成报告.md",
+      "size": 8311,
+      "sha256": "923e26489e31040f520a9e7fad6b317b8604c6cc0dda81eaecce804050c49644",
+      "ext": ".md"
+    },
+    {
+      "path": "第四阶段完成报告.md",
+      "size": 7460,
+      "sha256": "ce9c44ffa3998ff52d87d8739612e96c3bf7612d0e1aa74d74bc1502f8a73256",
+      "ext": ".md"
+    },
+    {
+      "path": "第四阶段实施计划.md",
+      "size": 8095,
+      "sha256": "1977ae6e3b0b3b5845628877f75ac6a902054c64f4ad4e14a0c486400a340ba6",
+      "ext": ".md"
+    },
+    {
+      "path": "策略战场设计方案.md",
+      "size": 29222,
+      "sha256": "73550bb03ce9c9ac6da9c48a0f34de1516be7bce5526b9b62c5a6f3893db2695",
+      "ext": ".md"
+    },
+    {
+      "path": "系统设计全案.md",
+      "size": 4218,
+      "sha256": "3662ffd57ca40e2f02b78e2de19106127beddde4c758573e78c6e688368f437e",
+      "ext": ".md"
+    },
+    {
+      "path": "系统集成指南.md",
+      "size": 3855,
+      "sha256": "8f58ff3270cab059c31f573edff51faa9091a8196757f7b50e80375a2baebb03",
+      "ext": ".md"
+    },
+    {
+      "path": "经济系统设计文档.md",
+      "size": 3966,
+      "sha256": "573aff2d64c05a5cb79f1093c2836a39694387da7aa2314a65d6526a676b9451",
+      "ext": ".md"
+    },
+    {
+      "path": "美术资源与功能实现完成报告.md",
+      "size": 10612,
+      "sha256": "ca9fe6ece053d5df02430886a4d02a414613ff33ade225b1d2383aa6a08d1446",
+      "ext": ".md"
+    },
+    {
+      "path": "英雄背景故事.md",
+      "size": 7995,
+      "sha256": "2d4f2a9125484583659b4e137fd358e6248bbfdef112947b16ddfdf411638181",
+      "ext": ".md"
+    },
+    {
+      "path": "部署运维指南.md",
+      "size": 1748,
+      "sha256": "69a73b488d92012114ec2b8fb261abd14a1208f342e4683edc0176e679f3f892",
+      "ext": ".md"
+    },
+    {
+      "path": "项目可行性评估与完善建议.md",
+      "size": 3814,
+      "sha256": "9a31194ed3ef04c6a518105a89a3f1e42652d7e6b2523823a7cc5b05108c5dc3",
+      "ext": ".md"
+    },
+    {
+      "path": "项目完善建议与缺失文档.md",
+      "size": 7338,
+      "sha256": "4afbe9d5497c8ab30cbefc407273aa2ca8add49472cb7d079fbea25010550dec",
+      "ext": ".md"
+    },
+    {
+      "path": "项目总体完成报告.md",
+      "size": 10926,
+      "sha256": "df21e937a354d0ed8088f681dcd0d699ae2a6a50549c62321e6f693e312fba83",
+      "ext": ".md"
+    },
+    {
+      "path": "项目文档导航.md",
+      "size": 4805,
+      "sha256": "63d04e967e6eed54e921e24d607bfecd66080184b30b130fa733227fdd461170",
+      "ext": ".md"
+    },
+    {
+      "path": ".github/workflows/build_addressables_upload.yml",
+      "size": 3758,
+      "sha256": "67e32692fe459c059ad50e256b80ba584724468cdcff7829a797f5f85e1b2888",
+      "ext": ".yml"
+    },
+    {
+      "path": ".github/workflows/build_full_and_upload.yml",
+      "size": 3231,
+      "sha256": "29fdaf430a22ff22a840832bcbec708fa6af2fe82b0eafcd2e067bb5f84a42ca",
+      "ext": ".yml"
+    },
+    {
+      "path": ".github/workflows/i18n-validation.yml",
+      "size": 13200,
+      "sha256": "ab535a90d02ffbf74e9481f7f2aad5bd010df1a222350bab8e3124cb4adff009",
+      "ext": ".yml"
+    },
+    {
+      "path": ".github/workflows/PlayMode-tests.yml",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".yml"
+    },
+    {
+      "path": ".github/workflows/render-mermaid.yml",
+      "size": 1442,
+      "sha256": "d5248ff7b88b14850f21446ef90f954a98361c75bc077841b26422cc4f287739",
+      "ext": ".yml"
+    },
+    {
+      "path": ".vscode/extensions.json",
+      "size": 75,
+      "sha256": "99ad80dd86d99326e354f18a4a7f77a38434d39dad9c3503b3a9594e08bb01db",
+      "ext": ".json"
+    },
+    {
+      "path": ".vscode/launch.json",
+      "size": 178,
+      "sha256": "314af30527d85081412909337f20badb462068cfd21ce03a89e406df22e38afa",
+      "ext": ".json"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "size": 1492,
+      "sha256": "b0f8c5c24be25425d887eaee746198e1d65e1c129152d1dda849e934816d1f59",
+      "ext": ".json"
+    },
+    {
+      "path": "01-核心设计文档/README.md",
+      "size": 5047,
+      "sha256": "211ce1d91e2f0e5f47b80e28f550cef911739a576665cbbbb67bf7530cf5b092",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/关卡设计详细文档.md",
+      "size": 8720,
+      "sha256": "9865ed88690f2c77c24d0c75d2291fe22951526926563cd4afb4b98eee950e10",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/工程实现与接入说明.md",
+      "size": 5018,
+      "sha256": "1a8c1449b3df5adfb3e8d6921e118aaaafae9090fd4e91b62d47413396981eb3",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/建筑占领与摧毁系统设计.md",
+      "size": 7856,
+      "sha256": "55a5fd7a08c00c6d321adf0fc777e6fa826f300b3e7bdc3b00110e2bf04bec58",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/数值平衡设计.md",
+      "size": 8169,
+      "sha256": "6339706e5865a742f56f7d4e4b72bc2619b84be66590c241987986b04bbb0cae",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/数值索引.md",
+      "size": 2175,
+      "sha256": "59e557480169ae89b11308fc974ebd7e05b8bf396fb7362de35cd3ba80b8e8d1",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/文档维护与数据集中指南.md",
+      "size": 3200,
+      "sha256": "c3f77661fd70166d39b20e54febd7f52b02abc2e4476e55130d85701048f9046",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/暴兵模式_设计与测试指南.md",
+      "size": 10057,
+      "sha256": "ce0a7680c4008a2f09467232671191f69ed7bcee312852d6fd59ac7a7be958a9",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/核心玩法设计.md",
+      "size": 21263,
+      "sha256": "58bece8b1af26e1d9e188bf607d0482ecb8d5e7f2e39879bc93fe417dc2660c7",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/游戏玩法统一设计方案.md",
+      "size": 7767,
+      "sha256": "2b372f97749991a0fd754c27c6f9fb0421dcb8ec3396e197e193f8149158f22f",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/统一建筑系统设计（整合版）.md",
+      "size": 24521,
+      "sha256": "2d7e5af08dfb64202b27c3dc148192d0e2bcec1bd848f68a0b9c615cd97c43ad",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/统一攻击逻辑优化设计.md",
+      "size": 79968,
+      "sha256": "6899731a8ba65df71e18814ab588f0c65d44c1598615070407fee6be96681eed",
+      "ext": ".md"
+    },
+    {
+      "path": "01-核心设计文档/Samples/README.md",
+      "size": 1379,
+      "sha256": "b9ec49bbb388e23fe63be4ef1eb110bd03c07e84feac48a00102fe450260a0a8",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/CDN配置方案.md",
+      "size": 2014,
+      "sha256": "517b850770cb0f5cdff0bc4364988c2ccc6e5577ceb80b202424062f3db4f523",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/map_descriptor_schema.json",
+      "size": 2474,
+      "sha256": "9a8d78e6525fdcfb970d05ac87b9539092fead8c0369134fa7434dbbb6a8a174",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/map_world_descriptor_schema.json",
+      "size": 1866,
+      "sha256": "9baf3ff38ab8c27cbee5ba9e2834b5f7086fd90d3f9d5a2b3e82ad977b1c92ed",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/world_example_descriptor.json",
+      "size": 1499,
+      "sha256": "9b745b6f4c28b6b913d237da3b90be2cbc0da3b8ea4bb3512a4eac1f50e4f590",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/WORLD_README.md",
+      "size": 2817,
+      "sha256": "c2b8dc88dd895d8db6a3ca255504be22ab8ea2e72f09d43a155bb03f3bb6934f",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/单机游戏技术实现方案（概要）.md",
+      "size": 6816,
+      "sha256": "a873bc89e8b4b1a387c6e227a95007ba7eebe4af8a89ace5cf74facf35eb0110",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/客户端-服务端技术方案（概要）.md",
+      "size": 6216,
+      "sha256": "f7354afd4986ffba8bee97448b955bb9582a79710cc07f6b7f94bb98d0122c6c",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/技术实现文档.md",
+      "size": 21539,
+      "sha256": "f4fdd5b0cad026d76a45929778e659fa1ef2fc30edffb4e5598eeb56a1641b4f",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/技术实现细节.md",
+      "size": 38976,
+      "sha256": "1c953b670e1515377863eea8d41eb11be7bf91197e5167bc54a8d45306992692",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/技术实现细节完善.md",
+      "size": 28734,
+      "sha256": "04b87c9772aeb8c1f9bf890a6d54f4dea4004e87e98689c82eef3fb31ad9c4a8",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/日志系统设计.md",
+      "size": 2415,
+      "sha256": "8d1cf1d6af7adc3f9a84eba09b5537b9676391dc65c169d46e5334380af506af",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/灰度发布方案.md",
+      "size": 1624,
+      "sha256": "57f7761cf18c84c465e740d079cc22d4565f4754b4ef2d8b285f8b9d1cc9bc24",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/缓存策略设计.md",
+      "size": 2613,
+      "sha256": "781d1c58463ecebc74181a36518edbe738003a353ef9ab870d7bf625e1f2c7f1",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/网络协议设计.md",
+      "size": 3543,
+      "sha256": "96b9568472cf5468c9a0b5fb645b91cacef7121ba1fbd415b1657ee60051356a",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/负载均衡方案.md",
+      "size": 2127,
+      "sha256": "13b881fad01513d83cab2a5c7e7ad8773a2e76d016ad8aff611738c478107d34",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/配置校验与热更流程.md",
+      "size": 3032,
+      "sha256": "22fc6ae3617ecc1ed3ee82af0050f5e7f00da25078fc2fc94cd600f9c0b50731",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/配置管理系统.md",
+      "size": 2081,
+      "sha256": "38fbf1832839a4f804ef1d6fa174aa34a3253a5ce916bf2755844ffd0d5df7f9",
+      "ext": ".md"
+    },
+    {
+      "path": "02-技术实现文档/schemas/assault_config.schema.json",
+      "size": 616,
+      "sha256": "3b42423c9712e9139b3acf36373de5f8a1ea6b998f80b0bfcae723d27d4fde91",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/schemas/default_combat_system_config.schema.json",
+      "size": 3638,
+      "sha256": "1bb8cc3131e2034c50eb4ee8882b7d92338a0e4d7e68a992aa99a11306364d13",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/schemas/difficulty_config.schema.json",
+      "size": 1645,
+      "sha256": "dccdb8b49af919caea46a73081c2e5a9e05b279ac8383ea1f1b8308e0184c9a2",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/schemas/hero_bond_table.schema.json",
+      "size": 1811,
+      "sha256": "2b1c5df1fd36856e4cdf7db11b6b8acbe9bcda56b54a784354d4b6d74ee06587",
+      "ext": ".json"
+    },
+    {
+      "path": "02-技术实现文档/schemas/hero_star_bonuses.schema.json",
+      "size": 1034,
+      "sha256": "dd98be2ee154c1227da351a084e03460754b581defe2eadc6c372372ff29b794",
+      "ext": ".json"
+    },
+    {
+      "path": "03-AI与系统设计/AI_空军与防空集成.md",
+      "size": 2984,
+      "sha256": "a135b64a87517ceeaaad38bdff9586ffbabf7b5e287e5636317d7932ca5f588c",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/AI实现方案对比.md",
+      "size": 14075,
+      "sha256": "66107748181b0b2aebc397427a7659a1a390903ff0dacc989e20620fd3ea2a5b",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/README.md",
+      "size": 1366,
+      "sha256": "833436c248c24bd23442da48d1712b5e13105fbfc695a133140d5092cf680607",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/智能AI系统设计.md",
+      "size": 121019,
+      "sha256": "0464d82b96dde16ddbce1b008941c8bb6cada991653e76234dff845b3c5b11c5",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/本地化方案设计.md",
+      "size": 2047,
+      "sha256": "f2b52d4fea2d1c83f707bcb751afeef699a9e7ff3ce22a55ffd512d7065682c2",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/群体智能AI系统设计.md",
+      "size": 16765,
+      "sha256": "9c664011585a7552cdd5fa5063a826591422e2a9f9a52f59da1e516512a09313",
+      "ext": ".md"
+    },
+    {
+      "path": "03-AI与系统设计/默认空军数值与平衡建议.md",
+      "size": 4136,
+      "sha256": "5d870c3ba6caa0b36c197e88b79ebfa62d21092cee8f24bf07ac5136deb6e8c3",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/AssetStore_采购清单与替换策略.md",
+      "size": 4694,
+      "sha256": "175e1611a22394039a92c2ec420cb809dd8cab8a2ad4a9cc6edd99efab1b1dc1",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/UI界面设计规范.md",
+      "size": 9294,
+      "sha256": "bd8aee525ae473addef56464a48b1eedc4f4e78bbf3077526dc021724289519a",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/免费素材采购与集成清单.md",
+      "size": 4149,
+      "sha256": "dd0321c404110656a8e692848238f426bda207f91413236da134e38682b6e9d6",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/动画系统设计.md",
+      "size": 4000,
+      "sha256": "f194d300e42fb22529e46085e0bbbb3fbff31c8544bdf151dddd6f5b8e8e2267",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/美术与素材包清单.md",
+      "size": 6215,
+      "sha256": "34a1d06be2680f9afdb2bf3b54f761d14da6e05c2d5af2b9252cc397150edb54",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/美术风格统一规范.md",
+      "size": 8047,
+      "sha256": "38fe2877435cdd8df07fad993aaa506ef266ef90292fdc7c9fde26b095a46a49",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/角色设计文档.md",
+      "size": 28485,
+      "sha256": "6750d8bc4898de2e5a2e73c42ac1df6184158a58ed29ff7acc2fd6f58909c315",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/角色设计详细规范.md",
+      "size": 6372,
+      "sha256": "d6a1ebf041b3e16e1a5173f9824b99db6fa2418c58ce815bd5e9012cef7a15b0",
+      "ext": ".md"
+    },
+    {
+      "path": "04-美术与内容/音效设计文档.md",
+      "size": 27594,
+      "sha256": "d6ad504cae21574714439a5bdff73a88317b62bb1f34b0f79de065756c14088e",
+      "ext": ".md"
+    },
+    {
+      "path": "05-运营与推广/IAP_埋点与分析设计.md",
+      "size": 4071,
+      "sha256": "8418409243a05e56c67f99cc2dfb571b608a45b7d5c2ac4ba12cfbbbf137ae36",
+      "ext": ".md"
+    },
+    {
+      "path": "05-运营与推广/市场推广方案.md",
+      "size": 6098,
+      "sha256": "4979d6f5b13f4cd9a578630d6575ee02084535170c5f24383a9470c32dd7c363",
+      "ext": ".md"
+    },
+    {
+      "path": "05-运营与推广/用户分层运营策略.md",
+      "size": 4830,
+      "sha256": "be12a07c47c93ba8d4595b21493045759f14e76d88bf867a5948812248b4defe",
+      "ext": ".md"
+    },
+    {
+      "path": "05-运营与推广/社区运营KPI体系.md",
+      "size": 5845,
+      "sha256": "8f80f8cd2ccbf271cc3a6fb279a4327f5a97061597183c6a631ce94687b9d273",
+      "ext": ".md"
+    },
+    {
+      "path": "05-运营与推广/运营活动策划.md",
+      "size": 4167,
+      "sha256": "94826189ec43681bfeec5f80499383985abfd17b26cca7bb19f64ee587c020d5",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/6个月周级细化计划.md",
+      "size": 4463,
+      "sha256": "df65c99787d4c6dffc436a3cc17633a38cb8dcc29fef4f27c2198579be80b95f",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/开发步骤细化文档.md",
+      "size": 4366,
+      "sha256": "1f91b42d6d61f191c9e71b2e4c08cfa468f20d0235fe49fa1f4103bd77e21d04",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/文档标准化模板.md",
+      "size": 8623,
+      "sha256": "d48269eb4a6c04288cd5cc93211b7851b350899fd4246caba0c95a90482aaeb3",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/文档管理流程.md",
+      "size": 13181,
+      "sha256": "59e93081b44cf7e9aadaff3777a4414ed95db17c1a8fee7c298f8bbcc1d14982",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/版本管理策略.md",
+      "size": 2172,
+      "sha256": "9106a7919c5e67133db304ee0c57f1155540b27fc33aebc3297bae4f0a6d73d8",
+      "ext": ".md"
+    },
+    {
+      "path": "06-管理与流程/项目管理计划.md",
+      "size": 5010,
+      "sha256": "1f328989c8a94ec84f7f014001eaa3f97471c04c069d494a5d90963a377949e3",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/PVP模式设计文档.md",
+      "size": 4061,
+      "sha256": "465cb112599c16867054ff046f433dbb42132d057de3adaa74dcf6c9aa2ea8ed",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/UGC内容生态建设.md",
+      "size": 4610,
+      "sha256": "47d483d7bb2e155d20bb13576f5058e847b9f9986a5179066ec40bb3867f4769",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/创新建议与系统扩展.md",
+      "size": 4655,
+      "sha256": "386675c5d54ababbda3fa4e63465d899477b4eedf2bbc5c30d4da6847e2726fb",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/战术卡牌系统设计.md",
+      "size": 4690,
+      "sha256": "4bc58eb4cb1e88ba690930da3be67730b5d8030abcdfcba3bf0fafde55802e78",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/统一玩法模式设计文档.md",
+      "size": 10883,
+      "sha256": "f24364070d40ae8b7648ba18d641fc38f9801e778ea1f21273fa11ebb3632149",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/肉鸽模式设计文档.md",
+      "size": 11480,
+      "sha256": "d66ae2c6823ba37f9870ad6d3c0b321f58a52f2aeb9fc01fc1fb1cd09a116ded",
+      "ext": ".md"
+    },
+    {
+      "path": "07-扩展功能/英雄系统进阶设计.md",
+      "size": 5401,
+      "sha256": "477cc1b7dd26fa29fa6eb4b6c1128df12ced1793e805ec275121b9aea1170786",
+      "ext": ".md"
+    },
+    {
+      "path": "08-测试与优化/兼容性测试矩阵.md",
+      "size": 8657,
+      "sha256": "419fed54fe5efcd38bd3e5a605a05e72288e480adf1b09ac1d850421dd434b09",
+      "ext": ".md"
+    },
+    {
+      "path": "08-测试与优化/性能优化指南.md",
+      "size": 38737,
+      "sha256": "baa9ebc6097e062b993828cb0fc5a2125766f6dcfa79840b671e33ed2e5a9ac4",
+      "ext": ".md"
+    },
+    {
+      "path": "08-测试与优化/测试用例全集.md",
+      "size": 3583,
+      "sha256": "324d17807165de0044f2c94f40c681aa2ce653aea846f67213abf3cb867288ad",
+      "ext": ".md"
+    },
+    {
+      "path": "08-测试与优化/监控告警系统设计.md",
+      "size": 2275,
+      "sha256": "1a500562f1e4b8b572f2316fb27c0a2e94af0fa53a45689f3315cc565c5ec2e3",
+      "ext": ".md"
+    },
+    {
+      "path": "08-测试与优化/自动化测试框架.md",
+      "size": 18501,
+      "sha256": "addac0eed36bbcc6a411bdca0a2e25cbe3932bf177d1c0795fa39b48c08df071",
+      "ext": ".md"
+    },
+    {
+      "path": "09-备份与废弃/塔防游戏《守护阵地》开发工作流程设计文档0.23257023275090227.md",
+      "size": 59748,
+      "sha256": "47e5a27168fce5b80f0aac3604e95723008d453616c76e6256360259a7c6d1d8",
+      "ext": ".md"
+    },
+    {
+      "path": "09-备份与废弃/新游戏设计可行性报告：融合塔防与RTS元素的创新探索0.4304830291259525.md",
+      "size": 55402,
+      "sha256": "7083863d7cdeadd1e079c1095a4bfd07d523436de99291633f57038d9bea6cec",
+      "ext": ".md"
+    },
+    {
+      "path": "09-备份与废弃/进攻模式建筑系统设计.md",
+      "size": 32942,
+      "sha256": "4d8b0917135651e1f88d3b84df64b4a816b90c948897471a0f9d13029ff0cd9e",
+      "ext": ".md"
+    },
+    {
+      "path": "app_374587417602/app.json",
+      "size": 1274,
+      "sha256": "5c1e109420de29506c5e1fbc5148bdaf1b2cfceca2926e4efd8ca88cfdbe8643",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/eas.json",
+      "size": 376,
+      "sha256": "e3e680dd94d7aa04f687fec8b927c8efea6f04af89fd3b98e1f0c1259aa528f0",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/package.json",
+      "size": 2140,
+      "sha256": "37b82018980acc186218ae5cc7f7bb0d24174efa9b3ab3bf13aa9cbbf12d4f25",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/prd-374587417602-v4.md",
+      "size": 40609,
+      "sha256": "ce999e2f8260881f218ee4b4d3dab91a392458c9b78edd467919baa6aa51f9bf",
+      "ext": ".md"
+    },
+    {
+      "path": "app_374587417602/README.md",
+      "size": 1726,
+      "sha256": "65ed7dfa512abbbaf4f1a55ede7d717232477bd9d6162d1794b8a51630294005",
+      "ext": ".md"
+    },
+    {
+      "path": "app_374587417602/TASKS_BIG_WORLD.md",
+      "size": 2988,
+      "sha256": "fde52c416f83bec45e1f1fb250f1b760662ccbaad0261d6eb1b920f9109fa268",
+      "ext": ".md"
+    },
+    {
+      "path": "app_374587417602/tsconfig.json",
+      "size": 338,
+      "sha256": "3e7c3df23cc6044a17a04686dcf4f3146cf13525a9b7df47e0b60941f324b1b6",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/data/items_catalog.json",
+      "size": 2324,
+      "sha256": "b1dbc55d457eb126e52c315e5c9aeb01625197ea77f87e3700a3ab092a17f7a5",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/data/npcs.json",
+      "size": 5791,
+      "sha256": "241dfdff366c328c99b23995cc6e38f2ad4fe9065c37fe30687d1b0092fa8293",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/data/world_example_descriptor.json",
+      "size": 16109,
+      "sha256": "7902183fc0b2238855690958e649c6ada6432bd0babec718d152e54c425bfe43",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/mock_server/openapi.yaml",
+      "size": 5195,
+      "sha256": "87b2040b0f4ba3829e1a68b38c4c23661a94068fbaa3d0d15a5525e12be47196",
+      "ext": ".yaml"
+    },
+    {
+      "path": "app_374587417602/mock_server/package.json",
+      "size": 272,
+      "sha256": "55a8b7da57c46320a7e3e4cd3b86841246b0ff98422dc199e85d58c78cc43598",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/mock_server/README.md",
+      "size": 1083,
+      "sha256": "e5538066975f54cf369299df86c1ea5b7a84dba389bde0efa0c008d7853d3d56",
+      "ext": ".md"
+    },
+    {
+      "path": "app_374587417602/mock_server/data_storage/claims.json",
+      "size": 25,
+      "sha256": "a2fc43112e253581639441e65dc6285ba98dab6455ba347fdc1e65e5e65902f3",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/mock_server/data_storage/expeditions.json",
+      "size": 6,
+      "sha256": "d6adc7da85681acae891bc825b2f5a74e55820538fb930ee417c6739d3226d93",
+      "ext": ".json"
+    },
+    {
+      "path": "app_374587417602/scripts/README.md",
+      "size": 1076,
+      "sha256": "987d7f8535f4e0964c29df6eed1656fa5e0e5c8dc70a6b72c943512dbd336de8",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/FileBrowsers_README.md",
+      "size": 5233,
+      "sha256": "d1b5435e67f6074e98fbf64e0b906a4fe6faf6cf92c763b8622f185cad3ee6ed",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Configs/DefaultCombatSystemConfig.json",
+      "size": 186,
+      "sha256": "4244585d5b866d7823818534b53e40b33ff9b7564921f034b11b44b2109979ae",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Editor/AddressablesBuilder.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AddressablesDefineHelper.cs",
+      "size": 2321,
+      "sha256": "d87a17894682442eda9aa132d90bd08ddac95bb5b7a314e0746a7aac61a38d90",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AddressablesHelper.cs",
+      "size": 8551,
+      "sha256": "7f9a9a488f3680aba9a5cd4cc921cfafa49eeb46ad9a20d0bdda9165079aa912",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AddressablesHelper_AddressablesAPI.cs",
+      "size": 4041,
+      "sha256": "aeeccd702ed1ac9fab3b3d8c51431d0c97b91ba5dd4172795bf05b2a263f92d5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AISetupTool.cs",
+      "size": 5100,
+      "sha256": "3db52c46163ff51a7c7e3beb44dd52999d54c66e604da8fd6a8f2f6963f11191",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AIStrategyDirectorEditor.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AITransportTestTool.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AntiAirHeatmapWindow.cs",
+      "size": 4400,
+      "sha256": "93153e6334ac9e5fe5af09e6389e1a8fe3a4998aa641be69ce865d42d37d553e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/AutoReplacePrefabs.cs",
+      "size": 6733,
+      "sha256": "c17b5edd741faf5b8c3dc2ed9c7a12b9768988b7668d9701204ce7a27c4a22bf",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/BatchConfigureUnitPrefabs.cs",
+      "size": 3690,
+      "sha256": "6c2d52f77ab142d15f679ed3dcc13e0fb73876ddebd054d0b98d07fdabc7b3e1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/ClearReservations.cs",
+      "size": 2072,
+      "sha256": "b78bb6cb56f278d14f07d04b2ec3550429063ba962df0b8157e14be68ecf127a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateAIHUDPrefab.cs",
+      "size": 14477,
+      "sha256": "7b4d1ac673ad06dc1e7cf235415160f3f8b9ac6ca5def385d5acac5b41027421",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateCapturePanelPrefab.cs",
+      "size": 8337,
+      "sha256": "f6666088e5251098e8dbb72fb5b48bb4f1f5a3e132bdbeb737dd479fca496d74",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateCombatDemoScene.cs",
+      "size": 2479,
+      "sha256": "88bd7a06e59cfe107a2a7034b2ec0b9930ad2d9d03e50f08ee0b3bfccae66d04",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateDefaultAssets.cs",
+      "size": 1501,
+      "sha256": "7d5cc839b5a27e8b53f26b0a67091d80b71f86482b2fb357aa23dbd910cd025c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateDefaultDropEffect.cs",
+      "size": 4862,
+      "sha256": "7d07b5e1d7105cf3994cf48dff2588fc7d79b8192285eb5ee50e92a95f6c109e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateDefaultPrefabs.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateEntityStatsSO.cs",
+      "size": 3028,
+      "sha256": "52512d49985e66724648df7f1797e8e424955f217e6c1f91846c94152616be42",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateFOWMaterial.cs",
+      "size": 1052,
+      "sha256": "4e0ba31f9a3f33821f6943b8013c5106b690b4ac8287584b556e4c6aa942badb",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateHUDAndPrefab.cs",
+      "size": 9582,
+      "sha256": "19b27b359c04042ca893c39dcf8bea7b63bae42bc7f3ff1bcd171a466a7af89b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/CreateProductionHUDPrefab.cs",
+      "size": 6829,
+      "sha256": "43153edd0a16da193032cd5c0f0bb1c384d9a18fa636d4f89996249b87157715",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/EnsureTMPDefine.cs",
+      "size": 1830,
+      "sha256": "931ec250446a8dd13b2aca21d87dbd7dcf8d0784db88dfad19b73adfa6950e62",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/FileBrowserDefines.cs",
+      "size": 1784,
+      "sha256": "c319c6cf52a0f4b059714b663026f3e53df798236c11d02963edcf5c0c3c3cef",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/GenerateDefaultUnitRoleInfo.cs",
+      "size": 2405,
+      "sha256": "3f6978993ef6cbd1332f1337f2b8196200ae4cf68de1ffd8c352803f8b8273b3",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/HUDPrefabSettingsWindow.cs",
+      "size": 41012,
+      "sha256": "d8ff67cfc48b2a71893f3167c2774b33979faca7d5fd61db76360fba9b9fbb6a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/HUDProjectSettings.cs",
+      "size": 1399,
+      "sha256": "3e10c7159019a13e87634b879efebef6aba444745c19a55c53e2259426e812fa",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/HUDProjectSettingsProvider.cs",
+      "size": 1610,
+      "sha256": "f1ecc57256d8fd7b63a4725ca1a441d49c3e6d4f9074c1dfb53d9b1d3f7eaad5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/HUD_TOOLS_README.md",
+      "size": 4663,
+      "sha256": "ba17d4847204b1fbdcf001e7713a121f6f4d87386bfb1ded5c832b7582810dcd",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Editor/I18nValidator.cs",
+      "size": 15079,
+      "sha256": "16b01832325fec50252bbe4d4dd992658d81dd5d936e106f0ccd079061f54bb5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/ImportUITokens.cs",
+      "size": 6717,
+      "sha256": "d74be8a83c9881ed325cf2fee71763e781211038f98bbd7ec7a93092aa043ff6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelConfigBatchImporter.cs",
+      "size": 4311,
+      "sha256": "f6e8148c1b3cca1753c1b9088d097b4f309f224cb414ba2638e367a0d51cb11a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelConfigImporterExporter.cs",
+      "size": 4353,
+      "sha256": "3b25e13facb530e2771a11cefe5282197641db6d4e265a11ba0af4e9c9674152",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelJsonToSO.cs",
+      "size": 17467,
+      "sha256": "8f5c32517dacf624019e3e69795a13b51177492a0f6980f59bfb4ef7847648aa",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelPipelineWindow.cs",
+      "size": 7755,
+      "sha256": "a95a723d0b9adc89011a91f5cd194004b2b360246215851630baf2934ca68d86",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelSchemaValidatorWindow.cs",
+      "size": 7245,
+      "sha256": "0b56201644a90d1008ea099a0178f73bed895f6be88a161c27bb4bff3067a771",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LevelValidator.cs",
+      "size": 3255,
+      "sha256": "44ff1d3b6d9b684c4fbeae42d6dae9cdfa1c6ad7867655feef87bb0147d33b13",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/LineChartGraphicEditor.cs",
+      "size": 1689,
+      "sha256": "b2204e9a4e60c2c9ba96b585bee0d9eb2dc8c884720a0d2de6d0b5a7928a5993",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/MapDesignerWindow.cs",
+      "size": 8460,
+      "sha256": "989531f7f26094e9f708e897ca168c4b47b512c2bddb7d92a0d25616394fbd1b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/MigrateUIToTMP.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/NavPathPreviewWindow.cs",
+      "size": 6831,
+      "sha256": "d942071f0506f12bc7adb503ef8f5c5df577a24e93b01c61b88d30baa6b4b57f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/ProceduralModelGenerator.cs",
+      "size": 10351,
+      "sha256": "de53fc32fc42546774a75b2f8bac2285a05a4b63e8eba824d9739a19ec255d6f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/ReservationSystemEditor.cs",
+      "size": 11353,
+      "sha256": "b37192cc378f6fab223e4d1aa7dbd47ec33d95088be2e36ac037c464916d69c9",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/RTSRuntimeMonitorWindow.cs",
+      "size": 5464,
+      "sha256": "5a1ee306331371a12efc813f0b729d6397dfbef171cfea35fc873e053d1041cb",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/SchemaToSoGenerator.cs",
+      "size": 16578,
+      "sha256": "b882474c806ff96e9f881d5d28b8b994fa1b8112f7ecc132be69bab01e2e7101",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/SetupTransportSmokeTest.cs",
+      "size": 1935,
+      "sha256": "c4c49a98ba8751d520d36004d7130d93eb8af7d3752a73a9085290c33ef889cf",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/UAParameterSweep.cs",
+      "size": 13446,
+      "sha256": "a49cd8d488dd90211d2fab7d0e0a3daa1f97ede0c5e3476c42e5905ad331e261",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/UIButtonStyleEditor.cs",
+      "size": 3963,
+      "sha256": "12430686f641d1a8714917b162be07f25fd4920e034b6233fb7db490d1bb3cd8",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/Tests/AddressablesHelperTests.cs",
+      "size": 1874,
+      "sha256": "729de854583ffd382e64f8f1bb0fb38835fbd18ca8eb501c701d1d73ec093c48",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Editor/Tests/UIButtonStyleTests.cs",
+      "size": 2844,
+      "sha256": "cf6f5e3853e92ab21215d40708e90cffd4d4ecbc6004c3b0af5602b877292e77",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/ProceduralPrefabs/README.md",
+      "size": 3159,
+      "sha256": "11fc3d05554e25b8a35bcec632f1f3ce649d6053d46e3c968a3b4697755969c8",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Resources/DefaultCombatSystemConfig.json",
+      "size": 1183,
+      "sha256": "48f8ada8422c7085862131e99b4827de8115b70f4796945890a1a5d0d2567bdb",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/world_example_descriptor.json",
+      "size": 577,
+      "sha256": "91f35c6187fab34063c7f2481057ff071cf76a206cb9029e14f7f31ddeb7b4fd",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Configs/AssaultConfig.json",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Configs/AssaultConfig.schema.json",
+      "size": 577,
+      "sha256": "42a4521c891337520fcabf802db1c4fce7d3eeb07f6ef4663738dfaed49db71e",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Configs/DifficultyConfig.json",
+      "size": 1173,
+      "sha256": "758f1fb51b342ec55bd17e5f7591e06f61f66245ffdc6934db02a99fa97d0fb7",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Configs/HeroBondTable.json",
+      "size": 531,
+      "sha256": "7ccef91d37adf5dba09143aa8063880880271ceb1482303caf755a7698457a8e",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Configs/HeroStarBonuses.json",
+      "size": 614,
+      "sha256": "fcc9939291fbd7d324a2e010e2797970edd870785f6fcc3f27d7e0f1cb16b059",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Levels/Basic_Level_01.json",
+      "size": 5146,
+      "sha256": "ee7f949ce19cc2c9a55a2e96870de93d844d4c69a9860fd4c12b7b00f401ed8e",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Resources/Levels/Tutorial_Level_01.json",
+      "size": 4332,
+      "sha256": "4fdcd6654e0f963a8fc0bf019261e8d41e38ace90c0418ddfdf91481f8d4b683",
+      "ext": ".json"
+    },
+    {
+      "path": "Assets/Scenes/README.md",
+      "size": 4660,
+      "sha256": "59d37018a92435c78822ba3d5949768baeef76d2f26106e95ca98aa4974677fe",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Scripts/AdvancedLineOfSight.cs",
+      "size": 13931,
+      "sha256": "01bb372cd5991a4698c0d5b95c50bb7ef4cc1f843a88107b8d818d9ac1b86b42",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AutoCaptureOnArrival.cs",
+      "size": 4656,
+      "sha256": "aa509b74b3d7b3b4a3949acb6b3b54b72f8b070ac639fb6d801a946dd5ae4055",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/CaptureProgressGizmos.cs",
+      "size": 2648,
+      "sha256": "5aa228369b3f0e419f4189d6e6117202df894acac8eb37c96156d752e6fa57b7",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/CaptureUIManager.cs",
+      "size": 7255,
+      "sha256": "bd644f7c9637d1cb4c1c28ccf6c077577a5b0d27e28aad384aeb9876d6026b7d",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/CombatDetectionSystem.cs",
+      "size": 26048,
+      "sha256": "c0d65df6d79c98e44c0a819364c27103ed65e95af0c46299a9043bb6daa9facf",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/CombatSystemBenchmark.cs",
+      "size": 12566,
+      "sha256": "c4ea7c0764fc9b3244b9eedd77d4941c7bcb69dd6d7da5ce9387e155abcb0ada",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/CombatSystemConfig.cs",
+      "size": 4384,
+      "sha256": "58bd5f634518566483ebc9d4b76400d284c6155f1748a73603f525414acfac15",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/DefenseTower.cs",
+      "size": 14597,
+      "sha256": "2d133e8ca9fd0eb68e9775604843019ec05af546c69de1c175e3c429ac3339c7",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/EffectComponents.cs",
+      "size": 10276,
+      "sha256": "eaf0ec9cecc8a1c8b2658a5b9ee762b812bac754ca9c8d4e9ac1f82123702ab3",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/FleetTransportSystem.cs",
+      "size": 29240,
+      "sha256": "177ca430bcc9fcdcbeabdebac7223c7987b563e683d2a6eeb5e735adf75ea6fd",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/HealthComponent.cs",
+      "size": 3979,
+      "sha256": "4212147367c7a62cb077c839769624b712680e0c735c34c837e1ae85a79e9e58",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/HighPerformancePhysicsDetection.cs",
+      "size": 31988,
+      "sha256": "30f778c70c4485a032b510efa2a4cf927c0120872108b47d7664bf5303e0bac6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelConfig.cs",
+      "size": 4319,
+      "sha256": "1093e8fa466d9417023952e9197ef6098881374aaf7b6662f0ab233285dee302",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/MapCaptureSystem.cs",
+      "size": 15192,
+      "sha256": "a2dddcd56c32d68cacc1f130e7967fcb8415d2f8618a16c3c982aaf5d4cf8bc6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/MapGenerator.cs",
+      "size": 11014,
+      "sha256": "a97fe9436ed61317829051363ced20b222a00e6303eb07bd1735e0c24be2c3c1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/MapGrid.cs",
+      "size": 12934,
+      "sha256": "8eec57ff17c31925c42cf059a4c08eeb66336db9744948ed1b5c96f31751d3cf",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/PathfindingAStar.cs",
+      "size": 19672,
+      "sha256": "7b19ad411ed3df3fdc7922a288afac185ef1452160750c0fb663963da0a34e01",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Unit.cs",
+      "size": 14537,
+      "sha256": "821c71b1db4170cb41d4642d5bd52fd4fd341fc1671573f9f14c252b9326da93",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIBehaviorTree.cs",
+      "size": 14763,
+      "sha256": "78ea0ebd41b58c540668c882668b0cfea5978f3d819b85c3e053ddb2ca26ca9f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIBuildingManager.cs",
+      "size": 30036,
+      "sha256": "7d63befc6e9513701516522ac0f1e5aafe632222967634c1b38ea5f786bdb1d1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AICaptureDecision.cs",
+      "size": 15760,
+      "sha256": "5dcb55351ef8531e10d68e6d75a56a890cbd9b88a43dea2050809722d045b6ed",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIStrategyDirector.cs",
+      "size": 2241,
+      "sha256": "36e367440a482f70f9c8de00cec502519dd27a8e48686d4d68e273f79461ceed",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIStrategyManager.cs",
+      "size": 36899,
+      "sha256": "4af47f05e05cf5b3e03f1b93fdd9c3c22288eef249149c5e3e900af9031452da",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIUnit.cs",
+      "size": 8021,
+      "sha256": "f63f205072f13871b87b3d5e63770671714b9a9c814fb41ff2f253ebf68af60f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AIUnitController.cs",
+      "size": 35958,
+      "sha256": "69fbb07d49b3c3fc4cad5ef307e47dfdefd31af100424d757f655ac2dd72e544",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/AntiAirEvaluator.cs",
+      "size": 4463,
+      "sha256": "6720588333ba881c14c9b603fbe2d181938af9edc08c3ebba7b31ccd8a8c06f1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/CapturePointComponent.cs",
+      "size": 918,
+      "sha256": "5b4b7028f95273b803aaeada955744d23f854734e6e817dcbeea678394a8d6fb",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/UnifiedAIController.cs",
+      "size": 20649,
+      "sha256": "03f765e5a9d42f5a8b7f034babf4b60831bf161d7e6f56fc1b1be7e28e85a843",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/AI/UtilityFunctionSystem.cs",
+      "size": 17478,
+      "sha256": "b8ae9a0b785680fadc3b53e09eeae408c6962e7498921bc2bea4553d27fee242",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Analytics/AnalyticsManager.cs",
+      "size": 7625,
+      "sha256": "436af67df27cd737e8b767e75aa0ef451e8fa15e0c49cc97ebe6ba17dc4b1b80",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Animation/AnimationManager.cs",
+      "size": 23493,
+      "sha256": "9c48d9869af8a55457362f006da14ecd24db1092b938e434c13de7bf88465a10",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Audio/AudioManager.cs",
+      "size": 21077,
+      "sha256": "1b434b6f13959398395b63bfc4e34de360274e008eae4f39ae7271d40ffc4442",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Combat/Building.cs",
+      "size": 3800,
+      "sha256": "3e37c3dab464e4406c0f5eb580402d76ea7ef925d5042af8b23441070f0364fc",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Combat/Projectile.cs",
+      "size": 3119,
+      "sha256": "ff149d2a7bdbbd017cc972366a985907edd85700bd9c4ce7a623fbe502d4caf2",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Combat/UnifiedAttackSystem.cs",
+      "size": 17275,
+      "sha256": "2304cc88197c1a6ff28edaf1bdf6a76f835e69929aa4969aad2afd6ddbf8f634",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Combat/Unit.cs",
+      "size": 7711,
+      "sha256": "cfd7da9e08b87e86992a01458ba875d05df622e5108beb4d61435233ac39f013",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Config/TransportInterceptConfig.cs",
+      "size": 708,
+      "sha256": "d6779498a55f220d2dba11b3deb28d7f1fb92cf62aea5f53f6f78f45b11ff0b1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AchievementSystem.cs",
+      "size": 26784,
+      "sha256": "479327a9dc6a4b3ebf949752557d55627041aa7012db6edde909135c71f4bf72",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIBehaviorController.cs",
+      "size": 43380,
+      "sha256": "04f6ba841070288f52c9834c109e5da6e265f443e539528ed320f287291ce72d",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIBehaviorTuning.cs",
+      "size": 7266,
+      "sha256": "03489c145e8c71e5b85f4ac10ff7a0a9f6d8c9b6179823ff20d7535a7b1392a9",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIDebugHUD.cs",
+      "size": 4221,
+      "sha256": "d6b64423cb079d48779c4eda0000039304fae1e5c850797f8da8bdebdfd73bde",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIDebugHUDCanvas.cs",
+      "size": 53018,
+      "sha256": "b539e92d426d36e664686151953427e49abb5cbe6aae24cc73ecb72e7359e9c4",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIManager.cs",
+      "size": 22259,
+      "sha256": "6e915ced13a534845ac83ee0085e655105621b05f71f6d32090442c395918319",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AIPathingService.cs",
+      "size": 6192,
+      "sha256": "ff06d7a3012af92e2a49544026006b58b4bba846e28ca9baf53d0046326d295e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AnalyticsManager.cs",
+      "size": 26993,
+      "sha256": "a47712fcde3e9538fe74fa5a60d10d50349ebd2ae8bc39f10b0baa4cc3bc5407",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/AudioManager.cs",
+      "size": 11266,
+      "sha256": "a8ffa72f4ed715387841f3abc339ffa246fbf1205b4e2b4ea417ce7c22eb28d7",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BaseUpgradeSystem.cs",
+      "size": 25184,
+      "sha256": "af0f6b698c9eb006a3ee52e98c6c0cefe38c5ee04847b9173c3b74f65a0fe7af",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BatchProductionSystem.cs",
+      "size": 6397,
+      "sha256": "3e7617486611694ce24226367591c160918ac5d48c7fa09af84af2aea2fbf276",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/Building.cs",
+      "size": 15486,
+      "sha256": "4772f55cfe9a48e9083de66aebbebaf49e32e8e0acb5d10d7b891f50491646d5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BuildingInteractionSystem.cs",
+      "size": 11147,
+      "sha256": "393a2cae10684092cde4ce1387d6dac2f084dc3f2f6e96ed424759046d769f02",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BuildingManager.cs",
+      "size": 987,
+      "sha256": "80cdc1a7d325c83211bef7014808266f8f77af174265a3e08c0298cbcbc46103",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BuildingManagerBehaviour.cs",
+      "size": 4175,
+      "sha256": "dd8c4fd62182be7cf41b4f247dd80558663c5ac940df8168ee191d2ca963651f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/BuildingUpgradeSystem.cs",
+      "size": 20760,
+      "sha256": "fc009af0650b97ab10037022f31180355e7cbea977c5f65bc01d144c6bb81444",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/CameraSmooth.cs",
+      "size": 2005,
+      "sha256": "3b10ca904702b7d98f569236b366256c10525b99ffdd61c64fb5d2cd10efc83b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/CombatSystem.cs",
+      "size": 13313,
+      "sha256": "f853f8b10fa0c5505c8f5a04d0fe4078344b695255e7480b1f0f9b858ffff754",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ConfigManager.cs",
+      "size": 12512,
+      "sha256": "64081afa6862bf0e87dd831de54fbb5c4672f2b97cc82714044abb111000174e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/DevBootstrap.cs",
+      "size": 14876,
+      "sha256": "a83a0252800201e6113031b547b9bf33d7d1684b7ab0560518bf3f6e73b4ed71",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/DualResourceSystem.cs",
+      "size": 17604,
+      "sha256": "0a6f02d1ba0949fe2430d31e6a2fb71c124fd628e96f96e0afa50cf309ed627d",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/Engineer.cs",
+      "size": 5805,
+      "sha256": "a02a51cdbd9fcee636d0c3ddd04126e17c7556fd918f7856368a5fb9c5c7299f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/EntityStatsSO.cs",
+      "size": 668,
+      "sha256": "6109e553d71d713cc0f58c0aa81cd662652e8270afed4446e007ea2e695f6758",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/EventBus.cs",
+      "size": 5255,
+      "sha256": "eea1357a5e0cacdae2cd098cc51af17b1be1ab7d04a7bba0bcae6eb4017902db",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/FogOfWarDisplay.cs",
+      "size": 2193,
+      "sha256": "5e85e296784f05dcaa5ef8603b71dc542ae34c29e7a1b0e9771e07eb8080f48e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/FogOfWarSystem.cs",
+      "size": 7148,
+      "sha256": "a6c58126386f0c8f98c27c80e318ed4c3ce83b9d6431c6c533d7e1b7422fb8ee",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameEntity.cs",
+      "size": 2430,
+      "sha256": "a838bb551b54b85a30e3f16983cf586da0ac6bfd3ebf2a5a688817525849c579",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameLayers.cs",
+      "size": 8751,
+      "sha256": "a184d38080bb5ca3c2d8ae69d03b863d52a5c92606c36755841253b2e36e31cd",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameManager.cs",
+      "size": 15097,
+      "sha256": "af1151f8eb2a790d9bee970f0ff7f81b4796b2875e5221fce95b698f10b3c764",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameUIManager.cs",
+      "size": 13181,
+      "sha256": "89cc951759adbd7fa1b6631503e08e11f0a0a1c80d94de504f33259c4923ea08",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/InputConfig.cs",
+      "size": 5446,
+      "sha256": "1ab5def46c15b7695add52712d9de76dddb16f9e8a92e30723d59a19af5a39ab",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/InputManager.cs",
+      "size": 20029,
+      "sha256": "d4a145ae0e37ded88587219c21d11d3d8354355080f6cba38a1fce7a631257bd",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/KeyBindingSystem.cs",
+      "size": 15439,
+      "sha256": "e8a1458c50e50549ade051f81bd676d06d28c395e63c14f2d56380b07efd937c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/LocalizationManager.cs",
+      "size": 13108,
+      "sha256": "6c3de6f609314b689471dab012472dea251aa1c676ec1dfcb7f3e3e45dd3c9c7",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/LocalizationSO.cs",
+      "size": 1057,
+      "sha256": "60d40dddfda910747453571dc4c62e1a8a0eae1e5321d1ed78ec24729cccc76a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/NetworkManager.cs",
+      "size": 14028,
+      "sha256": "8deca32e21e61e5ce16fd8b5305c2b0b6069d27166a353b7943286d1af2ab39e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/NeutralBuildingCaptureSystem.cs",
+      "size": 22784,
+      "sha256": "b47503c614aa0aa4b57365c1de3cf71b263d1c46beb97c7690a53b9221df2c37",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ObjectPool.cs",
+      "size": 3343,
+      "sha256": "12b32e2280b48b1e28f218b1879d33499f0bad88d44c9c7376310c1d41fb6322",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/PlayerData.cs",
+      "size": 9129,
+      "sha256": "770ab471a2ca42c5ab63b3c9ff2d1fc810409a7cbdfa02bc2cfb6af68e0d159e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ProducerItemView.cs",
+      "size": 5389,
+      "sha256": "d1350fce639223c5d2d4515a615252cc723a2ceb33f1c9c9a381aba0120d9726",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ProductionHUD.cs",
+      "size": 18305,
+      "sha256": "eea4d1aaa6ab16dafe618dd50cb939b8b2cae07587445f43136031b2cbb78d0c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ProductionHUDView.cs",
+      "size": 898,
+      "sha256": "bd5f821c9332f7752261a5bb3e036a37038811993b57393ff0119d5f13ff97a7",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/Projectile.cs",
+      "size": 9378,
+      "sha256": "1f42b879e28d1ada326265b96a719b3e6e52eabb5ac1c27dbc8a286631efd5fb",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ProjectilePool.cs",
+      "size": 6066,
+      "sha256": "a851104530922a78b1c2f11efac13e8398228db3bc935048802ce1f4aa65de7b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/QuadTreeSystem.cs",
+      "size": 14656,
+      "sha256": "ad97233ee7b115c01fa1c4b521f257e3ff8bbb0901479a40f5dfb87fd5fd6856",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/QueueItemView.cs",
+      "size": 16955,
+      "sha256": "82aa777baf10ea834d3e26a9681cc2c84b8da2e979fcef94e97351d26aa3f2f5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/README.md",
+      "size": 3242,
+      "sha256": "da9ceb2288fdfff639270a6f9ebd0fe97a4d45a6b0dd89cf77210cfd112174e4",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Scripts/Core/ReservationSystem.cs",
+      "size": 35818,
+      "sha256": "4d5161899758fa3ffbfee61aaa587fb04a7630c8e8236a1222dbaa1cfc874a17",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/ResourceManager.cs",
+      "size": 14864,
+      "sha256": "eeff61132be4b5645d67085aa87fb8235b003f384893cc76702f763ac730ec3f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/SaveManager.cs",
+      "size": 21873,
+      "sha256": "93f2b5c8a67b9738bc8292887e66afc7d6c0d8e55df07bff68144ce2736c8bd5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/SaveMigrations.cs",
+      "size": 878,
+      "sha256": "c1027cfd66f505f68f113c46b0dcb2412ecfb839b9217f4a3168441d3f097f4a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/SaveSchema.cs",
+      "size": 2672,
+      "sha256": "f08bae7216a3655eb977724f853465298212948a267889863ead30efa77572e8",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/SimpleProducer.cs",
+      "size": 12967,
+      "sha256": "675670c3ca84a760654711b47275b27b5ffe00a9d5c3b6160f208f97d8679171",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/SpatialHashSystem.cs",
+      "size": 12875,
+      "sha256": "46afb8d143f120535d1d3080fe56c2e88518b7bed66a5f669534a5b6f8a19ab5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/StartupValidation.cs",
+      "size": 4024,
+      "sha256": "512cbdff895bd63f8e5418afe6e5209a9bf3691bc413f9a46deb5eb6fd069440",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/TD_RTS_GameManager.cs",
+      "size": 4440,
+      "sha256": "dc8ce9c7ce57599cf09c80e840539189b9c71e2db1dbe2ab07c75910373a4ea6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/TechUnlockSystem.cs",
+      "size": 26317,
+      "sha256": "50fa8b341fc06a88ee6b96f735118ba5062ef88ae5171c18719b00356b09beb2",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/TerrainManager.cs",
+      "size": 6058,
+      "sha256": "1d883a0f0705b31d7e9beb7000b9fdd353660f54a57b12e8c362926fb32228b9",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/UIManager.cs",
+      "size": 8685,
+      "sha256": "368e6f13b042d30d581459f5460116401326c63eea087f0412be74a87aa8512b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/Unit.cs",
+      "size": 16057,
+      "sha256": "807156189ec8c53ac7ff51bbeed135551905dedb4df470ab87667996d7f26e3e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/UnitManager.cs",
+      "size": 31073,
+      "sha256": "027711f2f370db4e0c3574556df7e8b6bf96895dea56a42b556debe0816fbcf2",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/UnitProductionSystem.cs",
+      "size": 21702,
+      "sha256": "581cb431aad48131c829dec71e844822c17cbf67632026daf414b9587f822433",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/UnitRoleInfo.cs",
+      "size": 966,
+      "sha256": "148cd1e59ec68cd118159d68e9ab4e15e0a22fbb83110cfda214f82a0ee4aca9",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/UnitRolePanel.cs",
+      "size": 2047,
+      "sha256": "78a6cea444ea432ddfc9d801cd66cd066216ad96445900a36ba6f3b4a886b0a0",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/VictoryConditionSystem.cs",
+      "size": 18220,
+      "sha256": "1298abe7c67373a019b5628ae6f7d743134710e641bb30b62b2cc76e62d27e9e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Core/VisionSystem.cs",
+      "size": 6022,
+      "sha256": "852ee2dc2989b3ce5e06d9e9e7c13ec336cf2fd59399968c4e533fce8d3bde99",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Data/BuildingData.cs",
+      "size": 7235,
+      "sha256": "3a473354dd22a4e241006b34d1f95fc1ad797eccda84d5c08c0b7866a40e8c0c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Data/UnitData.cs",
+      "size": 6437,
+      "sha256": "dd84a9fb040062d2a054eabef568cd2b33e174008f82e886141dc0e9c2fca5bb",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Debug/UASTelemetry.cs",
+      "size": 3311,
+      "sha256": "9b144d113359a560acf18155508141d8f8555e2b0167faf3cddc91269d854ea1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/CombatSystemValidator.cs",
+      "size": 12063,
+      "sha256": "4593815eb7ff395c3abfa2813540c5b03fca6dd77d474b2f1108dffb273b77e2",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/ConfigValidator.cs",
+      "size": 7869,
+      "sha256": "3966dac7e9d7152c3e8f220d6ac88cf44b4d95896dac09fd2c1fec809122bf3f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/CreateDefaultCombatConfig.cs",
+      "size": 1155,
+      "sha256": "62ad6298335fdc4841066073312b3a4af8f98016f25f38d259cf5dc0a2ff197f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/LocalizationValidator.cs",
+      "size": 17838,
+      "sha256": "f4dc74dc0776285fa64eeef14d117c6875d18ef2904a39af79fe098577204ef1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/PlaceholderResourceReplacer.cs",
+      "size": 15221,
+      "sha256": "d76a4c2c0032da5f636336d8f1308e387e630866d78f168a296c7a827c3cc140",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Editor/SceneSetup.cs",
+      "size": 3466,
+      "sha256": "56ee94da6fe8c47437a0388a8342122ae0dbc9293a5c1fe51ee9c1224b3a7e89",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Effects/EffectManager.cs",
+      "size": 20967,
+      "sha256": "51d70b708b712f350ac0003a888a5db3820a767ab227555af33cf18da567993e",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/AIManager.cs",
+      "size": 20445,
+      "sha256": "067fac1ffd4c8b7ebda0d59284094d3918fe19d07c2ae7cf3561ad5dae2ddc49",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/Building.cs",
+      "size": 21384,
+      "sha256": "14d75d36cdf34e4a5113122f0a8d616f0c37f770ec86754ba13df99c54ccd381",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/BuildingManager.cs",
+      "size": 11793,
+      "sha256": "a1e2dad93ca63ac6301b3c1ee52d908af1391b47c27e17cceb0bafacc7722b66",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/GameplayManager.cs",
+      "size": 12238,
+      "sha256": "2902ed88f6ccf8c10602a83d56175d3f5695647dffb049f4f08b6164b2a8d015",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/ResourceManager.cs",
+      "size": 17246,
+      "sha256": "a32bc5fb772926f20436f4a63da2f9b1ef2dff5661a85b7b9e5aa2d7e9bfd4f9",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/Unit.cs",
+      "size": 15420,
+      "sha256": "f9244b62675a4430ec42d46a0dfb3f5ca6a57855245b1177e003d43301f31b9c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Gameplay/UnitManager.cs",
+      "size": 10484,
+      "sha256": "9058de27f61d4a89676318f1342ddaceba02c516d63ca2ea47f99e743a57bc04",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/BuildingEditor.cs",
+      "size": 9036,
+      "sha256": "2314e746d208c6c2b21a735533cc112f5f189d9ef1ebdaa4cd13b01538206748",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/EnemyEditor.cs",
+      "size": 12006,
+      "sha256": "19d57fd49803ad8fb9a6b1974ee8e81dce449f214609b65b958b9074edf62a4b",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/LevelData.cs",
+      "size": 8785,
+      "sha256": "cb6b0a5cb482b64f5965f208d613751307b43d644f8eb0483e5aaa0111fc0044",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/LevelEditorCore.cs",
+      "size": 19766,
+      "sha256": "48bbd09a00b62705e01181c03cd3ebb9b60f9a6c891cf6afbcd480768c42edf4",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/LevelEditorUI.cs",
+      "size": 17552,
+      "sha256": "bdc7d95341f0dad0118b70a611b5106d8c77936daca178a161389bd7e6b24493",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/README.md",
+      "size": 4650,
+      "sha256": "ef23788fccc8b6b922ddd2cff65a978c71221af5a49dd7b87815a041f7e0c3ed",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/ResourceEditor.cs",
+      "size": 10443,
+      "sha256": "440b4a6c0e23d75e0cbb6558a40762035cdc730585baaf3ae1e76d1dd1d40c16",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/TerrainEditor.cs",
+      "size": 7540,
+      "sha256": "aa83c69bf916c731bd6ffaad915684f122352b23905e0b30f78c063ed5eb4b42",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/Generated/MapDescriptorSO.cs",
+      "size": 1322,
+      "sha256": "f18ba93881b217c5f9628123dbf248aa613d33e9ea05512c435e8eee2413e1aa",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/LevelEditor/Generated/MapWorldDescriptorSO.cs",
+      "size": 1631,
+      "sha256": "fdc161afde6ec06b7f2502a2f3fc1b897f52db913e989bcd8e5222ef5c1986de",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Levels/LevelDefinition.cs",
+      "size": 1287,
+      "sha256": "0e080fc791cb28e1e633afba5731b3eae82ae30141fd784e1a64eeea88a74963",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Levels/LevelList.cs",
+      "size": 442,
+      "sha256": "e313f033fcbe62f17b7dbc93ae6e1970f84775c5ad90ddd2d7dc35ed3908e573",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Movement/ArbitraryMovementController.cs",
+      "size": 13572,
+      "sha256": "4e9ee1b2d5375d3ada1f4a47f11ee73ba00843cf30d6071fd77a7b6dd7d0c599",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Network/MatchmakingSystem.cs",
+      "size": 19336,
+      "sha256": "a7cd5b6b471bbae3ad7e983bf915efb4ff8b2d46e9fab0c1ba7dcf2fceb5ea5f",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Network/NetworkSyncManager.cs",
+      "size": 22997,
+      "sha256": "892faeaef3b7232b5b50689c27d14947dcf3a9e2f67d1cc5fa799be3f02b9a70",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Pathfinding/ArbitraryDirectionPathfinding.cs",
+      "size": 21887,
+      "sha256": "80bd76c7b81f73717e55d000d04ef74e2648d122e72600a04d4e9c2c8c90c24a",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Roguelike/RoguelikeManager.cs",
+      "size": 26316,
+      "sha256": "797c74cc4f7a00322aef0f261ce6ec0c895c9d975aea0622c4bdee47151e3195",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Samples/ConfigLoader.cs",
+      "size": 5147,
+      "sha256": "7552c4b1546635d698dbe33cba304572067b1bf8eab27896c79560e3104d0f23",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Samples/RunConfigCheck.cs",
+      "size": 5347,
+      "sha256": "555ce4eb3d1a26cf31848477fd3ea81880539a607c65d0bceccb1558f8faf5ad",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Samples/UnifiedAttackSystem.cs",
+      "size": 5030,
+      "sha256": "3a8c17d77e8f79588f24f40e14a367fa3bb39da2135ae29a836426672d3e25b5",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Scenes/GameplayScene.cs",
+      "size": 23772,
+      "sha256": "e4449398f62b65655a2d6bb47f3b19edf05fd925c197ab024d9b26c1720ee9b3",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Tests/SmokeTestRunner.cs",
+      "size": 3580,
+      "sha256": "67b378f8bab7e1ac2024e095e3bc157dc807f514537b12543403063b30313820",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/BattleUI.cs",
+      "size": 19704,
+      "sha256": "af337c0191c447535da801da4b701633ebb363c65e8d043839c9430f02990609",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/CapturePanelController.cs",
+      "size": 16695,
+      "sha256": "d4463a49029ca15e7e4e91fa01ba31467769e6990c3fdde3a15608beb2d4df65",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/ExpeditionClient.cs",
+      "size": 5229,
+      "sha256": "7b71dc487c50fc4e9539b95638d099a7d9641eac4dababf131dc067ed15b59ef",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/ExpeditionStarter.cs",
+      "size": 1454,
+      "sha256": "c496e3ebcc1849d85a4b41e53335e92b477f18945212b6b01c98eb0f2a7938f6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/ExpeditionUI.cs",
+      "size": 5833,
+      "sha256": "2f04701f2e68df8afb64d00a6e3c5b58b5de7fcdc50c1dfafe2ca9acf1cabaac",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/GameMainUI.cs",
+      "size": 17507,
+      "sha256": "acc91c47f078391ffde724b78927ee74a099b16032939272deaed497e50f6f20",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/HealthBar.cs",
+      "size": 646,
+      "sha256": "361765d368d55e0f6efe7554f70c894d12f33abd80d4a0a7db0ed3fef484c2e4",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/HUDManager.cs",
+      "size": 1585,
+      "sha256": "75c4585700267e97d76a3b2ce44889a54f52b68bdfb53df649c34cae6c8848b6",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/KeyBindingSettingsUI.cs",
+      "size": 10404,
+      "sha256": "f97a79baf7ae00a5578ef5800cd71566fd9a7afa547c8481c4bca4cd87075728",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/README.md",
+      "size": 287,
+      "sha256": "58e513f6a14e143735eb5e2590bf353626ef84dbd3c78bc3886ad652972a6670",
+      "ext": ".md"
+    },
+    {
+      "path": "Assets/Scripts/UI/UIButtonHover.cs",
+      "size": 4533,
+      "sha256": "b968188373af8f3f0d0ffdb2f003274e385e93deceb52cfd3eeb3b8eebee88a1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/UIButtonStyle.cs",
+      "size": 7549,
+      "sha256": "e2011fa7d56f2af762a1787d2fc0b087eb48e814206ab9f0af9517becd154efe",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/UIStylesSO.cs",
+      "size": 1993,
+      "sha256": "4de18a74c894212d8b2952005af51c522425ac2fd59044f92c4e4ba673c8e0ac",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/UI/UIThemeSystem.cs",
+      "size": 10965,
+      "sha256": "07030d97b61cf6a2ba989800d749ef260b882579711a1897f3a88b20e55735ce",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Units/HumanSoldier.cs",
+      "size": 8767,
+      "sha256": "7408d3b78291ce28cecab9e2b5f4e01ad981cf5289395a5f0349ea288160cb42",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Utils/FileBrowserIntegration.cs",
+      "size": 2732,
+      "sha256": "1311acff9e58c39101b5de1431aad7517d3a5a481a1b971434394cd1c094ce75",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/Weather/WeatherSystem.cs",
+      "size": 23304,
+      "sha256": "2baae3d252e7bbe66b17d77a989ef12d45782c1c08d1686b0536401598058050",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/World/NodeDescriptor.cs",
+      "size": 769,
+      "sha256": "41c98d42882d6b52b7f830085fc77edd7e0c5192f118b1d28657f94d9a9c3100",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/World/WorldDescriptor.cs",
+      "size": 580,
+      "sha256": "b5ade6b1f7b03be1a5993f4289a64492eead94cb056b258b92808de7d1126d2c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/World/WorldManager.cs",
+      "size": 1437,
+      "sha256": "022913ce665bb6f849ce53e4e48cec692989a57a57fade0fae91e60207bcd479",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Scripts/World/WorldMapManager.cs",
+      "size": 22023,
+      "sha256": "31220234a7fd48ad6b7ed82d3bae1bb33650b4f2696af8f756d1c420ef73752d",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/TD_RTS/UI/UIButtonStyle.cs",
+      "size": 20038,
+      "sha256": "68b504de3df0c58f8192d3f69ed64b3c917fd42abe6f900de5b7d7fa41f11152",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/AIStrategyDirectorTests.cs",
+      "size": 1932,
+      "sha256": "dcd60ab72a4a9db1a157ada08e18e586f0fda6045f76823a045a9fbd19b72c77",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/AIStrategyManagerTests.cs",
+      "size": 2469,
+      "sha256": "5538b1c653a5a85cfbc5ee5da5a5c8be2aaf7255262b5bf96a77299c9a09fdd1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/AntiAirEdgeCasesTests.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/AntiAirEvaluatorTests.cs",
+      "size": 1570,
+      "sha256": "d8e6dd2a8d1dffecd4a882feb3799f0ecbf366fda9bd8a7cf1b5677159b84a75",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/EventBusTests.cs",
+      "size": 1113,
+      "sha256": "921d9ff7e90f54360d24d5499b6a47698a24510f12fa2a734d5a8607c3583696",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/MapCaptureSystemTests.cs",
+      "size": 1748,
+      "sha256": "b37dd3f6db49bc8624f2392878f677d4e7f6ee92214243915231414bdcb10af1",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/ObjectPoolTests.cs",
+      "size": 1328,
+      "sha256": "2357d7d0bad5a6e2449a6f0d6d7163f08ed26745eab43196a833644163fef049",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/Editor/SimpleProducerTests.cs",
+      "size": 1956,
+      "sha256": "5a7f1d717769a890163ae95c45e7016b991ebc33f44088a27110b0a9c345df9c",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/AssaultModeTests.cs",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/ProductionIntegrationTests.cs",
+      "size": 5194,
+      "sha256": "e8c1007d528bf9d070ea2357ff2b8c95e21445fe00dbe738aa348eab255446a8",
+      "ext": ".cs"
+    },
+    {
+      "path": "Assets/Tests/PlayMode/TransportPlayModeTest.cs",
+      "size": 5231,
+      "sha256": "0d5ee1e9f7930dd24dd844330f14689910ad0e0df2dc9fea6625cc94d9e75506",
+      "ext": ".cs"
+    },
+    {
+      "path": "backend/README.md",
+      "size": 628,
+      "sha256": "e8bf4ee8f651f43eed48539126509f5eb14e814ace116d583f5ffd0c6da3356d",
+      "ext": ".md"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "size": 2138,
+      "sha256": "52e8bd5ea66ba8998d55ace6e1061153a9afcf9abf73d593dd26284a82af1dd0",
+      "ext": ".txt"
+    },
+    {
+      "path": "docker/docker-compose.mock.yml",
+      "size": 916,
+      "sha256": "13a17aabae7d8dab1af59947344eded36695b00693660c8b85253a41662792bf",
+      "ext": ".yml"
+    },
+    {
+      "path": "mock_server/README.md",
+      "size": 878,
+      "sha256": "5ab505a508b1fb18d311495ac0bae1d0008dcb4218f1e50cfda6024d4e82c33b",
+      "ext": ".md"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "size": 2131,
+      "sha256": "a5a4fb0cfa28e563a74f2a11206eaa99dd4fb00eada2fc1938a258c4d9dc35aa",
+      "ext": ".json"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "size": 11092,
+      "sha256": "d0eb870221669bea132eea83864364f7444206ab2374553789bf37e675ae11f1",
+      "ext": ".json"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "size": 89,
+      "sha256": "831ad29ca739f451f021c4a377e50e99af217e9872f21d6598a61e7206f9f743",
+      "ext": ".txt"
+    },
+    {
+      "path": "scripts/package.json",
+      "size": 559,
+      "sha256": "b5581f58545384ec6258760c1ccfa7d072eaafecbcd71562bdb08f4175c8796f",
+      "ext": ".json"
+    },
+    {
+      "path": "scripts/README.md",
+      "size": 3440,
+      "sha256": "5a868487e15bddd3c4604c82e5b0f997ed09a82c5c8a422b47e9ee47e12c30b4",
+      "ext": ".md"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "size": 19,
+      "sha256": "6e7b883e5bcfad4a0d2acaff5ffe9947ba2028388d904a660b8a7c3e5545a229",
+      "ext": ".txt"
+    },
+    {
+      "path": "scripts/resources_example.csv",
+      "size": 426,
+      "sha256": "b4ada58fb70c6968c873d15c148e55983a8d7ea8a7b0242230134f84819b8960",
+      "ext": ".csv"
+    }
+  ]
+}

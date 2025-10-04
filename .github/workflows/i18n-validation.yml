@@ -1,0 +1,307 @@
+name: 本地化验证 (I18n Validation)
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'Assets/Scripts/Core/LocalizationSO.cs'
+      - 'Assets/Scripts/Core/UIManager.cs'
+      - 'ui_tokens.json'
+      - 'ui_config_schema.json'
+      - '**/*.json'
+      - '**/*.cs'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'Assets/Scripts/Core/LocalizationSO.cs'
+      - 'Assets/Scripts/Core/UIManager.cs'
+      - 'ui_tokens.json'
+      - 'ui_config_schema.json'
+      - '**/*.json'
+      - '**/*.cs'
+
+jobs:
+  i18n-validation:
+    name: 本地化占位符与长度校验
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install pyyaml jsonschema
+
+      - name: 检查本地化占位符一致性
+        run: |
+          python3 << 'EOF'
+          import re
+          import json
+          import os
+          import sys
+          
+          def check_placeholder_consistency():
+              """检查本地化文件中的占位符一致性"""
+              errors = []
+              
+              # 检查 ui_tokens.json
+              if os.path.exists('ui_tokens.json'):
+                  with open('ui_tokens.json', 'r', encoding='utf-8') as f:
+                      try:
+                          tokens = json.load(f)
+                          for key, value in tokens.items():
+                              if isinstance(value, str):
+                                  # 检查占位符格式
+                                  placeholders = re.findall(r'\{[^}]+\}', value)
+                                  for placeholder in placeholders:
+                                      if not re.match(r'\{[a-zA-Z_][a-zA-Z0-9_]*\}', placeholder):
+                                          errors.append(f"ui_tokens.json: 无效占位符格式 '{placeholder}' 在键 '{key}'")
+                  except json.JSONDecodeError as e:
+                      errors.append(f"ui_tokens.json: JSON 格式错误 - {e}")
+              
+              # 检查 C# 文件中的本地化字符串
+              for root, dirs, files in os.walk('Assets/Scripts'):
+                  for file in files:
+                      if file.endswith('.cs'):
+                          filepath = os.path.join(root, file)
+                          try:
+                              with open(filepath, 'r', encoding='utf-8') as f:
+                                  content = f.read()
+                                  
+                              # 查找本地化字符串
+                              lines = content.split('\n')
+                              for i, line in enumerate(lines, 1):
+                                  # 查找包含占位符的字符串
+                                  if 'LocalizationSO' in line or 'GetLocalizedText' in line:
+                                      # 检查占位符格式
+                                      placeholders = re.findall(r'\{[^}]+\}', line)
+                                      for placeholder in placeholders:
+                                          if not re.match(r'\{[a-zA-Z_][a-zA-Z0-9_]*\}', placeholder):
+                                              errors.append(f"{filepath}:{i}: 无效占位符格式 '{placeholder}'")
+                          except Exception as e:
+                              errors.append(f"{filepath}: 读取错误 - {e}")
+              
+              return errors
+          
+          def check_text_length_limits():
+              """检查文本长度限制"""
+              errors = []
+              warnings = []
+              
+              # 定义长度限制
+              MAX_UI_TEXT_LENGTH = 50
+              MAX_DESCRIPTION_LENGTH = 200
+              MAX_ERROR_MESSAGE_LENGTH = 100
+              
+              # 检查 ui_tokens.json
+              if os.path.exists('ui_tokens.json'):
+                  with open('ui_tokens.json', 'r', encoding='utf-8') as f:
+                      try:
+                          tokens = json.load(f)
+                          for key, value in tokens.items():
+                              if isinstance(value, str):
+                                  # 根据键名判断类型
+                                  if 'button' in key.lower() or 'label' in key.lower():
+                                      if len(value) > MAX_UI_TEXT_LENGTH:
+                                          errors.append(f"ui_tokens.json: 按钮/标签文本过长 ({len(value)} > {MAX_UI_TEXT_LENGTH}): '{key}' = '{value}'")
+                                  elif 'description' in key.lower() or 'desc' in key.lower():
+                                      if len(value) > MAX_DESCRIPTION_LENGTH:
+                                          warnings.append(f"ui_tokens.json: 描述文本过长 ({len(value)} > {MAX_DESCRIPTION_LENGTH}): '{key}' = '{value}'")
+                                  elif 'error' in key.lower() or 'warning' in key.lower():
+                                      if len(value) > MAX_ERROR_MESSAGE_LENGTH:
+                                          errors.append(f"ui_tokens.json: 错误消息过长 ({len(value)} > {MAX_ERROR_MESSAGE_LENGTH}): '{key}' = '{value}'")
+                      except json.JSONDecodeError as e:
+                          errors.append(f"ui_tokens.json: JSON 格式错误 - {e}")
+              
+              return errors, warnings
+          
+          def check_missing_translations():
+              """检查缺失的翻译"""
+              errors = []
+              
+              # 检查是否有硬编码的中文字符串
+              for root, dirs, files in os.walk('Assets/Scripts'):
+                  for file in files:
+                      if file.endswith('.cs'):
+                          filepath = os.path.join(root, file)
+                          try:
+                              with open(filepath, 'r', encoding='utf-8') as f:
+                                  content = f.read()
+                                  
+                              lines = content.split('\n')
+                              for i, line in enumerate(lines, 1):
+                                  # 查找硬编码的中文字符串
+                                  if re.search(r'"[^"]*[\u4e00-\u9fff]+[^"]*"', line):
+                                      if 'LocalizationSO' not in line and 'GetLocalizedText' not in line:
+                                          errors.append(f"{filepath}:{i}: 发现硬编码中文字符串，应使用本地化: {line.strip()}")
+                          except Exception as e:
+                              errors.append(f"{filepath}: 读取错误 - {e}")
+              
+              return errors
+          
+          # 执行检查
+          print("🔍 开始本地化验证...")
+          
+          placeholder_errors = check_placeholder_consistency()
+          length_errors, length_warnings = check_text_length_limits()
+          missing_translation_errors = check_missing_translations()
+          
+          all_errors = placeholder_errors + length_errors + missing_translation_errors
+          
+          if all_errors:
+              print("❌ 发现错误:")
+              for error in all_errors:
+                  print(f"  - {error}")
+          
+          if length_warnings:
+              print("⚠️  发现警告:")
+              for warning in length_warnings:
+                  print(f"  - {warning}")
+          
+          if not all_errors and not length_warnings:
+              print("✅ 本地化验证通过!")
+          
+          # 如果有错误，退出码为1
+          if all_errors:
+              sys.exit(1)
+          EOF
+
+      - name: 验证 JSON Schema
+        run: |
+          python3 << 'EOF'
+          import json
+          import jsonschema
+          import os
+          
+          def validate_json_schema():
+              """验证 JSON 文件是否符合 schema"""
+              errors = []
+              
+              # 验证 ui_tokens.json
+              if os.path.exists('ui_tokens.json') and os.path.exists('ui_config_schema.json'):
+                  try:
+                      with open('ui_config_schema.json', 'r', encoding='utf-8') as f:
+                          schema = json.load(f)
+                      
+                      with open('ui_tokens.json', 'r', encoding='utf-8') as f:
+                          data = json.load(f)
+                      
+                      jsonschema.validate(data, schema)
+                      print("✅ ui_tokens.json 符合 schema")
+                  except jsonschema.ValidationError as e:
+                      errors.append(f"ui_tokens.json schema 验证失败: {e.message}")
+                  except Exception as e:
+                      errors.append(f"ui_tokens.json 验证错误: {e}")
+              
+              return errors
+          
+          errors = validate_json_schema()
+          
+          if errors:
+              print("❌ Schema 验证失败:")
+              for error in errors:
+                  print(f"  - {error}")
+              exit(1)
+          else:
+              print("✅ Schema 验证通过!")
+          EOF
+
+      - name: 检查文件编码
+        run: |
+          python3 << 'EOF'
+          import os
+          import chardet
+          
+          def check_file_encoding():
+              """检查文件编码是否为 UTF-8"""
+              errors = []
+              
+              files_to_check = [
+                  'ui_tokens.json',
+                  'ui_config_schema.json'
+              ]
+              
+              for filepath in files_to_check:
+                  if os.path.exists(filepath):
+                      try:
+                          with open(filepath, 'rb') as f:
+                              raw_data = f.read()
+                              result = chardet.detect(raw_data)
+                              
+                              if result['encoding'] != 'utf-8':
+                                  errors.append(f"{filepath}: 文件编码为 {result['encoding']}，应为 UTF-8")
+                      except Exception as e:
+                          errors.append(f"{filepath}: 编码检查错误 - {e}")
+              
+              return errors
+          
+          errors = check_file_encoding()
+          
+          if errors:
+              print("❌ 编码检查失败:")
+              for error in errors:
+                  print(f"  - {error}")
+              exit(1)
+          else:
+              print("✅ 编码检查通过!")
+          EOF
+
+      - name: 生成本地化报告
+        if: always()
+        run: |
+          python3 << 'EOF'
+          import json
+          import os
+          from datetime import datetime
+          
+          def generate_report():
+              """生成本地化验证报告"""
+              report = {
+                  "timestamp": datetime.now().isoformat(),
+                  "files_checked": [],
+                  "statistics": {
+                      "total_keys": 0,
+                      "placeholder_count": 0,
+                      "max_length": 0
+                  }
+              }
+              
+              # 统计 ui_tokens.json
+              if os.path.exists('ui_tokens.json'):
+                  with open('ui_tokens.json', 'r', encoding='utf-8') as f:
+                      tokens = json.load(f)
+                      report["files_checked"].append("ui_tokens.json")
+                      report["statistics"]["total_keys"] = len(tokens)
+                      
+                      for key, value in tokens.items():
+                          if isinstance(value, str):
+                              report["statistics"]["max_length"] = max(report["statistics"]["max_length"], len(value))
+                              if '{' in value and '}' in value:
+                                  report["statistics"]["placeholder_count"] += 1
+              
+              # 保存报告
+              with open('i18n_validation_report.json', 'w', encoding='utf-8') as f:
+                  json.dump(report, f, ensure_ascii=False, indent=2)
+              
+              print("📊 本地化验证报告:")
+              print(f"  - 检查文件数: {len(report['files_checked'])}")
+              print(f"  - 总键数: {report['statistics']['total_keys']}")
+              print(f"  - 包含占位符的键数: {report['statistics']['placeholder_count']}")
+              print(f"  - 最长文本长度: {report['statistics']['max_length']}")
+          
+          generate_report()
+          EOF
+
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i18n-validation-report
+          path: i18n_validation_report.json

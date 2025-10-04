@@ -1,0 +1,27 @@
+# requirements for backend/ (used to install python packages for the backend)
+# 后端依赖，用于安装后端所需的 Python 包（以下为每行注释的翻译与说明）
+# Each dependency below includes the original line number (from the previous version) and a short rationale.
+# 以下每个依赖项附带原始行号和简短说明（并追加中文注释）
+
+# 1 (original): Flask==2.2.5  -- web framework; pinned to 2.2.5 to keep compatibility with project code and extensions.
+Flask==2.2.5
+# Flask==2.2.5  -- Web 框架；固定为 2.2.5 以确保与项目代码和扩展兼容（中文说明）
+
+# 2 (original): psycopg2-binary==2.9.7  -- PostgreSQL adapter; use binary wheel on Windows to avoid compiling from source.
+psycopg2-binary==2.9.7
+# psycopg2-binary==2.9.7  -- PostgreSQL 连接适配器；在 Windows 上使用二进制 wheel 避免从源代码编译（中文说明）
+
+# 3 (original): pytest  -- test runner; kept unpinned so CI/local dev can pick a current compatible version.
+# NOTE: 原文件未指定 pytest 版本，为了“补全缺失内容”，这里将 pytest 固定为一个稳定版本以保证可重复的测试结果
+pytest==7.4.0
+# pytest==7.4.0  -- 测试运行器；固定版本以保证 CI/本地开发具有可重复的测试行为（中文说明）
+
+# NOTE: To install these packages for local development or CI, run:
+#   pip install -r requirements.txt
+# 一般安装命令（中文说明）：
+#   pip install -r requirements.txt
+# Some editors/linters will report a warning if these packages are not installed in the current environment
+# (for example: "package psycopg2-binary not installed"). That warning is informational and not a syntax error
+# in this file. If you want the linter to stop warning, install the packages into the environment used by your editor.
+# 一些编辑器/静态检查工具如果当前环境中没有安装这些包，可能会报出警告（例如："package psycopg2-binary not installed"），
+# 这只是信息性提示而非语法错误；若想消除警告，请在编辑器使用的 Python 环境中安装这些依赖。

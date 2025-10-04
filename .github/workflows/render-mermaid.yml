@@ -1,0 +1,52 @@
+name: Render Mermaid ER Diagram
+
+on:
+  push:
+    branches: [ main, master, '**' ]
+  workflow_dispatch: {}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install mermaid-cli
+        run: |
+          npm ci --silent || npm install @mermaid-js/mermaid-cli --no-save
+
+      - name: Render Mermaid to PNG
+        run: |
+          npx mmdc -i database_er.mmd -o database_er.png
+
+      - name: Show output file
+        run: ls -l database_er.png || true
+
+      - name: Commit rendered PNG back to repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database_er.png || true
+          if ! git diff --quiet --cached; then
+            git commit -m "chore(docs): render database_er.png via CI" || true
+            git push origin HEAD:${{ github.ref_name }} || true
+          else
+            echo "No changes to commit"
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: database_er_png
+          path: database_er.png
+

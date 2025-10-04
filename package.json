@@ -1,0 +1,12 @@
+{
+  "name": "guard-earth-docs-tools",
+  "version": "1.0.0",
+  "description": "Utility tools for rendering docs (mermaid) and local mock server helper",
+  "scripts": {
+    "render:mermaid": "mmdc -i database_er.mmd -o database_er.png"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^9.0.0"
+  }
+}
+

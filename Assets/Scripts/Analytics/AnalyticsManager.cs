@@ -1,6 +1,6 @@
-// AnalyticsManager.cs
-// Unity 埋点封装示例，支持 Firebase / Unity Analytics（可选），�����含本地缓存与重试逻辑。
-// 放入 Assets/Scripts/Analytics/ 下。
+// 文件: Assets/Scripts/Analytics/AnalyticsManager.cs
+// 说明: 埋点/分析管理器，封装事件上报与本地缓存逻辑，便于在游戏运行时发送关键行为数据到分析后端。
+// 注意: 网络上报、批量发送和重试策略在真实环境中需要更健壮的实现；此处为示例封装。
 
 using System;
 using System.Collections.Generic;
@@ -13,21 +13,37 @@ using Firebase.Analytics;
 #if UNITY_ANALYTICS_ENABLED
 using UnityEngine.Analytics;
 #endif
-using Newtonsoft.Json;
 
-// 注意：此 AnalyticsManager 强制使用 Newtonsoft.Json 进行持久化序列化。
-// 请在 Unity 项目的 Packages/manifest.json 中添加 com.unity.nuget.newtonsoft-json 或通过 Package Manager 安装。
+// 使用 Unity 内置的 JsonUtility 进行序列化
+
+// 扩展方法类必须是顶级静态类
+public static class AnalyticsParamExtensions
+{
+    public static Dictionary<string, object> ToDictionary(this List<AnalyticsManager.AnalyticsParam> list)
+    {
+        var dict = new Dictionary<string, object>();
+        if (list == null) return dict;
+        foreach (var p in list)
+        {
+            if (!string.IsNullOrEmpty(p.key)) dict[p.key] = p.value;
+        }
+        return dict;
+    }
+}
 
 public class AnalyticsManager : MonoBehaviour
 {
+    public string endpoint = "https://analytics.example.com/ingest";
+
     private static AnalyticsManager _instance;
     public static AnalyticsManager Instance => _instance;
 
-    [SerializeField] private string localQueueFile = "analytics_queue.json";
-    [SerializeField] private int maxQueueSize = 1000;
-    [SerializeField] private float flushInterval = 30f; // 秒
+    [SerializeField] private readonly string localQueueFile = "analytics_queue.json";
+    [SerializeField] private readonly int maxQueueSize = 1000;
+    [SerializeField] private readonly float flushInterval = 30f; // 秒
 
-    private List<AnalyticsEventItem> queue = new List<AnalyticsEventItem>();
+    private Queue<string> eventQueue = new Queue<string>();
+    private List<AnalyticsEventItem> queue = new();
     private float timer = 0f;
     private string persistPath;
 
@@ -96,7 +112,7 @@ public class AnalyticsManager : MonoBehaviour
         {
             try
             {
-                var dict = item.parameters.ToDictionary();
+                var dict = AnalyticsParamExtensions.ToDictionary(item.parameters);
 
 #if FIREBASE_ENABLED
                 var firebaseParams = new List<Firebase.Analytics.Parameter>();
@@ -130,7 +146,8 @@ public class AnalyticsManager : MonoBehaviour
     {
         try
         {
-            var json = JsonConvert.SerializeObject(new AnalyticsQueueWrapper { items = queue });
+            var wrapper = new AnalyticsQueueWrapper { items = queue };
+            var json = JsonUtility.ToJson(wrapper);
             File.WriteAllText(persistPath, json, Encoding.UTF8);
         }
         catch (Exception ex)
@@ -145,7 +162,7 @@ public class AnalyticsManager : MonoBehaviour
         {
             if (!File.Exists(persistPath)) return;
             var json = File.ReadAllText(persistPath, Encoding.UTF8);
-            var wrapper = JsonConvert.DeserializeObject<AnalyticsQueueWrapper>(json);
+            var wrapper = JsonUtility.FromJson<AnalyticsQueueWrapper>(json);
             if (wrapper != null && wrapper.items != null)
             {
                 queue = wrapper.items;
@@ -176,7 +193,7 @@ public class AnalyticsManager : MonoBehaviour
     }
 
     [Serializable]
-    private class AnalyticsParam
+    public class AnalyticsParam
     {
         public string key;
         public string value;
@@ -190,20 +207,6 @@ public class AnalyticsManager : MonoBehaviour
                 list.Add(new AnalyticsParam { key = kv.Key, value = kv.Value != null ? kv.Value.ToString() : "" });
             }
             return list;
-        }
-    }
-
-    private static class AnalyticsParamExtensions
-    {
-        public static Dictionary<string, object> ToDictionary(this List<AnalyticsParam> list)
-        {
-            var dict = new Dictionary<string, object>();
-            if (list == null) return dict;
-            foreach (var p in list)
-            {
-                if (!string.IsNullOrEmpty(p.key)) dict[p.key] = p.value;
-            }
-            return dict;
         }
     }
     #endregion

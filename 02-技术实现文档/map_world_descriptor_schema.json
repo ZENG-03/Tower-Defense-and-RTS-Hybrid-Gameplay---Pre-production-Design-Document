@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MapWorldDescriptor",
+  "type": "object",
+  "properties": {
+    "worldSize": { "type": "integer", "minimum": 1 },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "regionId": { "type": "string" },
+          "name": { "type": "string" },
+          "levelRange": { "type": "array", "items": { "type": "integer" } },
+          "nodes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["regionId","name","nodes"]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": { "type": "string" },
+          "nodeType": { "type": "string", "description": "e.g. Base, Resource, Outpost, Dungeon" },
+          "position": { "type": "object", "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } }, "required": ["x","y"] },
+          "regionId": { "type": "string" },
+          "difficulty": { "type": "integer", "minimum": 0 },
+          "owner": { "type": "string", "description": "Player, Neutral, AI" },
+          "garrison": { "type": "object", "properties": { "unitTemplateId": { "type": "string" }, "count": { "type": "integer" } } },
+          "resourceYield": { "type": "object", "patternProperties": { ".*": { "type": "integer" } } },
+          "respawnSeconds": { "type": "integer" },
+          "connectedNodes": { "type": "array", "items": { "type": "string" } },
+          "eventTriggers": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["nodeId","nodeType","position"]
+      }
+    },
+    "parameters": { "type": "object" }
+  },
+  "required": ["worldSize","regions","nodes"]
+}
+

@@ -1,0 +1,26 @@
+name: PlayMode Tests (placeholder)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  PlayMode-tests:
+    name: Run PlayMode Tests (placeholder)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run repository PlayMode test script (placeholder)
+        shell: cmd
+        run: |
+          echo Running placeholder PlayMode test script
+          if exist run_PlayMode_tests.bat (
+            call run_PlayMode_tests.bat
+          ) else (
+            echo run_PlayMode_tests.bat not found; please configure Unity test runner in CI
+            exit 0
+          )

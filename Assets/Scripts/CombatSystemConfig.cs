@@ -42,6 +42,24 @@ public class CombatSystemConfig : ScriptableObject
     [Range(0.5f, 1.0f)]
     public float antiAirThresholdHigh = 0.7f;
 
+    [Header("AntiAir 评估配置")]
+    [Tooltip("用于 AntiAir 风险评估的默认半径（以格子为单位）。若为 0 则使用 AntiAirEvaluator.defaultRadius 的代码默认值。")]
+    public int antiAirEvalRadius = 6;
+
+    [Tooltip("用于防空风险归一化的最大原始风险值；rawRisk/maxRawRisk -> 0..1。")]
+    public float antiAirMaxRawRisk = 100f;
+
+    [Header("Transport / Fleet 配置")]
+    [Tooltip("空运单位基础飞行速度（世界单位/秒），FleetTransportSystem 默认用该值乘以 unit.flySpeedMultiplier。")]
+    public float transportBaseSpeed = 5f;
+
+    [Tooltip("空运每格被拦截的基准概率系数（将与 AntiAir 风险结合计算拦截概率）")]
+    [Range(0f, 1f)]
+    public float transportPerTileInterceptBase = 0.15f;
+
+    [Tooltip("空运燃料消耗的倍率（乘以 unit.fuelConsumptionPerTile）")]
+    public float transportFuelMultiplier = 1.0f;
+
     [Header("数值平衡")]
     [Range(0.5f, 3.0f)]
     public float damageMultiplier = 1.0f;
