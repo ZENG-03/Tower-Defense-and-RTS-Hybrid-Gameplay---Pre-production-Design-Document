@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using System.Collections;
 using Data;
 
-namespace Gameplay
-{
-    /// <summary>
-    /// 建筑管理器
-    /// 负责管理所有建筑的生命周期
-    /// </summary>
-    public class BuildingManager : MonoBehaviour
+/// <summary>
+/// 建筑管理器
+/// 负责管理所有建筑的生命周期
+/// </summary>
+public class BuildingManager : Singleton<BuildingManager>
     {
         [Header("建筑配置")]
         public BuildingConfig buildingConfig;
@@ -27,30 +25,144 @@ namespace Gameplay
         
         // 对象池
         private Dictionary<string, Queue<Building>> buildingPools = new Dictionary<string, Queue<Building>>();
-        
-        // 建筑事件
-        public System.Action<Building> OnBuildingCreated;
-        public System.Action<Building> OnBuildingDestroyed;
-        public System.Action<Building> OnBuildingUpgraded;
-        public System.Action<Building, Unit> OnBuildingAttack;
-        
-        /// <summary>
-        /// 初始化建筑管理器
-        /// </summary>
-        public void Initialize()
+
+        protected override void OnInitialize()
         {
+            base.OnInitialize();
+
+            // 注册事件监听
+            EventManager.Subscribe(GameEvents.BuildingCreated, OnBuildingCreated);
+            EventManager.Subscribe(GameEvents.BuildingDestroyed, OnBuildingDestroyed);
+            EventManager.Subscribe(GameEvents.BuildingUpgraded, OnBuildingUpgraded);
+            EventManager.Subscribe(GameEvents.BuildingAttacked, OnBuildingAttacked);
+
             // 创建建筑配置
             if (buildingConfig == null)
             {
                 buildingConfig = CreateDefaultBuildingConfig();
             }
-            
+
             // 初始化对象池
             InitializeObjectPools();
-            
+
             Debug.Log("建筑管理器初始化完成");
         }
-        
+
+        protected override void OnCleanup()
+        {
+            base.OnCleanup();
+
+            // 取消事件监听
+            EventManager.Unsubscribe(GameEvents.BuildingCreated, OnBuildingCreated);
+            EventManager.Unsubscribe(GameEvents.BuildingDestroyed, OnBuildingDestroyed);
+            EventManager.Unsubscribe(GameEvents.BuildingUpgraded, OnBuildingUpgraded);
+            EventManager.Unsubscribe(GameEvents.BuildingAttacked, OnBuildingAttacked);
+        }
+
+        /// <summary>
+        /// 保存建筑管理器数据
+        /// </summary>
+        public void SaveData()
+        {
+            // 保存建筑配置
+            if (buildingConfig != null)
+            {
+                DataManager.SaveData("building_config", buildingConfig);
+            }
+
+            // 保存建筑列表
+            List<BuildingData> buildingDataList = new List<BuildingData>();
+            foreach (Building building in allBuildings)
+            {
+                if (building != null)
+                {
+                    buildingDataList.Add(building.GetBuildingData());
+                }
+            }
+            DataManager.SaveData("buildings", buildingDataList);
+
+            Debug.Log($"保存了 {buildingDataList.Count} 个建筑数据");
+        }
+
+        /// <summary>
+        /// 加载建筑管理器数据
+        /// </summary>
+        public void LoadData()
+        {
+            // 加载建筑配置
+            buildingConfig = DataManager.LoadData<BuildingConfig>("building_config");
+            if (buildingConfig == null)
+            {
+                buildingConfig = CreateDefaultBuildingConfig();
+            }
+
+            // 加载建筑列表
+            List<BuildingData> buildingDataList = DataManager.LoadData<List<BuildingData>>("buildings");
+            if (buildingDataList != null)
+            {
+                foreach (BuildingData data in buildingDataList)
+                {
+                    // 重新创建建筑
+                    Building building = CreateBuilding(data.buildingType.ToString(), data.position, data.owner == Building.Owner.Player);
+                    if (building != null)
+                    {
+                        building.LoadBuildingData(data);
+                    }
+                }
+                Debug.Log($"加载了 {buildingDataList.Count} 个建筑数据");
+            }
+        }
+
+        /// <summary>
+        /// 建筑创建事件处理
+        /// </summary>
+        private void OnBuildingCreated(Building building)
+        {
+            // 处理建筑创建事件
+            if (building != null)
+            {
+                allBuildings.Add(building);
+                if (building.owner == Building.Owner.Player)
+                    playerBuildings.Add(building);
+                else
+                    enemyBuildings.Add(building);
+            }
+        }
+
+        /// <summary>
+        /// 建筑销毁事件处理
+        /// </summary>
+        private void OnBuildingDestroyed(Building building)
+        {
+            // 处理建筑销毁事件
+            if (building != null)
+            {
+                allBuildings.Remove(building);
+                if (building.owner == Building.Owner.Player)
+                    playerBuildings.Remove(building);
+                else
+                    enemyBuildings.Remove(building);
+            }
+        }
+
+        /// <summary>
+        /// 建筑升级事件处理
+        /// </summary>
+        private void OnBuildingUpgraded(Building building)
+        {
+            // 处理建筑升级事件
+            // 可以在这里更新建筑统计信息
+        }
+
+        /// <summary>
+        /// 建筑被攻击事件处理
+        /// </summary>
+        private void OnBuildingAttacked(Building building, Unit attacker)
+        {
+            // 处理建筑被攻击事件
+            // 可以在这里触发防御逻辑
+        }
+
         /// <summary>
         /// 创建默认建筑配置
         /// </summary>
@@ -122,8 +234,8 @@ namespace Gameplay
                 }
                 
                 // 触发事件
-                OnBuildingCreated?.Invoke(building);
-                
+                EventManager.Trigger(GameEvents.BuildingCreated, building);
+
                 Debug.Log($"创建建筑: {buildingType} at {position}");
             }
             else
@@ -194,8 +306,8 @@ namespace Gameplay
                 enemyBuildings.Remove(building);
                 
                 // 触发事件
-                OnBuildingDestroyed?.Invoke(building);
-                
+                EventManager.Trigger(GameEvents.BuildingDestroyed, building);
+
                 // 回收到对象池
                 ReturnBuildingToPool(building);
                 
@@ -232,8 +344,8 @@ namespace Gameplay
             if (building != null && building.CanUpgrade())
             {
                 building.Upgrade();
-                OnBuildingUpgraded?.Invoke(building);
-                
+                EventManager.Trigger(GameEvents.BuildingUpgraded, building);
+
                 Debug.Log($"升级建筑: {building.buildingType} to level {building.level}");
                 return true;
             }
@@ -366,4 +478,3 @@ namespace Gameplay
             UpdateBuildings();
         }
     }
-}
