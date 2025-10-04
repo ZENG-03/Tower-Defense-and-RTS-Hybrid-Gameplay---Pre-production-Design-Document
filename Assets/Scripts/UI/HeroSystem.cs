@@ -6,41 +6,32 @@ using System.Linq;
 /// 英雄系统
 /// 管理英雄的创建、成长、技能和装备
 /// </summary>
-public class HeroSystem : MonoBehaviour
+public class HeroSystem : Singleton<HeroSystem>
 {
     [Header("英雄系统配置")]
     public bool enableHeroSystem = true;
     public bool enableDebugMode = false;
-    public float heroUpdateInterval = 1f; // 英雄更新间隔（秒）
+    public float heroUpdateInterval = 1f; // 英雄更新间隔（秒�?
 
     [Header("英雄成长配置")]
     public int maxHeroLevel = 100;
     public float baseExpMultiplier = 1.2f;
     public int expPerLevelBase = 100;
 
+    [Header("技能配�?)]
+    public int maxActiveSkills = 4;
+    public     /// <summary>
+    /// 保存英雄数据
+    /// </summary>
+    private void SaveHeroData()
+    {
+        DataManager.Instance.Save("Heroes", heroes);
+    }
+
     [Header("技能配置")]
     public int maxActiveSkills = 4;
     public int maxPassiveSkills = 6;
     public float skillCooldownReduction = 0.1f;
-
-    // 单例模式
-    private static HeroSystem _instance;
-    public static HeroSystem Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = FindObjectOfType<HeroSystem>();
-                if (_instance == null)
-                {
-                    GameObject go = new GameObject("HeroSystem");
-                    _instance = go.AddComponent<HeroSystem>();
-                }
-            }
-            return _instance;
-        }
-    }
 
     // 英雄数据
     private List<Hero> heroes = new List<Hero>();
@@ -51,30 +42,12 @@ public class HeroSystem : MonoBehaviour
     // 英雄统计
     private HeroStatistics heroStats = new HeroStatistics();
 
-    // 事件系统
-    public static System.Action<Hero> OnHeroCreated;
-    public static System.Action<Hero, int> OnHeroLeveledUp;
-    public static System.Action<Hero, HeroSkill> OnSkillLearned;
-    public static System.Action<Hero, HeroEquipment> OnEquipmentEquipped;
-    public static System.Action<Hero> OnHeroPromoted;
-
-    void Awake()
+    /// <summary>
+    /// 初始化英雄系�?
+    /// </summary>
+    protected override void OnInitialize()
     {
-        if (_instance == null)
-        {
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else if (_instance != this)
-        {
-            Destroy(gameObject);
-        }
-
         InitializeHeroSystem();
-    }
-
-    void Start()
-    {
         LoadHeroData();
         StartHeroUpdates();
     }
@@ -88,11 +61,11 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 初始化英雄系统
+    /// 初始化英雄系�?
     /// </summary>
     void InitializeHeroSystem()
     {
-        // 初始化英雄模板
+        // 初始化英雄模�?
         InitializeHeroTemplates();
 
         // 初始化技能库
@@ -103,11 +76,11 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 初始化英雄模板
+    /// 初始化英雄模�?
     /// </summary>
     void InitializeHeroTemplates()
     {
-        // 攻击型英雄
+        // 攻击型英�?
         heroTemplates[HeroType.Attack] = new HeroTemplate
         {
             type = HeroType.Attack,
@@ -119,7 +92,7 @@ public class HeroSystem : MonoBehaviour
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.MeleeAttack, HeroSkillType.Berserk, HeroSkillType.CriticalStrike }
         };
 
-        // 防御型英雄
+        // 防御型英�?
         heroTemplates[HeroType.Defense] = new HeroTemplate
         {
             type = HeroType.Defense,
@@ -131,7 +104,7 @@ public class HeroSystem : MonoBehaviour
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.ShieldWall, HeroSkillType.Taunt, HeroSkillType.Regeneration }
         };
 
-        // 辅助型英雄
+        // 辅助型英�?
         heroTemplates[HeroType.Support] = new HeroTemplate
         {
             type = HeroType.Support,
@@ -143,12 +116,12 @@ public class HeroSystem : MonoBehaviour
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.Heal, HeroSkillType.Buff, HeroSkillType.Resurrection }
         };
 
-        // 经济型英雄
+        // 经济型英�?
         heroTemplates[HeroType.Economy] = new HeroTemplate
         {
             type = HeroType.Economy,
             name = "经济英雄",
-            description = "专注于资源获取和经济发展的英雄",
+            description = "专注于资源获取和经济发展的英�?,
             baseStats = new HeroStats { attack = 50, defense = 60, health = 700, speed = 75 },
             growthStats = new HeroStats { attack = 4, defense = 4, health = 50, speed = 5 },
             primaryAttribute = HeroAttribute.Economy,
@@ -197,7 +170,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = HeroSkillType.ShieldWall,
             name = "盾墙",
-            description = "大幅提升防御力，减少受到的伤害",
+            description = "大幅提升防御力，减少受到的伤�?,
             skillType = SkillType.Active,
             cooldown = 45f,
             manaCost = 60,
@@ -214,7 +187,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = HeroSkillType.Heal,
             name = "治疗",
-            description = "恢复目标生命值",
+            description = "恢复目标生命�?,
             skillType = SkillType.Active,
             cooldown = 15f,
             manaCost = 40,
@@ -227,7 +200,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = HeroSkillType.ResourceBoost,
             name = "资源增幅",
-            description = "增加周围单位的资源获取效率",
+            description = "增加周围单位的资源获取效�?,
             skillType = SkillType.Passive,
             range = 15f,
             effects = new List<SkillEffect>
@@ -247,7 +220,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = EquipmentType.Weapon,
             name = "铁剑",
-            description = "普通的铁制剑",
+            description = "普通的铁制�?,
             rarity = EquipmentRarity.Common,
             stats = new HeroStats { attack = 20 },
             requiredLevel = 1
@@ -268,7 +241,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = EquipmentType.Armor,
             name = "皮甲",
-            description = "轻便的皮革护甲",
+            description = "轻便的皮革护�?,
             rarity = EquipmentRarity.Common,
             stats = new HeroStats { defense = 15 },
             requiredLevel = 1
@@ -277,8 +250,8 @@ public class HeroSystem : MonoBehaviour
         availableEquipment.Add(new HeroEquipment
         {
             type = EquipmentType.Armor,
-            name = "锁子甲",
-            description = "坚固的链甲护甲",
+            name = "锁子�?,
+            description = "坚固的链甲护�?,
             rarity = EquipmentRarity.Uncommon,
             stats = new HeroStats { defense = 25 },
             requiredLevel = 5
@@ -289,7 +262,7 @@ public class HeroSystem : MonoBehaviour
         {
             type = EquipmentType.Accessory,
             name = "力量戒指",
-            description = "增加力量的魔法戒指",
+            description = "增加力量的魔法戒�?,
             rarity = EquipmentRarity.Rare,
             stats = new HeroStats { attack = 15, health = 50 },
             requiredLevel = 10
@@ -297,13 +270,13 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 创建新英雄
+    /// 创建新英�?
     /// </summary>
     public Hero CreateHero(HeroType type, string customName = null)
     {
         if (!heroTemplates.ContainsKey(type))
         {
-            Debug.LogError($"HeroSystem: 未知的英雄类型 {type}");
+            Debug.LogError($"HeroSystem: 未知的英雄类�?{type}");
             return null;
         }
 
@@ -323,7 +296,7 @@ public class HeroSystem : MonoBehaviour
         };
 
         heroes.Add(newHero);
-        OnHeroCreated?.Invoke(newHero);
+        EventManager.Trigger("HeroCreated", newHero);
 
         if (enableDebugMode)
         {
@@ -353,24 +326,24 @@ public class HeroSystem : MonoBehaviour
         hero.experience -= expRequired;
         hero.level++;
 
-        // 应用成长属性
+        // 应用成长属�?
         hero.currentStats.attack += hero.template.growthStats.attack;
         hero.currentStats.defense += hero.template.growthStats.defense;
         hero.currentStats.health += hero.template.growthStats.health;
         hero.currentStats.speed += hero.template.growthStats.speed;
 
-        OnHeroLeveledUp?.Invoke(hero, hero.level);
+        EventManager.Trigger("HeroLeveledUp", hero);
 
         if (enableDebugMode)
         {
-            Debug.Log($"HeroSystem: 英雄 {hero.name} 升级到 {hero.level} 级");
+            Debug.Log($"HeroSystem: 英雄 {hero.name} 升级�?{hero.level} �?);
         }
 
         return true;
     }
 
     /// <summary>
-    /// 学习技能
+    /// 学习技�?
     /// </summary>
     public bool LearnSkill(int heroId, HeroSkillType skillType)
     {
@@ -386,7 +359,7 @@ public class HeroSystem : MonoBehaviour
             return false;
         }
 
-        // 检查技能槽位限制
+        // 检查技能槽位限�?
         int activeSkillCount = hero.skills.Count(s => s.skillType == SkillType.Active);
         int passiveSkillCount = hero.skills.Count(s => s.skillType == SkillType.Passive);
 
@@ -397,11 +370,11 @@ public class HeroSystem : MonoBehaviour
         }
 
         hero.skills.Add(skill);
-        OnSkillLearned?.Invoke(hero, skill);
+        EventManager.Trigger("SkillLearned", hero);
 
         if (enableDebugMode)
         {
-            Debug.Log($"HeroSystem: 英雄 {hero.name} 学习技能 {skill.name}");
+            Debug.Log($"HeroSystem: 英雄 {hero.name} 学习技�?{skill.name}");
         }
 
         return true;
@@ -420,22 +393,22 @@ public class HeroSystem : MonoBehaviour
             return false;
         }
 
-        // 移除旧装备
+        // 移除旧装�?
         if (hero.equipment.ContainsKey(equipment.type))
         {
             UnequipItem(heroId, equipment.type);
         }
 
-        // 装备新物品
+        // 装备新物�?
         hero.equipment[equipment.type] = equipment;
 
-        // 应用装备属性
+        // 应用装备属�?
         hero.currentStats.attack += equipment.stats.attack;
         hero.currentStats.defense += equipment.stats.defense;
         hero.currentStats.health += equipment.stats.health;
         hero.currentStats.speed += equipment.stats.speed;
 
-        OnEquipmentEquipped?.Invoke(hero, equipment);
+        EventManager.Trigger("EquipmentEquipped", hero);
 
         if (enableDebugMode)
         {
@@ -459,7 +432,7 @@ public class HeroSystem : MonoBehaviour
         HeroEquipment equipment = hero.equipment[equipmentType];
         hero.equipment.Remove(equipmentType);
 
-        // 移除装备属性
+        // 移除装备属�?
         hero.currentStats.attack -= equipment.stats.attack;
         hero.currentStats.defense -= equipment.stats.defense;
         hero.currentStats.health -= equipment.stats.health;
@@ -469,7 +442,7 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 获得经验值
+    /// 获得经验�?
     /// </summary>
     public void GainExperience(int heroId, int expAmount)
     {
@@ -481,7 +454,7 @@ public class HeroSystem : MonoBehaviour
 
         hero.experience += expAmount;
 
-        // 检查是否可以升级
+        // 检查是否可以升�?
         while (hero.experience >= CalculateExpRequired(hero.level) && hero.level < maxHeroLevel)
         {
             LevelUpHero(heroId);
@@ -505,7 +478,7 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 更新英雄状态
+    /// 更新英雄状�?
     /// </summary>
     private void UpdateHeroes()
     {
@@ -513,7 +486,7 @@ public class HeroSystem : MonoBehaviour
         {
             if (hero.isActive)
             {
-                // 更新技能冷却
+                // 更新技能冷�?
                 foreach (HeroSkill skill in hero.skills)
                 {
                     if (skill.currentCooldown > 0)
@@ -522,14 +495,14 @@ public class HeroSystem : MonoBehaviour
                     }
                 }
 
-                // 更新被动技能效果
+                // 更新被动技能效�?
                 UpdatePassiveSkills(hero);
             }
         }
     }
 
     /// <summary>
-    /// 更新被动技能效果
+    /// 更新被动技能效�?
     /// </summary>
     private void UpdatePassiveSkills(Hero hero)
     {
@@ -544,7 +517,7 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 应用技能效果
+    /// 应用技能效�?
     /// </summary>
     private void ApplySkillEffect(Hero hero, SkillEffect effect)
     {
@@ -574,7 +547,7 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 获取所有英雄
+    /// 获取所有英�?
     /// </summary>
     public List<Hero> GetAllHeroes()
     {
@@ -582,7 +555,7 @@ public class HeroSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 获取可用技能
+    /// 获取可用技�?
     /// </summary>
     public List<HeroSkill> GetAvailableSkills()
     {
@@ -602,8 +575,11 @@ public class HeroSystem : MonoBehaviour
     /// </summary>
     private void LoadHeroData()
     {
-        // 从PlayerPrefs或文件加载英雄数据
-        // 这里是简化实现
+        var loadedHeroes = DataManager.Instance.Load<List<Hero>>("Heroes");
+        if (loadedHeroes != null)
+        {
+            heroes = loadedHeroes;
+        }
     }
 
     /// <summary>
@@ -611,12 +587,12 @@ public class HeroSystem : MonoBehaviour
     /// </summary>
     private void SaveHeroData()
     {
-        // 保存英雄数据到PlayerPrefs或文件
-        // 这里是简化实现
+        // 保存英雄数据到PlayerPrefs或文�?
+        // 这里是简化实�?
     }
 
     /// <summary>
-    /// 开始英雄更新
+    /// 开始英雄更�?
     /// </summary>
     private void StartHeroUpdates()
     {
@@ -778,5 +754,4 @@ public enum EquipmentRarity
     Rare,
     Epic,
     Legendary
-}</content>
-<parameter name="filePath">c:\Users\12632\塔防与RTS融合玩法前期设计文档（未开发）\Assets\Scripts\UI\HeroSystem.cs
+}
