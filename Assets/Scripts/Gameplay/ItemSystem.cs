@@ -8,7 +8,8 @@ using System.Collections.Generic;
 public class ItemSystem : Singleton<ItemSystem>
 {
     [Header("物品系统配置")]
-    public bool enableDebugMode = false;    /// <summary>
+    public bool enableDebugMode = false;
+    public GameMode currentGameMode = GameMode.StandardBattle;    /// <summary>
     /// 获取物品稀有度颜色
     /// </summary>
     public Color GetRarityColor(ItemRarity rarity)
@@ -60,9 +61,79 @@ public class ItemSystem : Singleton<ItemSystem>
     }
 
     /// <summary>
+    /// 设置游戏模式
+    /// </summary>
+    public void SetGameMode(GameMode mode)
+    {
+        if (currentGameMode != mode)
+        {
+            currentGameMode = mode;
+            // 重新初始化物品数据库
+            itemDatabase.Clear();
+            InitializeItemDatabase();
+            Debug.Log($"游戏模式已切换为: {mode}");
+        }
+    }
+
+    /// <summary>
+    /// 获取当前游戏模式
+    /// </summary>
+    public GameMode GetCurrentGameMode()
+    {
+        return currentGameMode;
+    }
+
+    /// <summary>
     /// 初始化物品数据库
     /// </summary>
     void InitializeItemDatabase()
+    {
+        switch (currentGameMode)
+        {
+            case GameMode.StandardBattle:
+                InitializeStandardBattleItems();
+                break;
+            case GameMode.WorldExploration:
+                InitializeWorldExplorationItems();
+                break;
+        }
+
+        Debug.Log($"物品数据库初始化完成，共注册 {itemDatabase.Count} 个物品 (模式: {currentGameMode})");
+    }
+
+    /// <summary>
+    /// 初始化标准对战模式物品（只有金币和科技点）
+    /// </summary>
+    void InitializeStandardBattleItems()
+    {
+        // 货币物品 - 标准对战模式的核心物品
+        RegisterItem(new ItemData
+        {
+            id = "gold_coin",
+            name = "金币",
+            description = "游戏中的基础货币，用于建造防御塔和升级",
+            type = ItemType.Currency,
+            rarity = ItemRarity.Common,
+            maxStack = 999999, // 对战模式下金币上限更高
+            iconPath = "Icons/gold_coin"
+        });
+
+        RegisterItem(new ItemData
+        {
+            id = "tech_point",
+            name = "科技点",
+            description = "用于解锁科技和升级的特殊资源",
+            type = ItemType.Currency,
+            rarity = ItemRarity.Rare,
+            maxStack = 9999,
+            iconPath = "Icons/tech_point"
+        });
+    }
+
+    /// <summary>
+    /// 初始化大世界探索模式物品（完整物品系统）
+    /// </summary>
+    void InitializeWorldExplorationItems()
     {
         // 建筑材料
         RegisterItem(new ItemData
@@ -240,8 +311,6 @@ public class ItemSystem : Singleton<ItemSystem>
             maxStack = 100,
             iconPath = "Icons/gem"
         });
-
-        Debug.Log($"物品数据库初始化完成，共注册 {itemDatabase.Count} 个物品");
     }
 
     /// <summary>
@@ -500,4 +569,13 @@ public enum ItemRarity
     Rare,          // 稀有
     Epic,          // 史诗
     Legendary     // 传说
+}
+
+/// <summary>
+/// 游戏模式枚举
+/// </summary>
+public enum GameMode
+{
+    StandardBattle,    // 标准对战模式（只有金币和科技点）
+    WorldExploration   // 大世界探索模式（完整物品系统）
 }
