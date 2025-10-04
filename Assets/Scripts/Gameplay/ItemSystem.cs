@@ -5,51 +5,58 @@ using System.Collections.Generic;
 /// 物品系统
 /// 管理游戏中的所有物品、装备和消耗品
 /// </summary>
-public class ItemSystem : MonoBehaviour
+public class ItemSystem : Singleton<ItemSystem>
 {
     [Header("物品系统配置")]
-    public bool enableDebugMode = false;
-    public int maxStackSize = 99;
-
-    // 单例模式
-    private static ItemSystem _instance;
-    public static ItemSystem Instance
+    public bool enableDebugMode = false;    /// <summary>
+    /// 获取物品稀有度颜色
+    /// </summary>
+    public Color GetRarityColor(ItemRarity rarity)
     {
-        get
+        switch (rarity)
         {
-            if (_instance == null)
-            {
-                _instance = FindObjectOfType<ItemSystem>();
-                if (_instance == null)
-                {
-                    GameObject go = new GameObject("ItemSystem");
-                    _instance = go.AddComponent<ItemSystem>();
-                }
-            }
-            return _instance;
+            case ItemRarity.Common: return Color.white;
+            case ItemRarity.Uncommon: return Color.green;
+            case ItemRarity.Rare: return Color.blue;
+            case ItemRarity.Epic: return new Color(0.6f, 0f, 0.8f); // 紫色
+            case ItemRarity.Legendary: return new Color(1f, 0.5f, 0f); // 橙色
+            default: return Color.white;
         }
     }
+
+    // 事件处理方法
+    private void OnItemUsed(string itemId)
+    {
+        // 处理物品使用事件
+        if (enableDebugMode)
+        {
+            ItemData itemData = GetItemData(itemId);
+            Debug.Log($"物品使用事件: {itemData?.name ?? itemId}");
+        }
+    }t maxStackSize = 99;
 
     // 物品数据库
     private Dictionary<string, ItemData> itemDatabase = new Dictionary<string, ItemData>();
 
-    // 事件系统
-    public static System.Action<string, int> OnItemAdded;
-    public static System.Action<string, int> OnItemRemoved;
-    public static System.Action<string> OnItemUsed;
-
-    void Awake()
+    protected override void OnInitialize()
     {
-        if (_instance == null)
-        {
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
-            InitializeItemDatabase();
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        base.OnInitialize();
+
+        // 注册事件监听
+        EventManager.Subscribe(GameEvents.ItemUsed, OnItemUsed);
+
+        // 初始化物品数据库
+        InitializeItemDatabase();
+
+        Debug.Log("物品系统初始化完成");
+    }
+
+    protected override void OnCleanup()
+    {
+        base.OnCleanup();
+
+        // 取消事件监听
+        EventManager.Unsubscribe(GameEvents.ItemUsed, OnItemUsed);
     }
 
     /// <summary>
@@ -176,7 +183,7 @@ public class ItemSystem : MonoBehaviour
         // 应用物品效果
         ApplyItemEffect(item);
 
-        OnItemUsed?.Invoke(itemId);
+        EventManager.Trigger(GameEvents.ItemUsed, itemId);
         return true;
     }
 
