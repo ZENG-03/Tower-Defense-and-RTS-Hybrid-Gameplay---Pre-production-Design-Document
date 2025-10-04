@@ -5,52 +5,84 @@ using System.Collections.Generic;
 /// 背包系统
 /// 管理玩家的物品背包、装备栏和仓库
 /// </summary>
-public class InventorySystem : MonoBehaviour
+public class InventorySystem : PersistentSingleton<InventorySystem>
 {
     [Header("背包系统配置")]
     public bool enableDebugMode = false;
     public int maxInventorySlots = 50;
     public int maxEquipmentSlots = 8;
 
-    // 单例模式
-    private static InventorySystem _instance;
-    public static InventorySystem Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = FindObjectOfType<InventorySystem>();
-                if (_instance == null)
-                {
-                    GameObject go = new GameObject("InventorySystem");
-                    _instance = go.AddComponent<InventorySystem>();
-                }
-            }
-            return _instance;
-        }
-    }
-
     // 背包数据
     private Dictionary<string, InventoryItem> inventoryItems = new Dictionary<string, InventoryItem>();
     private Dictionary<EquipmentSlot, InventoryItem> equippedItems = new Dictionary<EquipmentSlot, InventoryItem>();
 
-    // 事件系统
-    public static System.Action<string, int> OnItemAdded;
-    public static System.Action<string, int> OnItemRemoved;
-    public static System.Action<EquipmentSlot, InventoryItem> OnItemEquipped;
-    public static System.Action<EquipmentSlot, InventoryItem> OnItemUnequipped;
-
-    void Awake()
+    protected override void OnInitialize()
     {
-        if (_instance == null)
+        base.OnInitialize();
+
+        // 注册事件监听
+        EventManager.Subscribe(GameEvents.ItemAdded, OnItemAdded);
+        EventManager.Subscribe(GameEvents.ItemRemoved, OnItemRemoved);
+        EventManager.Subscribe(GameEvents.ItemEquipped, OnItemEquipped);
+        EventManager.Subscribe(GameEvents.ItemUnequipped, OnItemUnequipped);
+
+        // 初始化装备槽
+        InitializeEquipmentSlots();
+
+        Debug.Log("背包系统初始化完成");
+    }
+
+    protected override void OnCleanup()
+    {
+        base.OnCleanup();
+
+        // 取消事件监听
+        EventManager.Unsubscribe(GameEvents.ItemAdded, OnItemAdded);
+        EventManager.Unsubscribe(GameEvents.ItemRemoved, OnItemRemoved);
+        EventManager.Unsubscribe(GameEvents.ItemEquipped, OnItemEquipped);
+        EventManager.Unsubscribe(GameEvents.ItemUnequipped, OnItemUnequipped);
+    }
+
+    protected override void SaveData()
+    {
+        // 使用DataManager保存数据
+        InventorySaveData saveData = new InventorySaveData
         {
-            _instance = this;
-            DontDestroyOnLoad(gameObject);
+            inventoryItems = new List<InventoryItem>(this.inventoryItems.Values),
+            equippedItems = new Dictionary<EquipmentSlot, InventoryItem>(this.equippedItems)
+        };
+
+        DataManager.Instance.Save(DataKeys.Inventory, saveData);
+    }
+
+    protected override void LoadData()
+    {
+        // 使用DataManager加载数据
+        InventorySaveData saveData = DataManager.Instance.Load<InventorySaveData>(DataKeys.Inventory);
+        if (saveData != null)
+        {
+            inventoryItems.Clear();
+            foreach (InventoryItem item in saveData.inventoryItems)
+            {
+                inventoryItems[item.itemId] = item;
+            }
+
+            equippedItems = new Dictionary<EquipmentSlot, InventoryItem>(saveData.equippedItems);
+
+            // 重新应用装备效果
+            foreach (var equipped in equippedItems)
+            {
+                ItemData itemData = ItemSystem.Instance?.GetItemData(equipped.Value.itemId);
+                if (itemData != null)
+                {
+                    ApplyEquipmentStats(itemData, true);
+                }
+            }
         }
         else
         {
-            Destroy(gameObject);
+            // 初始化默认数据
+            InitializeEquipmentSlots();
         }
     }
 
@@ -90,7 +122,7 @@ public class InventorySystem : MonoBehaviour
             };
         }
 
-        OnItemAdded?.Invoke(itemId, count);
+        EventManager.Trigger(GameEvents.ItemAdded, itemId, count);
 
         if (enableDebugMode)
             Debug.Log($"添加物品: {itemData.name} x{count}");
@@ -114,7 +146,7 @@ public class InventorySystem : MonoBehaviour
                 inventoryItems.Remove(itemId);
             }
 
-            OnItemRemoved?.Invoke(itemId, count);
+            EventManager.Trigger(GameEvents.ItemRemoved, itemId, count);
 
             if (enableDebugMode)
             {
@@ -188,7 +220,7 @@ public class InventorySystem : MonoBehaviour
         };
 
         equippedItems[slot] = equippedItem;
-        OnItemEquipped?.Invoke(slot, equippedItem);
+        EventManager.Trigger(GameEvents.ItemEquipped, slot, equippedItem);
 
         // 应用装备效果
         ApplyEquipmentStats(itemData, true);
@@ -220,7 +252,7 @@ public class InventorySystem : MonoBehaviour
         AddItem(equippedItem.itemId, 1);
 
         equippedItems.Remove(slot);
-        OnItemUnequipped?.Invoke(slot, equippedItem);
+        EventManager.Trigger(GameEvents.ItemUnequipped, slot, equippedItem);
 
         if (enableDebugMode && itemData != null)
             Debug.Log($"卸下装备: {itemData.name} 从 {slot}");
@@ -313,50 +345,52 @@ public class InventorySystem : MonoBehaviour
     }
 
     /// <summary>
-    /// 保存背包数据
+    /// 初始化装备槽
     /// </summary>
-    public void SaveInventory()
+    private void InitializeEquipmentSlots()
     {
-        if (SaveSystem.Instance != null)
-        {
-            InventorySaveData saveData = new InventorySaveData
-            {
-                inventoryItems = new List<InventoryItem>(this.inventoryItems.Values),
-                equippedItems = new Dictionary<EquipmentSlot, InventoryItem>(this.equippedItems)
-            };
+        // 初始化装备槽位
+        equippedItems = new Dictionary<EquipmentSlot, InventoryItem>();
+    }
 
-            SaveSystem.Instance.SaveData("inventory", saveData);
+    // 事件处理方法
+    private void OnItemAdded(string itemId, int count)
+    {
+        // 处理物品添加事件
+        if (enableDebugMode)
+        {
+            ItemData itemData = ItemSystem.Instance?.GetItemData(itemId);
+            Debug.Log($"物品添加事件: {itemData?.name ?? itemId} x{count}");
         }
     }
 
-    /// <summary>
-    /// 加载背包数据
-    /// </summary>
-    public void LoadInventory()
+    private void OnItemRemoved(string itemId, int count)
     {
-        if (SaveSystem.Instance != null)
+        // 处理物品移除事件
+        if (enableDebugMode)
         {
-            InventorySaveData saveData = SaveSystem.Instance.LoadData<InventorySaveData>("inventory");
-            if (saveData != null)
-            {
-                inventoryItems.Clear();
-                foreach (var item in saveData.inventoryItems)
-                {
-                    inventoryItems[item.itemId] = item;
-                }
+            ItemData itemData = ItemSystem.Instance?.GetItemData(itemId);
+            Debug.Log($"物品移除事件: {itemData?.name ?? itemId} x{count}");
+        }
+    }
 
-                equippedItems = new Dictionary<EquipmentSlot, InventoryItem>(saveData.equippedItems);
+    private void OnItemEquipped(EquipmentSlot slot, InventoryItem item)
+    {
+        // 处理物品装备事件
+        if (enableDebugMode)
+        {
+            ItemData itemData = ItemSystem.Instance?.GetItemData(item.itemId);
+            Debug.Log($"物品装备事件: {itemData?.name ?? item.itemId} 到 {slot}");
+        }
+    }
 
-                // 重新应用装备效果
-                foreach (var equipped in equippedItems)
-                {
-                    ItemData itemData = ItemSystem.Instance?.GetItemData(equipped.Value.itemId);
-                    if (itemData != null)
-                    {
-                        ApplyEquipmentStats(itemData, true);
-                    }
-                }
-            }
+    private void OnItemUnequipped(EquipmentSlot slot, InventoryItem item)
+    {
+        // 处理物品卸下事件
+        if (enableDebugMode)
+        {
+            ItemData itemData = ItemSystem.Instance?.GetItemData(item.itemId);
+            Debug.Log($"物品卸下事件: {itemData?.name ?? item.itemId} 从 {slot}");
         }
     }
 }
