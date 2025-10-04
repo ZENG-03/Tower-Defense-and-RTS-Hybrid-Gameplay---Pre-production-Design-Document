@@ -86,9 +86,11 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
         CompleteTask("refactor_item_singleton");
         CompleteTask("refactor_currency_singleton");
         CompleteTask("refactor_building_singleton");
+        CompleteTask("refactor_unit_singleton");
         CompleteTask("refactor_inventory_events");
         CompleteTask("refactor_currency_events");
         CompleteTask("refactor_building_events");
+        CompleteTask("refactor_unit_events");
 
         Debug.Log("重构进度跟踪器初始化完成");
     }
@@ -117,6 +119,7 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
         CreateTask("refactor_item_singleton", "重构ItemSystem单例", "将ItemSystem重构为使用Singleton<T>", "refactor_singletons");
         CreateTask("refactor_currency_singleton", "重构CurrencySystem单例", "将CurrencySystem重构为使用PersistentSingleton<T>", "refactor_singletons");
         CreateTask("refactor_building_singleton", "重构BuildingManager单例", "将BuildingManager重构为使用Singleton<T>", "refactor_singletons");
+        CreateTask("refactor_unit_singleton", "重构UnitManager单例", "将UnitManager重构为使用Singleton<T>", "refactor_singletons");
         CreateTask("refactor_quest_singleton", "重构QuestSystem单例", "将QuestSystem重构为使用Singleton<T>", "refactor_singletons");
 
         // 3. 事件系统重构任务
@@ -124,6 +127,7 @@ public class RefactoringProgressTracker : Singleton<RefactoringProgressTracker>
         CreateTask("refactor_inventory_events", "重构InventorySystem事件", "将InventorySystem的事件迁移到EventManager", "refactor_events");
         CreateTask("refactor_currency_events", "重构CurrencySystem事件", "将CurrencySystem的事件迁移到EventManager", "refactor_events");
         CreateTask("refactor_building_events", "重构BuildingManager事件", "将BuildingManager的事件迁移到EventManager", "refactor_events");
+        CreateTask("refactor_unit_events", "重构UnitManager事件", "将UnitManager的事件迁移到EventManager", "refactor_events");
         CreateTask("refactor_ui_events", "重构UI事件", "将所有UI相关事件迁移到EventManager", "refactor_events");
 
         // 4. 数据持久化重构任务
