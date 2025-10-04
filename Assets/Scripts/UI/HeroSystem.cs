@@ -11,22 +11,12 @@ public class HeroSystem : Singleton<HeroSystem>
     [Header("英雄系统配置")]
     public bool enableHeroSystem = true;
     public bool enableDebugMode = false;
-    public float heroUpdateInterval = 1f; // 英雄更新间隔（秒�?
+    public float heroUpdateInterval = 1f; // 英雄更新间隔（秒）
 
     [Header("英雄成长配置")]
     public int maxHeroLevel = 100;
     public float baseExpMultiplier = 1.2f;
     public int expPerLevelBase = 100;
-
-    [Header("技能配�?)]
-    public int maxActiveSkills = 4;
-    public     /// <summary>
-    /// 保存英雄数据
-    /// </summary>
-    private void SaveHeroData()
-    {
-        DataManager.Instance.Save("Heroes", heroes);
-    }
 
     [Header("技能配置")]
     public int maxActiveSkills = 4;
@@ -61,11 +51,11 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 初始化英雄系�?
+    /// 初始化英雄系统
     /// </summary>
     void InitializeHeroSystem()
     {
-        // 初始化英雄模�?
+        // 初始化英雄模板
         InitializeHeroTemplates();
 
         // 初始化技能库
@@ -76,11 +66,11 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 初始化英雄模�?
+    /// 初始化英雄模板
     /// </summary>
     void InitializeHeroTemplates()
     {
-        // 攻击型英�?
+        // 攻击型英雄
         heroTemplates[HeroType.Attack] = new HeroTemplate
         {
             type = HeroType.Attack,
@@ -92,7 +82,7 @@ public class HeroSystem : Singleton<HeroSystem>
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.MeleeAttack, HeroSkillType.Berserk, HeroSkillType.CriticalStrike }
         };
 
-        // 防御型英�?
+        // 防御型英雄
         heroTemplates[HeroType.Defense] = new HeroTemplate
         {
             type = HeroType.Defense,
@@ -104,7 +94,7 @@ public class HeroSystem : Singleton<HeroSystem>
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.ShieldWall, HeroSkillType.Taunt, HeroSkillType.Regeneration }
         };
 
-        // 辅助型英�?
+        // 辅助型英雄
         heroTemplates[HeroType.Support] = new HeroTemplate
         {
             type = HeroType.Support,
@@ -116,12 +106,12 @@ public class HeroSystem : Singleton<HeroSystem>
             recommendedSkills = new List<HeroSkillType> { HeroSkillType.Heal, HeroSkillType.Buff, HeroSkillType.Resurrection }
         };
 
-        // 经济型英�?
+        // 经济型英雄
         heroTemplates[HeroType.Economy] = new HeroTemplate
         {
             type = HeroType.Economy,
             name = "经济英雄",
-            description = "专注于资源获取和经济发展的英�?,
+            description = "专注于资源获取和经济发展的英雄",
             baseStats = new HeroStats { attack = 50, defense = 60, health = 700, speed = 75 },
             growthStats = new HeroStats { attack = 4, defense = 4, health = 50, speed = 5 },
             primaryAttribute = HeroAttribute.Economy,
@@ -170,7 +160,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = HeroSkillType.ShieldWall,
             name = "盾墙",
-            description = "大幅提升防御力，减少受到的伤�?,
+            description = "大幅提升防御力，减少受到的伤害",
             skillType = SkillType.Active,
             cooldown = 45f,
             manaCost = 60,
@@ -187,7 +177,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = HeroSkillType.Heal,
             name = "治疗",
-            description = "恢复目标生命�?,
+            description = "恢复目标生命值",
             skillType = SkillType.Active,
             cooldown = 15f,
             manaCost = 40,
@@ -200,7 +190,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = HeroSkillType.ResourceBoost,
             name = "资源增幅",
-            description = "增加周围单位的资源获取效�?,
+            description = "增加周围单位的资源获取效率",
             skillType = SkillType.Passive,
             range = 15f,
             effects = new List<SkillEffect>
@@ -220,7 +210,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = EquipmentType.Weapon,
             name = "铁剑",
-            description = "普通的铁制�?,
+            description = "普通的铁制剑",
             rarity = EquipmentRarity.Common,
             stats = new HeroStats { attack = 20 },
             requiredLevel = 1
@@ -241,7 +231,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = EquipmentType.Armor,
             name = "皮甲",
-            description = "轻便的皮革护�?,
+            description = "轻便的皮革护甲",
             rarity = EquipmentRarity.Common,
             stats = new HeroStats { defense = 15 },
             requiredLevel = 1
@@ -250,8 +240,8 @@ public class HeroSystem : Singleton<HeroSystem>
         availableEquipment.Add(new HeroEquipment
         {
             type = EquipmentType.Armor,
-            name = "锁子�?,
-            description = "坚固的链甲护�?,
+            name = "锁子甲",
+            description = "坚固的链甲护甲",
             rarity = EquipmentRarity.Uncommon,
             stats = new HeroStats { defense = 25 },
             requiredLevel = 5
@@ -262,7 +252,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             type = EquipmentType.Accessory,
             name = "力量戒指",
-            description = "增加力量的魔法戒�?,
+            description = "增加力量的魔法戒指",
             rarity = EquipmentRarity.Rare,
             stats = new HeroStats { attack = 15, health = 50 },
             requiredLevel = 10
@@ -270,13 +260,13 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 创建新英�?
+    /// 创建新英雄
     /// </summary>
     public Hero CreateHero(HeroType type, string customName = null)
     {
         if (!heroTemplates.ContainsKey(type))
         {
-            Debug.LogError($"HeroSystem: 未知的英雄类�?{type}");
+            Debug.LogError($"HeroSystem: 未知的英雄类型 {type}");
             return null;
         }
 
@@ -296,7 +286,7 @@ public class HeroSystem : Singleton<HeroSystem>
         };
 
         heroes.Add(newHero);
-        EventManager.Trigger("HeroCreated", newHero);
+        OnHeroCreated?.Invoke(newHero);
 
         if (enableDebugMode)
         {
@@ -326,7 +316,7 @@ public class HeroSystem : Singleton<HeroSystem>
         hero.experience -= expRequired;
         hero.level++;
 
-        // 应用成长属�?
+        // 应用成长属性
         hero.currentStats.attack += hero.template.growthStats.attack;
         hero.currentStats.defense += hero.template.growthStats.defense;
         hero.currentStats.health += hero.template.growthStats.health;
@@ -336,14 +326,14 @@ public class HeroSystem : Singleton<HeroSystem>
 
         if (enableDebugMode)
         {
-            Debug.Log($"HeroSystem: 英雄 {hero.name} 升级�?{hero.level} �?);
+            Debug.Log($"HeroSystem: 英雄 {hero.name} 升级到 {hero.level} 级");
         }
 
         return true;
     }
 
     /// <summary>
-    /// 学习技�?
+    /// 学习技能
     /// </summary>
     public bool LearnSkill(int heroId, HeroSkillType skillType)
     {
@@ -359,7 +349,7 @@ public class HeroSystem : Singleton<HeroSystem>
             return false;
         }
 
-        // 检查技能槽位限�?
+        // 检查技能槽位限制
         int activeSkillCount = hero.skills.Count(s => s.skillType == SkillType.Active);
         int passiveSkillCount = hero.skills.Count(s => s.skillType == SkillType.Passive);
 
@@ -374,7 +364,7 @@ public class HeroSystem : Singleton<HeroSystem>
 
         if (enableDebugMode)
         {
-            Debug.Log($"HeroSystem: 英雄 {hero.name} 学习技�?{skill.name}");
+            Debug.Log($"HeroSystem: 英雄 {hero.name} 学习技能 {skill.name}");
         }
 
         return true;
@@ -393,16 +383,16 @@ public class HeroSystem : Singleton<HeroSystem>
             return false;
         }
 
-        // 移除旧装�?
+        // 移除旧装备
         if (hero.equipment.ContainsKey(equipment.type))
         {
             UnequipItem(heroId, equipment.type);
         }
 
-        // 装备新物�?
+        // 装备新物品
         hero.equipment[equipment.type] = equipment;
 
-        // 应用装备属�?
+        // 应用装备属性
         hero.currentStats.attack += equipment.stats.attack;
         hero.currentStats.defense += equipment.stats.defense;
         hero.currentStats.health += equipment.stats.health;
@@ -432,7 +422,7 @@ public class HeroSystem : Singleton<HeroSystem>
         HeroEquipment equipment = hero.equipment[equipmentType];
         hero.equipment.Remove(equipmentType);
 
-        // 移除装备属�?
+        // 移除装备属性
         hero.currentStats.attack -= equipment.stats.attack;
         hero.currentStats.defense -= equipment.stats.defense;
         hero.currentStats.health -= equipment.stats.health;
@@ -442,7 +432,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 获得经验�?
+    /// 获得经验值
     /// </summary>
     public void GainExperience(int heroId, int expAmount)
     {
@@ -454,7 +444,7 @@ public class HeroSystem : Singleton<HeroSystem>
 
         hero.experience += expAmount;
 
-        // 检查是否可以升�?
+        // 检查是否可以升级
         while (hero.experience >= CalculateExpRequired(hero.level) && hero.level < maxHeroLevel)
         {
             LevelUpHero(heroId);
@@ -478,7 +468,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 更新英雄状�?
+    /// 更新英雄状态
     /// </summary>
     private void UpdateHeroes()
     {
@@ -486,7 +476,7 @@ public class HeroSystem : Singleton<HeroSystem>
         {
             if (hero.isActive)
             {
-                // 更新技能冷�?
+                // 更新技能冷却
                 foreach (HeroSkill skill in hero.skills)
                 {
                     if (skill.currentCooldown > 0)
@@ -495,14 +485,14 @@ public class HeroSystem : Singleton<HeroSystem>
                     }
                 }
 
-                // 更新被动技能效�?
+                // 更新被动技能效果
                 UpdatePassiveSkills(hero);
             }
         }
     }
 
     /// <summary>
-    /// 更新被动技能效�?
+    /// 更新被动技能效果
     /// </summary>
     private void UpdatePassiveSkills(Hero hero)
     {
@@ -517,7 +507,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 应用技能效�?
+    /// 应用技能效果
     /// </summary>
     private void ApplySkillEffect(Hero hero, SkillEffect effect)
     {
@@ -547,7 +537,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 获取所有英�?
+    /// 获取所有英雄
     /// </summary>
     public List<Hero> GetAllHeroes()
     {
@@ -555,7 +545,7 @@ public class HeroSystem : Singleton<HeroSystem>
     }
 
     /// <summary>
-    /// 获取可用技�?
+    /// 获取可用技能
     /// </summary>
     public List<HeroSkill> GetAvailableSkills()
     {
@@ -587,12 +577,12 @@ public class HeroSystem : Singleton<HeroSystem>
     /// </summary>
     private void SaveHeroData()
     {
-        // 保存英雄数据到PlayerPrefs或文�?
-        // 这里是简化实�?
+        // 保存英雄数据到PlayerPrefs或文件
+        // 这里是简化实现
     }
 
     /// <summary>
-    /// 开始英雄更�?
+    /// 开始英雄更新
     /// </summary>
     private void StartHeroUpdates()
     {

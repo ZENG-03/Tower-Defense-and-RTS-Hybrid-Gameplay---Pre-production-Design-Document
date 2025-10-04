@@ -344,7 +344,7 @@ public class SaveSystem : MonoBehaviour
         // 货币数据
         if (CurrencySystem.Instance != null)
         {
-            foreach (CurrencyType type in System.Enum.GetValues(typeof(CurrencyType)))
+            foreach (CurrencyType type in Enum.GetValues<CurrencyType>())
             {
                 data.playerData.currencies[type] = CurrencySystem.Instance.GetCurrencyAmount(type);
             }
@@ -359,7 +359,7 @@ public class SaveSystem : MonoBehaviour
                 resourceCapacities = new Dictionary<ResourceType, int>()
             };
 
-            foreach (ResourceType type in System.Enum.GetValues(typeof(ResourceType)))
+            foreach (ResourceType type in Enum.GetValues<ResourceType>())
             {
                 data.economyData.resources[type] = EconomySystem.Instance.GetResourceAmount(type);
                 data.economyData.resourceCapacities[type] = EconomySystem.Instance.GetResourceCapacity(type);

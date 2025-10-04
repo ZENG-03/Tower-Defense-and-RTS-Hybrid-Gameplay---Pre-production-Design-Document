@@ -82,7 +82,7 @@ public class RefactoredInventorySystem : PersistentSingleton<RefactoredInventory
     void InitializeEquipmentSlots()
     {
         equippedItems.Clear();
-        foreach (EquipmentSlot slot in System.Enum.GetValues(typeof(EquipmentSlot)))
+        foreach (EquipmentSlot slot in Enum.GetValues<EquipmentSlot>())
         {
             equippedItems[slot] = null;
         }
